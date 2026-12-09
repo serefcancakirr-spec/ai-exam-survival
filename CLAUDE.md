@@ -442,7 +442,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
 - Stage 26 ("Sakin turkuaz" look = variant B; plan approved, icon background follows the new deep teal): built and tested, backup tag
   `backup/before-stage-26` (local only); merged into `main` (PR #34), deployed, tested on the tablet and approved by the teacher.
 - Grade 8 (teacher's idea; plan approved: 27A grade 8 + 90 LGS questions, then 27B LGS exam, 27C decks; 6 sample questions approved):
-  27A built and tested, backup tag `backup/before-stage-27a` (local only). Not merged yet.
+  27A built and tested, backup tag `backup/before-stage-27a` (local only); merged into `main` (PR #35), deployed. Tablet test pending.
 - Network: the personal environment also allows dokuman.osym.gov.tr, www.osym.gov.tr, dergipark.org.tr, www.wgtn.ac.nz
   (ÖSYM booklets and word-list sources for Stage 22D).
 - Order approved by the teacher: 19A → 19B (grade 11 History, Geography, Literature) → Stage 20 new calm design (teacher asked
