@@ -28,8 +28,8 @@ const SHARED: Record<string, string> = {
 const FLASHCARDS: Record<string, string> = {
   'Recall it, remember it': 'Hatırla, aklında tut',
   'Smart Flashcards': 'Akıllı Bilgi Kartları',
-  'Make your own decks for grades 9–12, flip cards to check your recall, and let Review mode bring back the cards you find hardest.':
-    '9–12. sınıflar için kendi destelerini oluştur, hatırladığını kontrol etmek için kartları çevir ve Tekrar modunun en çok zorlandığın kartları yeniden getirmesine izin ver.',
+  'Make your own decks for grades 8–12, flip cards to check your recall, and let Review mode bring back the cards you find hardest.':
+    '8–12. sınıflar için kendi destelerini oluştur, hatırladığını kontrol etmek için kartları çevir ve Tekrar modunun en çok zorlandığın kartları yeniden getirmesine izin ver.',
   'Browser saving is unavailable for flashcards': 'Bilgi kartları için tarayıcıya kaydetme kullanılamıyor',
   'Your cards and progress stay in this browser': 'Kartların ve ilerlemen bu tarayıcıda kalır',
   'AI Exam Survival · Smart Flashcards': 'AI Exam Survival · Akıllı Bilgi Kartları',
@@ -186,7 +186,7 @@ const FLASHCARDS: Record<string, string> = {
   'Keep the explanation under {limit} characters.': 'Açıklama {limit} karakteri geçmesin.',
   'Give the deck a name.': 'Desteye bir ad ver.',
   'Keep the deck name under {limit} characters.': 'Deste adı {limit} karakteri geçmesin.',
-  'Choose a grade from 9 to 12.': '9 ile 12 arasında bir sınıf seç.',
+  'Choose a grade from 8 to 12.': '8 ile 12 arasında bir sınıf seç.',
   'Choose a subject.': 'Bir ders seç.',
   'Keep the topic under {limit} characters.': 'Konu {limit} karakteri geçmesin.',
 };
@@ -417,7 +417,7 @@ const COACH: Record<string, string> = {
     'Bu tarayıcı kaydetmeyi engelledi. Koç bu ziyarette çalışır ama isteğini hatırlamaz.',
   'Filled in from “{title}” in your Exam Calendar.': 'Sınav Takvimindeki “{title}” sınavına göre dolduruldu.',
   // checks (study-coach-model.ts)
-  'Choose your grade (9–12).': 'Sınıfını seç (9–12).',
+  'Choose your grade (8–12).': 'Sınıfını seç (8–12).',
   'Choose how hard the topic feels.': 'Konunun sana ne kadar zor geldiğini seç.',
   'Choose what gets in the way, or “Not sure”.': 'Seni neyin zorladığını seç ya da “Emin değilim”i işaretle.',
   'Choose a real exam date, or leave it empty.': 'Gerçek bir sınav tarihi seç ya da boş bırak.',

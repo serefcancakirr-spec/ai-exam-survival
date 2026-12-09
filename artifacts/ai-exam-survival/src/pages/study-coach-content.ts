@@ -158,7 +158,8 @@ export const SUBJECT_GUIDES: Record<CoachSubject, SubjectGuide> = {
   },
 };
 
-export const GRADE_TIPS: Record<'9' | '10' | '11' | '12', string> = {
+export const GRADE_TIPS: Record<'8' | '9' | '10' | '11' | '12', string> = {
+  '8': 'In grade 8, the LGS covers only this year’s topics. Study a little every day and solve a few questions from each subject every week.',
   '9': 'Grade 9 is the best time to build habits. Short, regular sessions now make the later years much easier.',
   '10': 'In grade 10, topics start to connect. When something new feels hard, check which earlier topic it builds on.',
   '11': 'Grade 11 has more exams close together. Start revising a week earlier than feels necessary, and use past questions often.',

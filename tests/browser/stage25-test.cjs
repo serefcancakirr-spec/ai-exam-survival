@@ -6,7 +6,7 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
 const LANG_KEY = 'ai-exam-survival:language:v1';
 const PLANNER_KEY = 'ai-exam-survival:study-planner:v1';
 const CAL_KEY = 'ai-exam-survival:exam-calendar:v1';
-const TURKISH = ['Matematik', 'Fizik', 'Kimya', 'Biyoloji', 'Edebiyat', 'Tarih', 'T.C. İnkılap Tarihi ve Atatürkçülük', 'Coğrafya', 'Felsefe', 'Din Kültürü ve Ahlak Bilgisi', 'İngilizce', 'Sağlık Bilgisi ve Trafik Kültürü', 'Diğer'];
+const TURKISH = ['Matematik', 'Fizik', 'Kimya', 'Biyoloji', 'Edebiyat', 'Tarih', 'T.C. İnkılap Tarihi ve Atatürkçülük', 'Coğrafya', 'Felsefe', 'Din Kültürü ve Ahlak Bilgisi', 'İngilizce', 'Sağlık Bilgisi ve Trafik Kültürü', 'Türkçe', 'Fen Bilimleri', 'Diğer']; // Stage 27A added Türkçe and Fen Bilimleri (grade 8)
 const OLD_TR = /Cebir|Geometri|İspanyolca|İngilizce Dil ve Edebiyatı|Dünya Tarihi/;
 const results = [];
 const errors = [];
@@ -54,7 +54,7 @@ async function open(browser, { lang = 'tr', at = '/', seed = {} } = {}) {
 (async () => {
   const browser = await chromium.launch();
 
-  await check('[tr] Study Planner offers the 13 Turkish high school subjects (with İnkılap Tarihi and Sağlık Bilgisi), no American ones', async () => {
+  await check('[tr] Study Planner offers the 15 Turkish school subjects (with İnkılap Tarihi, Sağlık Bilgisi, Türkçe, Fen Bilimleri), no American ones', async () => {
     const { context, page } = await open(browser, { at: '/study-planner' });
     const list = await options(page, 'select-subject-to-add');
     assert(JSON.stringify(list) === JSON.stringify(TURKISH), list.join(', '));

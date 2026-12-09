@@ -558,7 +558,7 @@ export default function StudyPlannerPage() {
                   data-testid="select-grade"
                 >
                   <option value="">{t('planner.chooseGrade')}</option>
-                  {['9', '10', '11', '12'].map((grade) => (
+                  {['8', '9', '10', '11', '12'].map((grade) => (
                     <option key={grade} value={grade}>
                       {t('common.grade', { grade })}
                     </option>

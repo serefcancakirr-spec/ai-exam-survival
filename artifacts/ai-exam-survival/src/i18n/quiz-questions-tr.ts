@@ -13,6 +13,7 @@ export const TOPICS_TR: Record<string, string> = {
   'A1 · Reading': 'A1 · Okuma',
   'A1 · Listening': 'A1 · Dinleme',
   'A2 · Reading': 'A2 · Okuma',
+  'A2 · LGS': 'A2 · LGS',
   'A2 · Listening': 'A2 · Dinleme',
   'B1 · Reading': 'B1 · Okuma',
   'B1 · Listening': 'B1 · Dinleme',

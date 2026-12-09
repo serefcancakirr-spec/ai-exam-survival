@@ -201,7 +201,7 @@ export const SUBJECT_ROWS: SubjectRowDef[] = [
   { key: 'chemistry', label: 'Chemistry', group: null, quizName: 'Chemistry', plannerName: 'Chemistry', sourcesNote: 'All tools' },
   { key: 'physics', label: 'Physics', group: null, quizName: 'Physics', plannerName: 'Physics', sourcesNote: 'All tools' },
   { key: 'history', label: 'History', group: 'History', quizName: 'History', plannerName: 'History', sourcesNote: 'All tools' },
-  { key: 'revolution-history', label: 'Revolution History', group: 'History', plannerName: 'Revolution History', sourcesNote: 'Study Planner & Exam Calendar' },
+  { key: 'revolution-history', label: 'Revolution History', group: 'History', quizName: 'Revolution History', plannerName: 'Revolution History', sourcesNote: 'All tools' },
   { key: 'world-history', label: 'World History', group: 'History', plannerName: 'World History', sourcesNote: 'Study Planner & Exam Calendar' },
   { key: 'geography', label: 'Geography', group: null, quizName: 'Geography', plannerName: 'Geography', sourcesNote: 'All tools' },
   { key: 'literature', label: 'Literature', group: null, quizName: 'Literature', plannerName: 'Literature', sourcesNote: 'All tools' },
@@ -209,6 +209,9 @@ export const SUBJECT_ROWS: SubjectRowDef[] = [
   { key: 'religion', label: 'Religion', group: null, quizName: 'Religion', plannerName: 'Religion', sourcesNote: 'All tools' },
   { key: 'health', label: 'Health', group: null, plannerName: 'Health', sourcesNote: 'Study Planner & Exam Calendar' },
   { key: 'spanish', label: 'Spanish', group: null, plannerName: 'Spanish', sourcesNote: 'Study Planner & Exam Calendar' },
+  // Stage 27A: grade 8 subjects (Türkçe, Fen Bilimleri)
+  { key: 'turkish', label: 'Turkish', group: null, quizName: 'Turkish', plannerName: 'Turkish', sourcesNote: 'All tools' },
+  { key: 'science', label: 'Science', group: null, quizName: 'Science', plannerName: 'Science', sourcesNote: 'All tools' },
   { key: 'other', label: 'Other', group: null, plannerName: 'Other', sourcesNote: 'Study Planner & Exam Calendar' },
 ];
 
