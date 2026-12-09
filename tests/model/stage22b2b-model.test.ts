@@ -26,10 +26,11 @@ const PREFIX = { Philosophy: 'FEL', Religion: 'DKAB' } as const;
 const NEW = ['Philosophy', 'Religion'] as const;
 const upper = (text: string) => text.toLocaleUpperCase('tr');
 const seedsOf = (grade: string, subject: (typeof NEW)[number]) => FEL_DKAB_SEEDS[grade]?.[subject] ?? [];
-const allSeeds = () => QUIZ_GRADES.flatMap((g) => NEW.map((s) => ({ grade: g, subject: s, seeds: seedsOf(g, s) })));
+// Stage 27A: grade 8 Din Kültürü uses the LGS questions (stage27a-model).
+const allSeeds = () => QUIZ_GRADES.filter((g) => g !== '8').flatMap((g) => NEW.map((s) => ({ grade: g, subject: s, seeds: seedsOf(g, s) })));
 
 test('two new subjects, added after the older ones so the older questions keep their answer letters', () => {
-  assert.deepEqual(QUIZ_SUBJECTS.slice(-2), ['Philosophy', 'Religion']);
+  assert.deepEqual(QUIZ_SUBJECTS.slice(8, 10), ['Philosophy', 'Religion']); // Stage 27A appended three grade 8 subjects after them
   assert.deepEqual(QUIZ_SUBJECTS.slice(0, 8), ['English', 'Mathematics', 'Biology', 'Chemistry', 'Physics', 'History', 'Geography', 'Literature']);
   assert.ok(FLASHCARD_SUBJECTS.includes('Philosophy') && FLASHCARD_SUBJECTS.includes('Religion'), 'Smart Flashcards can use them too');
   for (const subject of NEW) {
@@ -40,10 +41,11 @@ test('two new subjects, added after the older ones so the older questions keep t
   assert.equal(tr['subject.Religion' as keyof typeof tr], 'Din Kültürü ve Ahlak Bilgisi');
 });
 
-test('Felsefe only in grades 10 and 11, Din Kültürü in grades 9–12 (as in the MEB programs)', () => {
-  assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Philosophy')), [false, true, true, false]);
-  assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Religion')), [true, true, true, true]);
-  for (const grade of QUIZ_GRADES) {
+test('Felsefe only in grades 10 and 11, Din Kültürü in grades 8–12 (MEB programs; grade 8 = LGS questions)', () => {
+  // Stage 27A: grade 8 first (no Felsefe; Din Kültürü from the LGS questions)
+  assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Philosophy')), [false, false, true, true, false]);
+  assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Religion')), [true, true, true, true, true]);
+  for (const grade of QUIZ_GRADES.filter((g) => g !== '8')) {
     for (const subject of QUIZ_SUBJECTS.slice(0, 8)) assert.ok(getQuizSubjects(grade).includes(subject), `${grade} ${subject}`);
   }
 });

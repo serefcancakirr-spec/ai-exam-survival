@@ -227,7 +227,7 @@ function FlashcardsFrame({ children, storageUnavailable }: { children: ReactNode
                 {tx('Smart Flashcards')}
               </h1>
               <p className="mt-3 max-w-[620px] text-[13px] leading-[1.75] text-[#4d5b61] sm:text-[15px]">
-                {tx('Make your own decks for grades 9–12, flip cards to check your recall, and let Review mode bring back the cards you find hardest.')}
+                {tx('Make your own decks for grades 8–12, flip cards to check your recall, and let Review mode bring back the cards you find hardest.')}
               </p>
             </div>
           </div>
@@ -574,7 +574,8 @@ export default function SmartFlashcardsPage() {
   // Stage 22E: grade shown in the "decks for my grade" box; follows the grade filter when one is chosen. Not saved.
   const [gradeDeckGrade, setGradeDeckGrade] = useState<GradeDeckGrade>('9');
   useEffect(() => {
-    if (filterGrade !== 'all') setGradeDeckGrade(filterGrade as GradeDeckGrade);
+    // Stage 27A: grade 8 has no grade decks yet, so the box keeps its own grade then.
+    if (filterGrade !== 'all' && (GRADE_DECK_GRADES as readonly string[]).includes(filterGrade)) setGradeDeckGrade(filterGrade as GradeDeckGrade);
   }, [filterGrade]);
   const [filterSubject, setFilterSubject] = useState<'all' | FlashcardSubject>('all');
   const [session, setSession] = useState<Session | null>(() => {

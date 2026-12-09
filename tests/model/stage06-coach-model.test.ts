@@ -69,7 +69,7 @@ test('every grade × subject × difficulty × time left × problem gives a compl
               if (topic) assert.ok(plan.actions.some((a) => a.text.includes(topic)), 'topic not used');
               else assert.ok(!plan.actions.some((a) => a.text.includes('Cells')));
             }
-  assert.equal(plans, 4 * 10 * 3 * 5 * 8 * 2);
+  assert.equal(plans, 5 * 10 * 3 * 5 * 8 * 2); // Stage 27A: 5 grades
 });
 
 test('time left bands', () => {
@@ -136,7 +136,7 @@ test('strategies match the problem the student names', () => {
 
 test('grade tips differ by grade; nerves tip points to a teacher or counsellor', () => {
   const tips = new Set(COACH_GRADES.map((g) => buildCoachPlan(req({ grade: g }), today).gradeTip));
-  assert.equal(tips.size, 4);
+  assert.equal(tips.size, 5); // Stage 27A: grade 8
   assert.ok(buildCoachPlan(req({ problem: 'nerves' }), today).problemTip.includes('school counsellor'));
 });
 
@@ -152,7 +152,7 @@ test('form checks: past dates, impossible dates, long topics, unknown values', (
   assert.deepEqual(validateCoachRequest(req({ examDate: '2026-11-04' }), today), ['That exam date has already passed. Choose a future date or leave it empty.']);
   assert.deepEqual(validateCoachRequest(req({ examDate: '2027-02-29' }), today), ['Choose a real exam date, or leave it empty.']);
   assert.equal(validateCoachRequest(req({ topic: 'x'.repeat(61) }), today).length, 1);
-  assert.deepEqual(validateCoachRequest(req({ grade: '8', subject: 'Art', difficulty: 'easy', problem: 'bored' }), today).length, 4);
+  assert.deepEqual(validateCoachRequest(req({ grade: '7', subject: 'Art', difficulty: 'easy', problem: 'bored' }), today).length, 4); // Stage 27A: grade 8 is valid now
   assert.deepEqual(validateCoachRequest(req({ examDate: today }), today), [], 'today is allowed');
 });
 

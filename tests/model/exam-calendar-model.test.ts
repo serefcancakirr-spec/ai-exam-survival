@@ -121,7 +121,7 @@ test('form checks give clear messages', () => {
   ]);
   assert.deepEqual(validateExamDraft({ ...okDraft, date: '2027-02-29' }), ['Choose a real date from the calendar.']);
   assert.deepEqual(validateExamDraft({ ...okDraft, date: '1999-05-01' }), ['Choose a date between 2000 and 2100.']);
-  assert.deepEqual(validateExamDraft({ ...okDraft, subject: 'Art', grade: '8' }), ['Choose a subject.', 'Choose a grade from 9 to 12.']);
+  assert.deepEqual(validateExamDraft({ ...okDraft, subject: 'Art', grade: '7' }), ['Choose a subject.', 'Choose a grade from 8 to 12.']); // Stage 27A: grade 8 is valid now
   assert.deepEqual(validateExamDraft({ ...okDraft, time: '25:00' }), ['Choose a valid time, or leave the time empty.']);
   assert.equal(validateExamDraft({ ...okDraft, title: 'x'.repeat(81) }).length, 1);
   assert.deepEqual(validateExamDraft({ ...okDraft, date: '2020-01-01' }), [], 'past dates are allowed');

@@ -21,7 +21,7 @@ export const STUDY_COACH_STORAGE_KEY = 'ai-exam-survival:study-coach:v1';
 /** Read only: the Exam Calendar's saved exams. The coach never writes to it. */
 export const EXAM_CALENDAR_KEY_READ_ONLY = 'ai-exam-survival:exam-calendar:v1';
 
-export const COACH_GRADES = ['9', '10', '11', '12'] as const;
+export const COACH_GRADES = ['8', '9', '10', '11', '12'] as const;
 export type CoachGrade = (typeof COACH_GRADES)[number];
 export const TOPIC_LIMIT = 60;
 export const SESSION_MINUTES = 25;
@@ -280,7 +280,7 @@ export function buildCoachPlan(request: CoachRequest, today: string): CoachPlan 
 
 export function validateCoachRequest(request: CoachRequest, today: string) {
   const errors: string[] = [];
-  if (!(COACH_GRADES as readonly string[]).includes(request.grade)) errors.push('Choose your grade (9–12).');
+  if (!(COACH_GRADES as readonly string[]).includes(request.grade)) errors.push('Choose your grade (8–12).');
   if (!(COACH_SUBJECTS as readonly string[]).includes(request.subject)) errors.push('Choose a subject.');
   if (!(COACH_DIFFICULTIES as readonly string[]).includes(request.difficulty)) errors.push('Choose how hard the topic feels.');
   if (!(COACH_PROBLEMS as readonly string[]).includes(request.problem)) errors.push('Choose what gets in the way, or “Not sure”.');
@@ -321,6 +321,8 @@ const CALENDAR_SUBJECT_MAP: Record<string, CoachSubject> = {
   Literature: 'Literature',
   History: 'History',
   'Revolution History': 'History',
+  Turkish: 'Literature',
+  Science: 'Other',
   Geography: 'Geography',
   English: 'English',
 };

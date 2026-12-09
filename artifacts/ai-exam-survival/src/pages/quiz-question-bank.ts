@@ -1,8 +1,10 @@
 import { MEB_SEEDS } from './quiz-bank-meb';
 import { ENGLISH_LEVEL_SEEDS, englishTopic, levelOfTopic, type EnglishLevel } from './quiz-bank-english';
 import { ENGLISH_PASSAGES } from './english-passages';
+import { LGS8_SEEDS } from './quiz-bank-lgs8';
 
-export const QUIZ_GRADES = ['9', '10', '11', '12'] as const;
+// Stage 27A: grade 8 (LGS-style questions only; no shared high-school samples).
+export const QUIZ_GRADES = ['8', '9', '10', '11', '12'] as const;
 
 export const QUIZ_SUBJECTS = [
   'English',
@@ -16,6 +18,10 @@ export const QUIZ_SUBJECTS = [
   // Stage 22B-2b (MEB questions only; Felsefe in grades 10–11, Din Kültürü in grades 9–12)
   'Philosophy',
   'Religion',
+  // Stage 27A (grade 8 LGS questions only): Türkçe, Fen Bilimleri, T.C. İnkılap Tarihi ve Atatürkçülük
+  'Turkish',
+  'Science',
+  'Revolution History',
 ] as const;
 
 export type QuizGrade = (typeof QUIZ_GRADES)[number];
@@ -235,6 +241,9 @@ export const QUESTION_SEEDS: Record<QuizSubject, QuestionSeed[]> = {
   // Stage 22B-2b: no shared samples; these subjects have MEB questions only.
   Philosophy: [],
   Religion: [],
+  Turkish: [],
+  Science: [],
+  'Revolution History': [],
 };
 
 const OPTION_IDS: QuizOptionId[] = ['A', 'B', 'C', 'D'];
@@ -243,6 +252,20 @@ const OPTION_IDS: QuizOptionId[] = ['A', 'B', 'C', 'D'];
 // subjects that have MEB (Maarif Modeli) questions (Stages 15–16): those use their own collection,
 // with ids like "9-mathematics-meb-1" or "10-physics-meb-3" so they never collide with the shared samples.
 function seedsFor(grade: QuizGrade, subject: QuizSubject): { seeds: QuestionSeed[]; idPart: string } {
+  if (grade === '8') {
+    // Stage 27A: grade 8 has only its own LGS-style questions (ids "8-<subject>-lgs-<n>").
+    return {
+      idPart: '-lgs',
+      seeds: (LGS8_SEEDS[subject] ?? []).map((seed) => ({
+        topic: seed.topic,
+        difficulty: seed.difficulty,
+        prompt: seed.prompt,
+        options: seed.options,
+        correctOptionId: 'A' as QuizOptionId,
+        explanation: seed.explanation,
+      })),
+    };
+  }
   const meb = MEB_SEEDS[grade]?.[subject];
   if (meb) {
     return {

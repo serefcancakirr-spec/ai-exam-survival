@@ -35,6 +35,7 @@ import { Menti } from '@/components/menti';
 import { quizMood } from '@/components/menti-moods';
 import { localizeQuestion, topicName } from '@/i18n/content';
 import { mebOutcome, usesMeb } from './quiz-bank-meb';
+import { usesLgs } from './quiz-bank-lgs8';
 import { ENGLISH_LEVELS, SUGGESTED_LEVEL, englishFocus } from './quiz-bank-english';
 import { PassageBlock } from './english-passage-view';
 import { ExamMode } from './exam-mode';
@@ -494,6 +495,14 @@ function QuizSetupCard({
           {t('quiz.mebNote', { grade: setup.grade })}
         </p>
       )}
+      {usesLgs(setup.grade) && (
+        <p
+          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#2f6e4f]"
+          data-testid="quiz-lgs-note"
+        >
+          {t('quiz.lgsNote')}
+        </p>
+      )}
 
       <div className="mt-5 rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#586871]">
         <span className="font-bold text-[#4d5c63]">{t('quiz.previewLabel')}</span>{' '}
@@ -593,7 +602,7 @@ function QuizQuestionCard({
       </div>
 
       <PassageBlock question={question} mode="quiz" />
-      <p className="mt-6 text-[16px] font-bold leading-[1.65] text-[#235355] sm:text-[18px]" data-content="quiz">
+      <p className="mt-6 whitespace-pre-line text-[16px] font-bold leading-[1.65] text-[#235355] sm:text-[18px]" data-content="quiz">
         {question.prompt}
       </p>
       <OutcomeTag question={question} />
@@ -720,7 +729,7 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
               </span>
             </div>
             <PassageBlock question={question} mode="review" />
-            <p className="mt-3 text-[13px] font-bold leading-relaxed text-[#235355]" data-content="quiz">
+            <p className="mt-3 whitespace-pre-line text-[13px] font-bold leading-relaxed text-[#235355]" data-content="quiz">
               {question.prompt}
             </p>
             <OutcomeTag question={question} />

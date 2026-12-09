@@ -326,7 +326,7 @@ export function validateDeckDraft(draft: DeckDraft) {
   if (draft.name.trim().length > LIMITS.deckName)
     errors.push(`Keep the deck name under ${LIMITS.deckName} characters.`);
   if (!(FLASHCARD_GRADES as readonly string[]).includes(draft.grade))
-    errors.push('Choose a grade from 9 to 12.');
+    errors.push('Choose a grade from 8 to 12.');
   if (!(FLASHCARD_SUBJECTS as readonly string[]).includes(draft.subject))
     errors.push('Choose a subject.');
   if (draft.topic.trim().length > LIMITS.topic)

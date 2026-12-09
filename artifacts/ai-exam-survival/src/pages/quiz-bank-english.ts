@@ -11,7 +11,7 @@ export type EnglishLevel = (typeof ENGLISH_LEVELS)[number];
 export type EnglishSkill = 'Grammar' | 'Vocabulary';
 
 /** Level suggested when a grade first chooses English; the student can change it. */
-export const SUGGESTED_LEVEL: Record<'9' | '10' | '11' | '12', EnglishLevel> = { '9': 'A2', '10': 'B1', '11': 'B1', '12': 'B2' };
+export const SUGGESTED_LEVEL: Record<'8' | '9' | '10' | '11' | '12', EnglishLevel> = { '8': 'A2', '9': 'A2', '10': 'B1', '11': 'B1', '12': 'B2' };
 
 export type EnglishSeed = {
   level: EnglishLevel;

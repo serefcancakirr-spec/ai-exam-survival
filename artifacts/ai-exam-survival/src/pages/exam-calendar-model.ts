@@ -5,14 +5,14 @@
 
 export const EXAM_CALENDAR_STORAGE_KEY = 'ai-exam-survival:exam-calendar:v1';
 
-export const EXAM_GRADES = ['9', '10', '11', '12'] as const;
+export const EXAM_GRADES = ['8', '9', '10', '11', '12'] as const;
 export type ExamGrade = (typeof EXAM_GRADES)[number];
 
 /**
  * Stage 25: the subjects of a Turkish high school, with the same saved names as Quiz Center (shown in the language in use).
  * Same list as the Study Planner, so exams can be linked to plans.
  */
-export const EXAM_SUBJECT_CHOICES = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Revolution History', 'Geography', 'Philosophy', 'Religion', 'English', 'Health', 'Other'] as const;
+export const EXAM_SUBJECT_CHOICES = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Revolution History', 'Geography', 'Philosophy', 'Religion', 'English', 'Health', 'Turkish', 'Science', 'Other'] as const;
 /** The first (American) list, no longer offered. Exams saved with these names stay readable and keep their name. */
 export const LEGACY_EXAM_SUBJECTS = ['Algebra I', 'Algebra II', 'English Language Arts', 'Geometry', 'Spanish', 'World History'] as const;
 /** Every subject name a saved exam may have. */
@@ -178,7 +178,7 @@ export function summarizeUpcoming(upcoming: readonly Exam[], today: string) {
 export function validateExamDraft(draft: ExamDraft) {
   const errors: string[] = [];
   if (!(EXAM_SUBJECTS as readonly string[]).includes(draft.subject)) errors.push('Choose a subject.');
-  if (!(EXAM_GRADES as readonly string[]).includes(draft.grade)) errors.push('Choose a grade from 9 to 12.');
+  if (!(EXAM_GRADES as readonly string[]).includes(draft.grade)) errors.push('Choose a grade from 8 to 12.');
   if (!draft.title.trim()) errors.push('Write the exam title, for example “Unit 3 test”.');
   if (draft.title.trim().length > EXAM_LIMITS.title)
     errors.push(`Keep the exam title under ${EXAM_LIMITS.title} characters.`);

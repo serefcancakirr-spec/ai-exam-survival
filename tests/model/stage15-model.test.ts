@@ -103,8 +103,9 @@ test('grade 9 of these subjects uses only the MEB questions; the answer letter m
 
 // Stage 16: grade 10 of some subjects has MEB questions too (tested in stage16-model).
 test('grade 12, grade 9 English and grade 10 subjects without MEB questions keep exactly the shared sample questions', () => {
-  for (const subject of QUIZ_SUBJECTS) {
-    for (const grade of QUIZ_GRADES) {
+  // Stage 27A: grade 8 and its subjects are checked in stage27a-model.
+  for (const subject of QUIZ_SUBJECTS.slice(0, 10)) {
+    for (const grade of QUIZ_GRADES.filter((g) => g !== '8')) {
       if (usesMeb(grade, subject)) continue;
       // Stage 21A: the English level questions (A1–C1) are added after these and checked in stage21-model.
       const bank = QUIZ_QUESTION_BANK.filter((q) => q.grade === grade && q.subject === subject && !levelOfTopic(q.topic));

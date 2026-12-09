@@ -38,7 +38,7 @@ export type StudyPlannerData = {
  * Stage 25: the subjects of a Turkish high school, with the same saved names as Quiz Center (shown in the language in use).
  * Subjects saved before with the first (American) names (Algebra I, Spanish …) are kept and shown with their own name.
  */
-export const PLANNER_SUBJECT_OPTIONS = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Revolution History', 'Geography', 'Philosophy', 'Religion', 'English', 'Health', 'Other'];
+export const PLANNER_SUBJECT_OPTIONS = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Revolution History', 'Geography', 'Philosophy', 'Religion', 'English', 'Health', 'Turkish', 'Science', 'Other'];
 
 const STUDY_ACTIVITIES = [
   'Topic review',
@@ -202,7 +202,7 @@ export function getStudyPlannerIssues(
   const add = (code: PlannerIssue['code'], subject = '', index = -1) =>
     issues.push({ code, subject, index });
 
-  if (!['9', '10', '11', '12'].includes(data.grade)) add('grade');
+  if (!['8', '9', '10', '11', '12'].includes(data.grade)) add('grade');
 
   if (
     !Number.isInteger(data.dailyMinutes) ||

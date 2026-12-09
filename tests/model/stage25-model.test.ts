@@ -10,10 +10,10 @@ import { QUIZ_SUBJECTS } from '../../artifacts/ai-exam-survival/src/pages/quiz-q
 import { EN } from '../../artifacts/ai-exam-survival/src/i18n/translations-en';
 import { TR } from '../../artifacts/ai-exam-survival/src/i18n/translations-tr';
 
-const TURKISH = ['Matematik', 'Fizik', 'Kimya', 'Biyoloji', 'Edebiyat', 'Tarih', 'T.C. İnkılap Tarihi ve Atatürkçülük', 'Coğrafya', 'Felsefe', 'Din Kültürü ve Ahlak Bilgisi', 'İngilizce', 'Sağlık Bilgisi ve Trafik Kültürü', 'Diğer'];
+const TURKISH = ['Matematik', 'Fizik', 'Kimya', 'Biyoloji', 'Edebiyat', 'Tarih', 'T.C. İnkılap Tarihi ve Atatürkçülük', 'Coğrafya', 'Felsefe', 'Din Kültürü ve Ahlak Bilgisi', 'İngilizce', 'Sağlık Bilgisi ve Trafik Kültürü', 'Türkçe', 'Fen Bilimleri', 'Diğer']; // Stage 27A added Türkçe and Fen Bilimleri (grade 8)
 const OLD = ['Algebra I', 'Algebra II', 'English Language Arts', 'Geometry', 'Spanish', 'World History'];
 
-test('planner and calendar offer the same 13 Turkish high school subjects, none of the old American ones', () => {
+test('planner and calendar offer the same 15 subjects (13 high school + Türkçe and Fen Bilimleri for grade 8), none of the old American ones', () => {
   assert.deepEqual([...EXAM_SUBJECT_CHOICES], PLANNER_SUBJECT_OPTIONS);
   assert.deepEqual(PLANNER_SUBJECT_OPTIONS.map((s) => TR[`subject.${s}` as keyof typeof TR]), TURKISH);
   for (const s of PLANNER_SUBJECT_OPTIONS) assert.ok(EN[`subject.${s}` as keyof typeof EN], `EN name for ${s}`);
@@ -31,7 +31,7 @@ test('exams saved with an old subject name are still read (never treated as brok
     assert.equal(isSavedExamCalendarData({ version: 1, exams: [exam(subject)] }), true, subject);
   }
   assert.equal(isSavedExamCalendarData({ version: 1, exams: [exam('Astrology')] }), false);
-  assert.equal(EXAM_SUBJECTS.length, 19);
+  assert.equal(EXAM_SUBJECTS.length, 21);
 });
 
 test('example exams use the new subjects', () => {
