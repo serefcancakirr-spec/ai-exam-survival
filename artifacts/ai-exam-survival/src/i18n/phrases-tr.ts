@@ -540,6 +540,8 @@ const COACH: Record<string, string> = {
   'Give me 3 exam-style questions of increasing difficulty so I can practise calmly, with hints if I get stuck.':
     'Sakin bir şekilde pratik yapabilmem için giderek zorlaşan 3 sınav tarzı soru ver; takılırsam ipucu ver.',
   // grade and problem tips
+  'In grade 8, the LGS covers only this year’s topics. Study a little every day and solve a few questions from each subject every week.':
+    '8. sınıfta LGS yalnızca bu yılın konularını kapsar. Her gün biraz çalış ve her hafta her dersten birkaç soru çöz.',
   'Grade 9 is the best time to build habits. Short, regular sessions now make the later years much easier.':
     '9. sınıf alışkanlık kazanmak için en iyi zaman. Şimdi yapacağın kısa ve düzenli oturumlar sonraki yılları çok kolaylaştırır.',
   'In grade 10, topics start to connect. When something new feels hard, check which earlier topic it builds on.':

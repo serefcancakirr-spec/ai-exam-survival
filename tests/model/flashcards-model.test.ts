@@ -166,7 +166,7 @@ test('card and deck checks give clear messages', () => {
   assert.equal(validateCardDraft({ front: 'x'.repeat(201), answer: 'a', explanation: '' }).length, 1);
   assert.deepEqual(validateDeckDraft({ name: '', grade: '13', subject: 'Art', topic: '' }), [
     'Give the deck a name.',
-    'Choose a grade from 9 to 12.',
+    'Choose a grade from 8 to 12.', // Stage 27A
     'Choose a subject.',
   ]);
 });

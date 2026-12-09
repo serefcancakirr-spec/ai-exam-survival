@@ -78,7 +78,8 @@ test('every grade gets all 250 level questions with stable ids; the correct answ
 });
 
 test('the older 20 English questions keep their ids and stay under "general"', () => {
-  for (const grade of QUIZ_GRADES) {
+  // Stage 27A: grade 8 and its subjects are checked in stage27a-model.
+  for (const grade of QUIZ_GRADES.filter((g) => g !== '8')) {
     QUESTION_SEEDS.English.forEach((seed, i) => {
       const q = QUIZ_QUESTION_BANK.find((x) => x.id === `${grade}-english-${i + 1}`)!;
       assert.equal(q.prompt, seed.prompt);
@@ -103,7 +104,7 @@ test('a level shows only its own topics and questions; other subjects ignore lev
 });
 
 test('suggested levels: grade 9 A2, grade 10 B1, grade 11 B1, grade 12 B2', () => {
-  assert.deepEqual(SUGGESTED_LEVEL, { '9': 'A2', '10': 'B1', '11': 'B1', '12': 'B2' });
+  assert.deepEqual(SUGGESTED_LEVEL, { '8': 'A2', '9': 'A2', '10': 'B1', '11': 'B1', '12': 'B2' });
 });
 
 test('English questions stay in English in Turkish mode; the level and focus are found by the question text', () => {

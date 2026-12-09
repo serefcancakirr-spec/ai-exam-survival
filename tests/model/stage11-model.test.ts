@@ -9,7 +9,8 @@ import { mebOutcome } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank
 import { deckName, deckTopic, learningName, localizeCard, localizeQuestion, topicName } from '../../artifacts/ai-exam-survival/src/i18n/content';
 
 // Stage 22B-2b: Felsefe and Din Kültürü have only Turkish MEB questions (stage22b2b-model).
-const TRANSLATED = QUIZ_SUBJECTS.filter((s) => s !== 'English' && s !== 'Philosophy' && s !== 'Religion');
+// Stage 27A: Türkçe, Fen Bilimleri and İnkılap Tarihi have no shared samples (grade 8 LGS questions only, written in Turkish).
+const TRANSLATED = QUIZ_SUBJECTS.filter((s) => s !== 'English' && s !== 'Philosophy' && s !== 'Religion' && QUESTION_SEEDS[s].length > 0);
 // Numbers (with decimal point or comma) in a text, so a translation cannot change a value by mistake.
 const numbers = (text: string) => (text.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace('.', ',')).sort();
 
@@ -51,7 +52,9 @@ test('translations keep every number of the English question, options and explan
 
 test('in Turkish every question of the bank is shown in Turkish and the correct answer does not change', () => {
   // Stage 15: grade 9 MEB questions are written in Turkish and have no English seed (tested in stage15-model).
-  for (const question of QUIZ_QUESTION_BANK.filter((q) => !mebOutcome(q))) {
+  // Stage 27A: grade 8 LGS questions are written in Turkish; they are shown as they are.
+  for (const question of QUIZ_QUESTION_BANK.filter((q) => q.grade === '8' && q.subject !== 'English')) assert.equal(localizeQuestion(question, 'tr').prompt, question.prompt);
+  for (const question of QUIZ_QUESTION_BANK.filter((q) => !mebOutcome(q) && q.grade !== '8')) {
     const shown = localizeQuestion(question, 'tr');
     if (question.subject === 'English') {
       assert.equal(shown, question, 'English question changed');
@@ -88,7 +91,8 @@ test('a quiz result saved earlier (JSON in the browser) is shown in Turkish too,
 });
 
 test('every quiz topic and starter-deck topic has a Turkish name; English mode keeps the name', () => {
-  for (const q of QUIZ_QUESTION_BANK.filter((x) => !mebOutcome(x))) assert.ok(TOPICS_TR[q.topic], `topic ${q.topic}`);
+  // Stage 27A: grade 8 LGS topics are already Turkish (like the MEB themes).
+  for (const q of QUIZ_QUESTION_BANK.filter((x) => !mebOutcome(x) && x.grade !== '8')) assert.ok(TOPICS_TR[q.topic], `topic ${q.topic}`);
   for (const d of STARTER_DECKS) assert.ok(TOPICS_TR[d.topic], `deck topic ${d.topic}`);
   assert.equal(topicName('Algebra', 'tr'), 'Cebir');
   assert.equal(topicName('Algebra', 'en'), 'Algebra');
