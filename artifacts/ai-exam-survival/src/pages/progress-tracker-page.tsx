@@ -29,6 +29,8 @@ import {
 import { Menti } from '@/components/menti';
 import { learningName } from '@/i18n/content';
 import { useI18n } from '@/i18n/i18n';
+import { EXAM_STORAGE_KEY } from './exam-mode-model';
+import { examModeDates } from './home-today-model';
 
 /** "November 5, 2026" / "5 Kasım 2026": the long date without the weekday. */
 function useShortDate() {
@@ -38,6 +40,15 @@ function useShortDate() {
 }
 
 /** READ ONLY: this page only ever calls localStorage.getItem. */
+/** Stage 28A: exam mode results also count as days with activity (read only). */
+function readExamRaw(): string | null {
+  try {
+    return window.localStorage.getItem(EXAM_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 function readRaw(): Record<SourceName, string | null> {
   const read = (key: string) => {
     try {
@@ -341,12 +352,14 @@ export default function ProgressTrackerPage() {
   const shortDate = useShortDate();
   const [today, setToday] = useState(getTodayKey);
   const [raw, setRaw] = useState<Record<SourceName, string | null>>(() => (typeof window === 'undefined' ? EMPTY_RAW : readRaw()));
+  const [examRaw, setExamRaw] = useState<string | null>(() => (typeof window === 'undefined' ? null : readExamRaw()));
 
   // Pick up changes made in other tabs or after the tablet wakes up. Still read only.
   useEffect(() => {
     const refresh = () => {
       setToday(getTodayKey());
       setRaw(readRaw());
+      setExamRaw(readExamRaw());
     };
     const timer = window.setInterval(() => setToday(getTodayKey()), 60_000);
     window.addEventListener('focus', refresh);
@@ -359,8 +372,9 @@ export default function ProgressTrackerPage() {
   }, []);
 
   const sources = useMemo(() => readAllSources(raw), [raw]);
-  const overview = useMemo(() => buildOverview(sources, today), [sources, today]);
-  const activity = useMemo(() => buildActivity(sources, today), [sources, today]);
+  const examDates = useMemo(() => examModeDates(examRaw), [examRaw]);
+  const overview = useMemo(() => buildOverview(sources, today, examDates), [sources, today, examDates]);
+  const activity = useMemo(() => buildActivity(sources, today, examDates), [sources, today, examDates]);
   const plannerWeek = useMemo(() => buildPlannerWeek(sources.planner.data, today), [sources, today]);
   const subjects = useMemo(() => buildSubjectRows(sources, today), [sources, today]);
   const topics = useMemo(() => buildTopicResults(sources), [sources]);

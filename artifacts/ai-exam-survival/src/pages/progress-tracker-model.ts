@@ -160,14 +160,14 @@ export function quizAverage(attempts: readonly QuizAttempt[]) {
   return attempts.length === 0 ? null : Math.round(attempts.reduce((total, a) => total + a.percentage, 0) / attempts.length);
 }
 
-export function buildOverview(sources: AllSources, today: string) {
+export function buildOverview(sources: AllSources, today: string, examDates: readonly string[] = []) {
   const attempts = sources.quiz.data ?? [];
   const tasks = studyTasks(sources.planner.data);
   const cards = sources.flashcards.data?.cards ?? [];
   const progress = sources.flashcards.data?.progress ?? {};
   const mastered = cards.filter((card) => getCardStatus(progress[card.id]) === 'mastered').length;
   const reviewed = cards.filter((card) => progress[card.id]).length;
-  const activity = buildActivity(sources, today);
+  const activity = buildActivity(sources, today, examDates);
   return {
     quizzes: attempts.length,
     quizCapReached: attempts.length >= MAX_SAVED_QUIZZES,
@@ -362,9 +362,13 @@ export const ACTIVITY_LABELS: Record<ActivityType, string> = {
  * Every activity we can date:
  * quizzes (finish time), flashcards (each card's LAST review only), prep steps (completion time),
  * Planner sessions marked done (counted on their PLANNED date, only up to today: an approximation).
+ * Stage 28A: finished practice exams (`examDates`, their local finish days from exam mode) count as quizzes.
  */
-export function collectActivity(sources: AllSources, today: string) {
+export function collectActivity(sources: AllSources, today: string, examDates: readonly string[] = []) {
   const events: Array<{ date: string; type: ActivityType }> = [];
+  examDates.forEach((d) => {
+    if (d <= today) events.push({ date: d, type: 'quiz' });
+  });
   (sources.quiz.data ?? []).forEach((a) => {
     const d = localDateOf(a.completedAt);
     if (d && d <= today) events.push({ date: d, type: 'quiz' });
@@ -408,8 +412,8 @@ export function currentStreak(activeDates: ReadonlySet<string>, today: string) {
   return count;
 }
 
-export function buildActivity(sources: AllSources, today: string) {
-  const events = collectActivity(sources, today);
+export function buildActivity(sources: AllSources, today: string, examDates: readonly string[] = []) {
+  const events = collectActivity(sources, today, examDates);
   const activeDates = new Set(events.map((e) => e.date));
   const sorted = [...activeDates].sort();
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6)).map((date) => {
