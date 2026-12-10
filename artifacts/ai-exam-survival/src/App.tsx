@@ -11,6 +11,7 @@ import { GuideButton, UsageGuide } from '@/guide/usage-guide';
 import SiteHeader from '@/components/site-header';
 import ScrollManager from '@/components/scroll-manager';
 import { Menti } from '@/components/menti';
+import { HomeToday } from '@/pages/home-today';
 import { dayPart, type DayPart } from '@/components/menti-moods';
 import { LanguageProvider, useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
@@ -159,6 +160,8 @@ function Home() {
           </div>
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#39aaa2]/70 to-transparent" />
         </section>
+
+        <HomeToday />
 
         <section className="mx-auto max-w-[1240px] px-5 pb-8 pt-10 sm:px-8 sm:pt-12">
           <div className="flex flex-col gap-5 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">

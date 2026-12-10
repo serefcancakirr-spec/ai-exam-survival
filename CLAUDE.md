@@ -19,8 +19,8 @@ Reply in the language the teacher writes in (usually Turkish).
   `PORT=4180 BASE_PATH=/ pnpm run build` and `PORT=4180 BASE_PATH=/ pnpm run serve` (both variables are required).
 - Typecheck: `pnpm run typecheck` in `artifacts/ai-exam-survival`.
 - All tests (typecheck, build, logic tests, browser tests): `bash tests/run-tests.sh` from the repository root.
-  Expected today: logic 280/280; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
-  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks).
+  Expected today: logic 286/286; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
+  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page).
   Every browser test except stage24 runs with `tests/browser/guide-seen.cjs` (the app reads the guide as seen, nothing is written, so it does not open over the page).
   Add new tests for each stage under `tests/model` (node:test, TypeScript) or `tests/browser` (Playwright, clock fixed to 5 Nov 2026, Europe/Istanbul).
 - Pages: Home, Study Planner, Quiz Center, Smart Flashcards, Exam Calendar (month view + preparation steps), AI Study Coach (rule-based, no live AI), Progress Tracker, About and Privacy (`/about`, Stage 17).
@@ -351,6 +351,18 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   Added only on tap; ids `english-grade-8-u<n>`, `<subject>-grade-8`; grade 8; names "8. sınıf İngilizce – Arkadaşlık",
   "8. sınıf Fen Bilimleri – anahtar kavramlar" / "Science 8 – key concepts". No new storage key. Never "MEB onaylı".
 
+## Countdown and streak on the home page (Stage 28A; teacher chose 1A = LGS and YKS both, 2A = home page only)
+- `src/pages/home-today-model.ts` (pure, tested) and `src/pages/home-today.tsx` (`HomeToday`, in `App.tsx` right under the home hero):
+  card "Sınavlara kalan gün" (`home-countdown`: `countdown-lgs-days`, `countdown-yks-days`, nearest Exam Calendar exam `countdown-calendar`)
+  and card "Çalışma serisi" (`home-streak`: value, best, 7-day row, Menti message by tone start / today / keep / restart, links to Quiz Center
+  and Progress Tracker). Texts are `home.today.*` keys.
+- Official dates in `BIG_EXAMS` (checked 10 Dec 2026): LGS 13 June 2027 (MEB announcement), YKS TYT 19 June, AYT and YDT 20 June 2027
+  (ÖSYM 2027 calendar PDF). A row disappears after its (last) exam day; add the 2028 dates when MEB and ÖSYM announce them.
+- Streak = the Progress Tracker rule (days in a row up to today or yesterday). Stage 28A added finished practice exams (exam mode
+  `finishedAt`) as days with activity, counted as quizzes in the weekly chart (`examDates` parameter of `buildActivity` / `buildOverview`).
+- Read only (getItem): no new storage key, nothing written. Next: 28B visitor counter (GoatCounter; teacher chose to show the number on
+  the site and to see details on goatcounter.com; plan, privacy text update and samples first).
+
 ## Felsefe and Din Kültürü in Quiz Center (Stage 22B-2b)
 - New quiz subjects `Philosophy` (Felsefe, grades 10–11 only) and `Religion` (Din Kültürü ve Ahlak Bilgisi, grades 9–12),
   appended at the END of `QUIZ_SUBJECTS` (the answer letters of the older questions depend on the subject order). English
@@ -472,7 +484,9 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   27A built and tested, backup tag `backup/before-stage-27a` (local only); merged into `main` (PR #35), deployed, tested on the tablet and approved by the teacher.
   27B (LGS exam mode; teacher chose A: 90 new questions; samples approved): built and tested, backup tag `backup/before-stage-27b` (local only); merged into `main` (PR #36), deployed, tested on the tablet and approved by the teacher. 
   27C (grade 8 decks; plan and samples approved, teacher chose A = fill English decks from the unit's language examples and asked for
-  40 cards per deck): built and tested, backup tag `backup/before-stage-27c` (local only); PR #37 opened, waiting for the merge.
+  40 cards per deck): built and tested, backup tag `backup/before-stage-27c` (local only); merged into `main` (PR #37), deployed, tested on the tablet and approved by the teacher. Stage 27 (grade 8) is done.
+- Stage 28 (teacher's idea "Seri takibi ve sayaç"; split: 28A countdown + streak, 28B visitor counter): 28A plan (1A, 2A) and samples
+  approved; built and tested, backup tag `backup/before-stage-28a` (local only); PR #38 opened, waiting for the merge.
 - Network: the personal environment also allows dokuman.osym.gov.tr, www.osym.gov.tr, dergipark.org.tr, www.wgtn.ac.nz
   (ÖSYM booklets and word-list sources for Stage 22D).
 - Order approved by the teacher: 19A → 19B (grade 11 History, Geography, Literature) → Stage 20 new calm design (teacher asked
