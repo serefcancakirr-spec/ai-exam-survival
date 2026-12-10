@@ -40,12 +40,12 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
 (async () => {
   const browser = await chromium.launch();
 
-  await check('[tr] "Sınıfıma göre desteler" box: 4 grade buttons, grade 9 shows its 8 themes; a visit adds nothing', async () => {
+  await check('[tr] "Sınıfıma göre desteler" box: 5 grade buttons (8 added in Stage 27C), grade 9 shows its 8 themes; a visit adds nothing', async () => {
     const { context, page } = await open(browser);
     const box = await tid(page, 'grade-decks').innerText();
     assert(box.includes('Sınıfıma göre desteler') && box.includes('MEB İngilizce programının her teması'), box);
     const grades = await page.locator('[data-testid^="button-grade-decks-"]').allInnerTexts();
-    assert(grades.join(',') === '9. sınıf,10. sınıf,11. sınıf,12. sınıf', grades.join(','));
+    assert(grades.join(',') === '8. sınıf,9. sınıf,10. sınıf,11. sınıf,12. sınıf', grades.join(','));
     assert((await tid(page, 'button-grade-decks-9').getAttribute('aria-pressed')) === 'true', 'grade 9 first');
     const labels = await page.locator('[data-testid^="button-add-grade-deck-english-"]').allInnerTexts();
     assert(labels.length === 8 && labels[0] === '+ Tema 1 · Okul Hayatı' && labels[7] === '+ Tema 8 · Evren ve Gelecek', labels.join(','));

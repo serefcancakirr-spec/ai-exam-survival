@@ -116,7 +116,8 @@ async function open(browser, { lang = 'tr', at = '/', viewport = { width: 800, h
     await page.selectOption('[data-testid="select-filter-grade"]', '8');
     await page.waitForTimeout(300);
     assert((await tid(page, 'grade-decks').count()) === 1, 'grade-decks box gone');
-    assert((await page.locator('[data-testid^="button-add-grade-deck-english-"]').count()) > 0, 'grade deck buttons');
+    // Stage 27C: grade 8 now has its own decks, so the box follows the filter to grade 8.
+    assert((await page.locator('[data-testid^="button-add-grade8-english-"]').count()) === 10, 'grade 8 deck buttons');
     await context.close();
   });
 
