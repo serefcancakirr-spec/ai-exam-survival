@@ -12,6 +12,7 @@ import SiteHeader from '@/components/site-header';
 import ScrollManager from '@/components/scroll-manager';
 import { Menti } from '@/components/menti';
 import { HomeToday } from '@/pages/home-today';
+import { VisitTotal, VisitTracker } from '@/analytics/visit-counter-ui';
 import { dayPart, type DayPart } from '@/components/menti-moods';
 import { LanguageProvider, useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
@@ -247,6 +248,7 @@ function Home() {
           <p className="text-[11px] leading-relaxed text-[#596a72]">{t('home.footerText')}<FooterAboutLink /></p>
           <a href="#all-tools" className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-tools">{t('home.footerExplore')} <ArrowUpRight size={13} /></a>
         </div>
+        <VisitTotal />
       </footer>
     </div>
   );
@@ -325,6 +327,7 @@ function App() {
           <MentiChat />
           <UpdateNotice />
           <UsageGuide />
+          <VisitTracker />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
