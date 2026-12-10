@@ -486,7 +486,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   27C (grade 8 decks; plan and samples approved, teacher chose A = fill English decks from the unit's language examples and asked for
   40 cards per deck): built and tested, backup tag `backup/before-stage-27c` (local only); merged into `main` (PR #37), deployed, tested on the tablet and approved by the teacher. Stage 27 (grade 8) is done.
 - Stage 28 (teacher's idea "Seri takibi ve sayaç"; split: 28A countdown + streak, 28B visitor counter): 28A plan (1A, 2A) and samples
-  approved; built and tested, backup tag `backup/before-stage-28a` (local only); waiting for the teacher's "Aç" for the PR.
+  approved; built and tested, backup tag `backup/before-stage-28a` (local only); PR #38 opened, waiting for the merge.
 - Network: the personal environment also allows dokuman.osym.gov.tr, www.osym.gov.tr, dergipark.org.tr, www.wgtn.ac.nz
   (ÖSYM booklets and word-list sources for Stage 22D).
 - Order approved by the teacher: 19A → 19B (grade 11 History, Geography, Literature) → Stage 20 new calm design (teacher asked
