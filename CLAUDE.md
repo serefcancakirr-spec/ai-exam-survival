@@ -499,7 +499,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
 - Stage 28 (teacher's idea "Seri takibi ve sayaç"; split: 28A countdown + streak, 28B visitor counter): 28A plan (1A, 2A) and samples
   approved; built and tested, backup tag `backup/before-stage-28a` (local only); merged into `main` (PR #38), deployed, tested on the tablet and approved by the teacher.
   28B (GoatCounter; teacher made the account `aiexamsurvival`; plan and samples approved): built and tested, backup tag
-  `backup/before-stage-28b` (local only); merged into `main` (PR #39), deployed; tablet test in progress.
+  `backup/before-stage-28b` (local only); merged into `main` (PR #39), deployed, tested on the tablet and approved by the teacher. Stage 28 is done.
 - Network: the personal environment also allows dokuman.osym.gov.tr, www.osym.gov.tr, dergipark.org.tr, www.wgtn.ac.nz
   (ÖSYM booklets and word-list sources for Stage 22D).
 - Order approved by the teacher: 19A → 19B (grade 11 History, Geography, Literature) → Stage 20 new calm design (teacher asked
