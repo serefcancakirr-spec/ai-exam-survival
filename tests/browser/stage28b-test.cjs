@@ -35,8 +35,10 @@ async function open(browser, { base = BASE, lang = 'tr', total = '{"count_unique
     if (!automated) Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false });
   }, [lang, automated]);
   const counts = [];
+  const asked = [];
   await context.route(`${GC}/**`, (route) => {
     const url = new URL(route.request().url());
+    asked.push(url.pathname);
     if (url.pathname === '/count') {
       counts.push(url);
       return route.fulfill({ status: 200, contentType: 'image/gif', body: GIF });
@@ -50,19 +52,23 @@ async function open(browser, { base = BASE, lang = 'tr', total = '{"count_unique
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${base}/`);
   await page.waitForTimeout(900);
-  return { context, page, counts };
+  return { context, page, counts, asked };
 }
 const storage = (page) => page.evaluate(() => Object.keys(localStorage).sort().join(','));
 
 (async () => {
   const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP aiexamsurvival.com.tr 127.0.0.1'] });
 
-  await check('[tr] home shows the site total "1.234"; nothing counted outside the real site; nothing saved', async () => {
-    const { context, page, counts } = await open(browser);
-    assert((await tid(page, 'visit-total').innerText()) === 'Bu site şimdiye kadar 1.234 kez ziyaret edildi.', await tid(page, 'visit-total').innerText());
-    assert(counts.length === 0, `counted on ${BASE}: ${counts.length}`);
-    assert((await storage(page)) === '', `wrote: ${await storage(page)}`);
-    await context.close();
+  await check('[tr] real site: home shows the site total "1.234"; outside the real site GoatCounter is never asked; nothing saved', async () => {
+    const real = await open(browser, { base: REAL });
+    assert((await tid(real.page, 'visit-total').innerText()) === 'Bu site şimdiye kadar 1.234 kez ziyaret edildi.', await tid(real.page, 'visit-total').innerText());
+    assert((await storage(real.page)) === '', `wrote: ${await storage(real.page)}`);
+    await real.context.close();
+    const local = await open(browser);
+    assert(local.asked.length === 0, `asked on ${BASE}: ${local.asked.join(',')}`);
+    assert((await tid(local.page, 'visit-total').count()) === 0, 'total shown outside the real site');
+    assert((await storage(local.page)) === '', `wrote: ${await storage(local.page)}`);
+    await local.context.close();
   });
 
   await check('real site: one count per opened page (path, title, screen; no saved data); total still shown', async () => {
@@ -82,15 +88,15 @@ const storage = (page) => page.evaluate(() => Object.keys(localStorage).sort().j
     await context.close();
   });
 
-  await check('real site in an automated browser: nothing counted', async () => {
-    const { context, counts } = await open(browser, { base: REAL, automated: true });
+  await check('real site in an automated browser: GoatCounter is never asked', async () => {
+    const { context, asked } = await open(browser, { base: REAL, automated: true });
     await context.close();
-    assert(counts.length === 0, String(counts.length));
+    assert(asked.length === 0, asked.join(','));
   });
 
   await check('no total from GoatCounter (not found / broken answer): the line is hidden, no error', async () => {
     for (const total of [null, 'not json', '{"count":"0"}']) {
-      const { context, page } = await open(browser, { total });
+      const { context, page } = await open(browser, { base: REAL, total });
       const n = await tid(page, 'visit-total').count();
       await context.close();
       assert(n === 0, `shown for ${total}`);
@@ -98,7 +104,7 @@ const storage = (page) => page.evaluate(() => Object.keys(localStorage).sort().j
   });
 
   await check('[en] total line and the privacy text', async () => {
-    const { context, page } = await open(browser, { lang: 'en' });
+    const { context, page } = await open(browser, { base: REAL, lang: 'en' });
     assert((await tid(page, 'visit-total').innerText()) === 'This site has been visited 1,234 times so far.', await tid(page, 'visit-total').innerText());
     await page.goto(`${BASE}/about`);
     const text = await page.locator('main').innerText();

@@ -369,7 +369,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   referring site only, screen size, cache buster), only on aiexamsurvival.com.tr / www and never when `navigator.webdriver` is true
   (tests, dev and previews never count). No count.js, no cookies, no storage. `VisitTotal` at the bottom of the home footer
   (`visit-total`): "Bu site şimdiye kadar {count} kez ziyaret edildi." from `/counter/TOTAL.json` (GoatCounter caches it up to 4 hours);
-  hidden when it cannot be read. The service worker leaves GoatCounter requests alone.
+  asked for only on the real site with the same rule as counting (so tests and previews never contact GoatCounter); hidden when it cannot be read. The service worker leaves GoatCounter requests alone.
 - Privacy: `about.privacy3` says what is sent and that GoatCounter stores no IP address or browser string (checked in the GoatCounter
   source docs: sessions.md, gdpr.md); `about.updated` = Aralık 2026. Tests answer GoatCounter's addresses inside the browser
   (`stage28b-test` maps aiexamsurvival.com.tr to the local server).

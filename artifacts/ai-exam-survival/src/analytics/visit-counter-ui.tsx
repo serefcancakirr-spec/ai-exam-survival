@@ -32,6 +32,8 @@ export function VisitTotal() {
   const { t, locale } = useI18n();
   const [total, setTotal] = useState<number | null>(null);
   useEffect(() => {
+    // Same rule as counting: only the real site asks GoatCounter (tests, dev and previews never do).
+    if (typeof window === 'undefined' || !shouldCount(window.location.hostname, navigator.webdriver === true)) return;
     let alive = true;
     fetch(TOTAL_URL, { credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then((r) => (r.ok ? r.json() : null))
