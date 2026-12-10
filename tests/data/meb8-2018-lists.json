@@ -1,0 +1,517 @@
+{
+ "source": "MEB öğretim programları (mufredat.meb.gov.tr): Fen Bilimleri 2018 (PID 325), Matematik 2018 (329), Türkçe 2019 (663), T.C. İnkılap Tarihi ve Atatürkçülük 2018 (355), Din Kültürü ve Ahlak Bilgisi 4-8 2018 (318), İngilizce 2-8 2018 (327). Lists typed from the grade 8 pages; texts = pdftotext of the grade 8 outcomes (whitespace joined).",
+ "science": {
+  "units": {
+   "1": "Mevsimler ve İklim",
+   "2": "DNA ve Genetik Kod",
+   "3": "Basınç",
+   "4": "Madde ve Endüstri",
+   "5": "Basit Makineler",
+   "6": "Enerji Dönüşümleri ve Çevre Bilimi",
+   "7": "Elektrik Yükleri ve Elektrik Enerjisi"
+  },
+  "concepts": {
+   "1": [
+    "Dünya’nın dönme ekseni",
+    "dolanma düzlemi",
+    "ısı enerjisi",
+    "mevsimler",
+    "iklim",
+    "iklim bilimi",
+    "iklim bilimci",
+    "küresel iklim değişiklikleri"
+   ],
+   "2": [
+    "DNA’nın yapısı",
+    "DNA’nın kendini eşlemesi",
+    "nükleotid",
+    "gen",
+    "kromozom",
+    "genotip",
+    "fenotip",
+    "saf döl",
+    "melez döl",
+    "baskın",
+    "çekinik",
+    "çaprazlama",
+    "cinsiyet",
+    "akraba evlilikleri",
+    "mutasyon",
+    "modifikasyon",
+    "adaptasyon",
+    "doğal seçilim",
+    "varyasyon",
+    "genetik mühendisliği",
+    "yapay seçilim",
+    "biyoteknolojik çalışmalar",
+    "biyoteknoloji uygulamalarının çevreye etkisi"
+   ],
+   "3": [
+    "basınç",
+    "katı basıncını etkileyen değişkenler",
+    "sıvı basıncını etkileyen değişkenler",
+    "basıncın günlük yaşam ve teknolojideki uygulamaları"
+   ],
+   "4": [
+    "grup",
+    "periyot",
+    "periyodik sistemin sınıflandırılması",
+    "fiziksel değişim",
+    "kimyasal değişim",
+    "kimyasal tepkimelerin oluşumu",
+    "kütlenin korunumu",
+    "asit",
+    "baz",
+    "pH",
+    "asit yağmurları",
+    "asit yağmurlarına karşı çözüm önerileri",
+    "ısı ve öz ısının bağlı olduğu faktörler",
+    "ithal edilen kimyasal ürünler",
+    "ihraç edilen kimyasal ürünler",
+    "kimya temelli meslekler"
+   ],
+   "5": [
+    "sabit makara",
+    "hareketli makara",
+    "palanga",
+    "kaldıraç",
+    "eğik düzlem",
+    "çıkrık",
+    "basit makinelerin kullanım alanları"
+   ],
+   "6": [
+    "besin zinciri",
+    "besin ağı",
+    "üretici",
+    "tüketici",
+    "ayrıştırıcı",
+    "ekoloji piramidi",
+    "biyolojik birikim",
+    "fotosentez",
+    "fotosentez hızını etkileyen faktörler",
+    "solunum",
+    "oksijensiz solunum",
+    "oksijenli solunum",
+    "su döngüsü",
+    "oksijen döngüsü",
+    "azot döngüsü",
+    "karbon döngüsü",
+    "ozon tabakası",
+    "küresel ısınma",
+    "sürdürülebilir yaşam",
+    "kaynakların tasarruflu kullanımı",
+    "geri dönüşüm"
+   ],
+   "7": [
+    "elektrik yükleri",
+    "elektrik yükleri arasındaki itme ve çekme kuvvetleri",
+    "elektriklenme çeşitleri",
+    "pozitif yüklü cisim",
+    "negatif yüklü cisim",
+    "elektroskop",
+    "topraklama",
+    "güç santralleri"
+   ]
+  },
+  "content": "Fen, Mühendislik ve Girişimcilik Uygulamaları: Yıl Sonu Bilim Şenliği (Öğrencilerin 12 8,3 yıl içerisinde ortaya çıkardıkları ürünü etkili bir şekilde sunmaları beklenir.) Toplam 61 144 100 F.8.1. Mevsimler ve İklim / Dünya ve Evren Bu ünitede öğrencilerin; mevsimlerin oluşumunda Dünya'nın hareketlerinin, konumunun ve birim yüzeye düşen ışığın etkisini kavramaları; iklimlerin oluşumu ve hava olayları hakkında bilgi edinmeleri; iklim bilimi hakkında bilgi sahibi olmaları; küresel iklim değişiklikleri ve etkileri hakkında bilgi ve beceriler kazanmaları hedeflenmektedir. F.8.1.1. Mevsimlerin Oluşumu Önerilen Süre: 8 ders saati Konu / Kavramlar: Dünya’nın dönme ekseni, dolanma düzlemi, ısı enerjisi, mevsimler F.8.1.1.1. Mevsimlerin oluşumuna yönelik tahminlerde bulunur. a. Dünya’nın dönme ekseni olduğuna değinilir. b. Dünya’nın dönme ekseni ile Güneş etrafındaki dolanma düzlemi arasındaki ilişkiye değinilir. c. Işığın birim yüzeye düşen enerji miktarının mevsimler üzerindeki etkisine değinilir. F.8.1.2. İklim ve Hava Hareketleri Önerilen Süre: 6 ders saati Konu / Kavramlar: : İklim, iklim bilimi, iklim bilimci, küresel iklim değişiklikleri F.8.1.2.1. İklim ve hava olayları arasındaki farkı açıklar. F.8.1.2.2. İklim biliminin (klimatoloji) bir bilim dalı olduğunu ve bu alanda çalışan uzmanlara iklim bilimci (klimatolog) adı verildiğini söyler. 47 Fen Bilimleri Dersi Öğretim Programı F.8.2. DNA ve Genetik Kod / Canlılar ve Yaşam Bu ünitede öğrencilerin; DNA ve genetik kod ile ilişkili kavramları açıklamaları ve aralarındaki ilişkileri keşfetmeleri, kalıtım, mutasyon, modifikasyon, adaptasyon, seçilim, varyasyon, genetik mühendisliği ve biyoteknoloji uygulamalarının farkında olmaları ve olumlu/olumsuz etkilerini tartışmalarına ilişkin bilgi ve beceriler kazanmaları amaçlanmaktadır. F.8.2.1. DNA ve Genetik Kod Önerilen Süre: 4 ders saati Konu / Kavramlar: DNA’nın yapısı, DNA’nın kendini eşlemesi, nükleotid, gen, kromozom F.8.2.1.1. Nükleotid, gen, DNA ve kromozom kavramlarını açıklayarak bu kavramlar arasında ilişki kurar. Bazların isimleri verilirken pürin ve pirimidin ayrımına girilmez. F.8.2.1.2. DNA’nın yapısını model üzerinde gösterir. a. Hidrojen, glikozit, ester, fosfodiester bağlarına girilmez. b. DNA’daki hataların onarılıp onarılmadığı belirtilir. c. DNA’daki nükleotid hesaplamaları verilmez. F.8.2.1.3. DNA’nın kendini nasıl eşlediğini ifade eder. a. Replikasyon ifadesi kullanılmaz. b. Eşlenme deneyleri anlatılmaz. c. Eşlenme ile ilgili hesaplama sorularına girilmez. F.8.2.2. Kalıtım Önerilen Süre: 10 ders saati Konu / Kavramlar: Gen, genotip, fenotip, saf döl, melez döl, baskın, çekinik, çaprazlama, cinsiyet, akraba evlilikleri F.8.2.2.1. Kalıtım ile ilgili kavramları tanımlar. a. Gen, fenotip, genotip, saf döl ve melez döl kavramlarına değinilir. b. Baskın ve çekinik gen kavramlarına değinilir. F.8.2.2.2. Tek karakter çaprazlamaları ile ilgili problemler çözerek sonuçlar hakkında yorum yapar. a. Çaprazlamalarda sadece bezelye karakterleri kullanılır. b. Diğer canlılarda da karakterlerin aktarımının benzer olduğu vurgulanır. c. İnsanda çocuğun cinsiyetinin babadan gelen eşey kromozomu ile belirlendiği vurgulanır. F.8.2.2.3. Akraba evliliklerinin genetik sonuçlarını tartışır. F.8.2.3. Mutasyon ve Modifikasyon Önerilen Süre: 2 ders saati Konu / Kavramlar: Mutasyon, modifikasyon F.8.2.3.1. Örneklerden yola çıkarak mutasyonu açıklar. F.8.2.3.2. Örneklerden yola çıkarak modifikasyonu açıklar. F.8.2.3.3. Mutasyonla modifikasyon arasındaki farklar ile ilgili çıkarımda bulunur. 48 Fen Bilimleri Dersi Öğretim Programı F.8.2.4. Adaptasyon (Çevreye Uyum) Önerilen Süre: 2 ders saati Konu / Kavramlar: Adaptasyon, doğal seçilim, varyasyon F.8.2.4.1. Canlıların yaşadıkları çevreye uyumlarını gözlem yaparak açıklar. Adaptasyonların kalıtsal olduğu vurgulanır. F.8.2.5. Biyoteknoloji Önerilen Süre: 4 ders saati Konu / Kavramlar: Genetik mühendisliği,yapay seçilim, biyoteknolojik çalışmalar, biyoteknoloji uygulamalarının çevreye etkisi F.8.2.5.1. Genetik mühendisliğini ve biyoteknolojiyi ilişkilendirir. Islah, aşılama, gen aktarımı, klonlama, gen tedavisi örnekleri üzerinde durulur. F.8.2.5.2. Biyoteknolojik uygulamalar kapsamında oluşturulan ikilemlerle bu uygulamaların insanlık için yararlı ve zararlı yönlerini tartışır. F.8.2.5.3. Gelecekteki genetik mühendisliği ve biyoteknoloji uygulamalarının neler olabileceği hakkında tahminde bulunur. F.8.3. Basınç / Fiziksel Olaylar Bu ünitede öğrencilerin; katı, sıvı ve gaz basınçlarını ve bu basınçları etkileyen faktörler hakkında bilgi ve beceriler kazanmaları, aynı zamanda basıncın günlük hayattaki uygulamalarını fark etmeleri amaçlanmaktadır. F.8.3.1. Basınç Önerilen Süre: 10 ders saati Konu / Kavramlar: Basınç, katı basıncını etkileyen değişkenler, sıvı basıncını etkileyen değişkenler, basıncın günlük yaşam ve teknolojideki uygulamaları F.8.3.1.1. Katı basıncını etkileyen değişkenleri deneyerek keşfeder. Basınç birimi olarak Pascal verilir. Matematiksel bağıntılara girilmez. F.8.3.1.2. Sıvı basıncını etkileyen değişkenleri tahmin eder ve tahminlerini test eder. a. Gazların da sıvılara benzer şekilde basınç uyguladıkları belirtilir. Açık hava basıncı örneklendirilir. b. Matematiksel bağıntılara girilmez. c. Gaz basıncını etkileyen değişkenlere girilmez. F.8.3.1.3. Katı, sıvı ve gazların basınç özelliklerinin günlük yaşam ve teknolojideki uygulamalarına örnekler verir. a. Sıvı basıncı ile ilgili Pascal prensibinin uygulamalarından örnekler verilir. b. Bilimsel bilgi türü olarak ilke ve prensiplere vurgu yapılır. 49 Fen Bilimleri Dersi Öğretim Programı F.8.4. Madde ve Endüstri / Madde ve Doğası Bu ünitede öğrencilerin; elementleri metal, ametal ve soygaz olarak sınıflandırıldığını bilmeleri, maddede meydana gelen değişimleri, fiziksel ve kimyasal değişim olarak sınıflandırmaları; asit-baz kavramları ve asit yağmurlarına ilişkin bilgi ve beceriler kazanmaları amaçlanmaktadır. F.8.4.1. Periyodik Sistem Önerilen Süre: 4 ders saati Konu / Kavramlar: Grup, periyot, periyodik sistemin sınıflandırılması F.8.4.1.1. Periyodik sistemde, grup ve periyotların nasıl oluşturulduğunu açıklar. Periyodik sisteme duyulan ihtiyaç ve periyodik sistemin oluşturulma süreci ayrıntıya girilmeden vurgulanır. F.8.4.1.2. Elementleri periyodik tablo üzerinde metal, yarımetal ve ametal olarak sınıflandırır. a. Elementlerin özelliklerine girilmez. b. Soygazların üzerinde durulur. F.8.4.2. Fiziksel ve Kimyasal Değişimler Önerilen Süre: 4 ders saati Konu / Kavramlar: Fiziksel değişim, kimyasal değişim F.8.4.2.1. Fiziksel ve kimyasal değişim arasındaki farkları, çeşitli olayları gözlemleyerek açıklar. F.8.4.3. Kimyasal Tepkimeler Önerilen Süre: 3 ders saati Konu / Kavramlar: Kimyasal tepkimelerin oluşumu, kütlenin korunumu F.8.4.3.1. Bileşiklerin kimyasal tepkime sonucunda oluştuğunu bilir. Kimyasal tepkime denklemlerine formüller kullanılarak girilmez. F.8.4.4. Asitler ve Bazlar Önerilen Süre: 8 ders saati Konu / Kavramlar: Asit, baz, pH, asit yağmurları, asit yağmurlarına karşı çözüm önerileri F.8.4.4.1. Asit ve bazların genel özelliklerini ifade eder. F.8.4.4.2. Asit ve bazlara günlük yaşamdan örnekler verir. F.8.4.4.3. Günlük hayatta ulaşılabilecek malzemeleri asit-baz ayracı olarak kullanır. F.8.4.4.4. Maddelerin asitlik ve bazlık durumlarına ilişkin pH değerlerini kullanarak çıkarımda bulunur. Konu ile ilgili deney yolu ile çıkarımlarda bulunmaları sağlanır. F.8.4.4.5. Asit ve bazların çeşitli maddeler üzerindeki etkilerini gözlemler. F.8.4.4.6. Asit ve bazların temizlik malzemesi olarak kullanılması esnasında oluşabilecek tehlikelerle ilgili gerekli tedbirleri alır. F.8.4.4.7. Asit yağmurlarının önlenmesine yönelik çözüm önerileri sunar. Asit yağmurlarının oluşum sebepleri ve sonuçlarına değinilir. F.8.4.5. Maddenin Isı ile Etkileşimi Önerilen Süre: 5 ders saati Konu / Kavramlar: Isı ve öz ısının bağlı olduğu faktörler 50 Fen Bilimleri Dersi Öğretim Programı F.8.4.5.1. Isınmanın maddenin cinsine, kütlesine ve/veya sıcaklık değişimine bağlı olduğunu deney yaparak keşfeder. a. Q=m.c. Δt bağıntısına girilmez. b. Bağımlı, bağımsız ve kontrol edilen değişkenler örneklerle açıklanır. F.8.4.5.2. Hâl değiştirmek için gerekli ısının maddenin cinsi ve kütlesiyle ilişkili olduğunu deney yaparak keşfeder. a. Saf maddelerin hâl değişimi sırasında sıcaklığının sabit kaldığına değinilir. b. Matematiksel hesaplamalara girilmez. F.8.4.5.3. Maddelerin hâl değişimi ve ısınma grafiğini çizerek yorumlar. F.8.4.5.4. Günlük yaşamda meydana gelen hâl değişimleri ile ısı alışverişini ilişkilendirir. F.8.4.6.Türkiye’de Kimya Endüstrisi Önerilen Süre: 4 ders saati Konu / Kavramlar: İthal edilen kimyasal ürünler, ihraç edilen kimyasal ürünler, ülkemizdeki kimya endüstrisinin gelişimine katkı sağlayan resmî/özel kurumlar, kimya temelli meslekler F.8.4.6.1. Geçmişten günümüze Türkiye’deki kimya endüstrisinin gelişimini araştırır. a. Ülkemizdeki kimya endüstrisinin gelişimine katkı sağlayan resmi / özel kurum ve sivil toplum kuruluşlarının yaptığı çalışmalara değinilir. b. İthal ve ihraç edilen kimyasal ürünlerden birkaç önemli örnek verilerek Türkiye kimya endüstrisinin işleyişine değinilir. F.8.4.6.2. Kimya endüstrisinde meslek dallarını araştırır ve gelecekteki yeni meslek alanları hakkında öneriler sunar. F.8.5. Basit Makineler / Fiziksel Olaylar Bu ünitede öğrencilerin; günlük yaşamda sıkça karşılaştıkları basit makine çeşitleri hakkında bilgi ve beceriler kazanmaları; kazandıkları bilgi ve becerileri ortaya koyarak günlük yaşamda iş kolaylığı sağlayacak özgün basit makine düzenekleri tasarlamaları; böylece yaratıcı ve yenilikçi düşünme becerisi kazanmaları amaçlanmaktadır. F.8.5.1. Basit Makineler Önerilen Süre: 10 ders saati Konu / Kavramlar: Sabit makara, hareketli makara, palanga, kaldıraç, eğik düzlem, çıkrık, basit makinelerin kullanım alanları F.8.5.1.1. Basit makinelerin sağladığı avantajları örnekler üzerinden açıklar. a. Basit makinelerden, sabit makara, hareketli makara, palanga, kaldıraç, eğik düzlem ve çıkrık üzerinde durulur. b. Dişli çarklar, vida ve kasnakların da birer basit makine olduğu görsellerle belirtilir, ayrıntıya girilmez. c. Basit makinelerde işten kazanç olmadığı vurgulanır. ç. Matematiksel bağıntılara girilmez. F.8.5.1.2. Basit makinelerden yararlanarak günlük yaşamda iş kolaylığı sağlayacak bir düzenek tasarlar. Öncelikle tasarımını çizimle ifade etmesi istenir. Şartlar uygunsa üç boyutlu modele dönüştürmesi istenebilir. 51 Fen Bilimleri Dersi Öğretim Programı F.8.6. Enerji Dönüşümleri ve Çevre Bilimi / Canlılar ve Yaşam Bu ünitede öğrencilerin; fotosentez, solunum, enerji dönüşümlerini kavramaları, besin zinciri ve bu zinciri oluşturan elemanları açıklayabilmeleri ve elemanlar arasındaki ilişkiyi keşfetmeleri, çevre bilimle ilgili yaşam içerisindeki madde döngülerini fark etmeleri, çevre sorunlarını bilmeleri ve çevre sorunlarına karşı çözüm önerileri sunabilmeleri bunlara ilişkin bilgi ve beceriler kazanmaları amaçlanmaktadır. F.8.6.1. Besin Zinciri ve Enerji Akışı Önerilen Süre: 2 ders saati Konu / Kavramlar: Besin zinciri, besin ağı, üretici, tüketici, ayrıştırıcı, ekoloji piramidi, biyolojik birikim F.8.6.1.1. Besin zincirindeki üretici, tüketici, ayrıştırıcılara örnekler verir. a. Parazit besin zincirlerine değinilmez. b. Ekoloji piramitlerinde enerji aktarımı, vücut büyüklüğü, birey sayısı ve biyolojik birikim vurgulanır. F.8.6.2. Enerji Dönüşümleri Önerilen Süre: 8 ders saati Konu / Kavramlar: Fotosentez, fotosentez hızını etkileyen faktörler, solunum, oksijensiz solunum, oksijenli solunum F.8.6.2.1. Bitkilerde besin üretiminde fotosentezin önemini fark eder. a. Fotosentezde karbondioksit ve su kullanıldığı, besin ve oksijen üretildiği vurgulanır. Kimyasal denklemine girilmez. b. Fotosentezin yapay ışıkta da meydana gelebileceği vurgulanır. c. Fotosentez yapan canlıların üretici olduğu ifade edilir. F.8.6.2.2. Fotosentez hızını etkileyen faktörler ile ilgili çıkarımlarda bulunur. Işık rengi, karbondioksit miktarı, su miktarı, ışık şiddeti ve sıcaklık vurgulanır. F.8.6.2.3. Canlılarda solunumun önemini belirtir. a. Solunumun kimyasal denklemine girilmez. b. Bitkilerin gece ve gündüz solunum yaptığına değinilir. c. Oksijenli ve oksijensiz solunum evrelerine girilmeden verilir fakat açığa çıkan enerji miktarları sayısal olarak belirtilmez. ç. ATP’nin yapısına girilmeden isminden bahsedilir. F.8.6.3. Madde Döngüleri ve Çevre Sorunları Önerilen Süre: 8 ders saati Konu / Kavramlar: Su döngüsü, oksijen döngüsü, azot döngüsü, karbon döngüsü, ozon tabakası, küresel ısınma F.8.6.3.1. Madde döngülerini şema üzerinde göstererek açıklar. F.8.6.3.2. Madde döngülerinin yaşam açısından önemini sorgular. F.8.6.3.3. Küresel iklim değişikliklerinin nedenlerini ve olası sonuçlarını tartışır. a. Sera etkisi açıklanır. b. Küresel iklim değişikliği bağlamında çevre sorunlarının Dünya'nın geleceğine ve insan yaşamına nasıl bir etkisi olabileceği sorgulanır. 52 Fen Bilimleri Dersi Öğretim Programı c. Çevre sorunlarının dünyanın geleceğine nasıl bir etkisinin olabileceğine yönelik öngörüleri sanatsal yollarla ifade etmeleri istenir. ç. Öğrencilerin ekolojik ayak izini hesaplaması (uzantısı edu, org ve mil gibi güvenli sitelerden yararlanılabilinir) sağlanır. d. Dünya ülkelerinin küresel iklim değişikliğini önlemek için aldıkları önlemlere (ör. Kyoto Protokolü) değinilir. F.8.6.4. Sürdürülebilir Kalkınma Önerilen Süre: 6 ders saati Konu / Kavramlar: Sürdürülebilir yaşam, kaynakların tasarruflu kullanımı, geri dönüşüm F.8.6.4.1. Kaynakların kullanımında tasarruflu davranmaya özen gösterir. F.8.6.4.2. Kaynakların tasarruflu kullanımına yönelik proje tasarlar. F.8.6.4.3. Geri dönüşüm için katı atıkların ayrıştırılmasının önemini açıklar. F.8.6.4.4. Geri dönüşümün ülke ekonomisine katkısına ilişkin araştırma verilerini kullanarak çözüm önerileri sunar. F.8.6.4.5. Kaynakların tasarruflu kullanılmaması durumunda gelecekte karşılaşılabilecek problemleri belirterek çözüm önerileri sunar. F.8.7. Elektrik Yükleri ve Elektrik Enerjisi / Fiziksel Olaylar Bu ünitede öğrencilerin; elektrik yüklerini tanımaları, elektrik yükleri arasında itme ve çekme kuvvetleri olduğunun farkına varmaları; cisimlerin, sahip oldukları elektrik yükü bakımından üç farklı durumda olabileceklerini ve “topraklama” olayını kavramaları; elektroskopun, cisimlerin sahip olduğu elektrik yüklerinin tespitinde kolaylık sağladığını deneyerek gözlemlemeleri, elektrik enerjisinin ısı, ışık ve hareket enerjilerine, hareket enerjisinin de elektrik enerjisine dönüşebileceğini deneyerek gözlemlemeleri, güç santrallerinde elektrik enerjisinin nasıl üretildiğini ve bunların doğurabileceği zararlı veya yararlı durumları tahmin etmeleri, elektrik enerjisinin bilinçli ve tasarruflu kullanılmasına yönelik bilgi ve beceri kazanmaları hedeflenmektedir. F.8.7.1. Elektrik Yükleri ve Elektriklenme Önerilen Süre: 6 ders saati Konu / Kavramlar: Elektrik yükleri, elektrik yükleri arasındaki itme ve çekme kuvvetleri, elektriklenme çeşitleri F.8.7.1.1. Elektriklenmeyi, bazı doğa olayları ve teknolojideki uygulama örnekleri ile açıklar. F.8.7.1.2. Elektrik yüklerini sınıflandırarak aynı ve farklı cins elektrik yüklerinin birbirlerine etkisini açıklar. F.8.7.1.3. Deneyler yaparak elektriklenme çeşitlerini fark eder. F.8.7.2. Elektrik Yüklü Cisimler Önerilen Süre: 8 ders saati Konu / Kavramlar: Pozitif yüklü cisim, negatif yüklü cisim, elektroskop, topraklama F.8.7.2.1. Cisimleri, sahip oldukları elektrik yükleri bakımından sınıflandırır. Özellikle nötr cismin, yüksüz cisim anlamına gelmediği; nötr cisimlerde pozitif ve negatif yük miktarlarının eşit olduğu vurgusu yapılır. Elektroskopun yük ölçümünde kullanıldığı belirtilir, çalışma prensibine girilmez. 53 Fen Bilimleri Dersi Öğretim Programı F.8.7.2.2. Topraklamayı açıklar. Topraklamanın günlük yaşam ve teknolojideki uygulamaları dikkate alınarak can ve mal güvenliği açısından önemine vurgu yapılır. F.8.7.3. Elektrik Enerjisinin Dönüşümü Önerilen Süre: 10 ders saati Konu / Kavramlar: Elektrik enerjisinin ısı ve ışık enerjisine dönüşümü, elektrik enerjisinin hareket enerjisine ve hareket enerjisinin elektrik enerjisine dönüşümü, güç santralleri, elektrik enerjisinin bilinçli ve tasarruflu kullanımı F.8.7.3.1. Elektrik enerjisinin ısı, ışık ve hareket enerjisine dönüştüğü uygulamalara örnekler verir. a. Güvenlik açısından elektrik sigortasının önemi üzerinde durulur."
+ },
+ "mathematics": {
+  "units": {
+   "1": "Sayılar ve İşlemler",
+   "2": "Cebir",
+   "3": "Geometri ve Ölçme",
+   "4": "Veri İşleme",
+   "5": "Olasılık"
+  },
+  "concepts": {
+   "1": [
+    "en büyük ortak bölen (EBOB)",
+    "en küçük ortak kat (EKOK)",
+    "çok büyük ve çok küçük sayılar",
+    "bilimsel gösterim",
+    "tam kare pozitif tam sayılar",
+    "karekök",
+    "gerçek sayı",
+    "irrasyonel sayı"
+   ],
+   "2": [
+    "özdeşlik",
+    "çarpanlara ayırma",
+    "bağımlı değişken",
+    "bağımsız değişken",
+    "doğrusal denklem",
+    "eğim",
+    "büyük veya eşit",
+    "küçük veya eşit",
+    "eşitsizlik"
+   ],
+   "3": [
+    "kenarortay",
+    "açıortay",
+    "yükseklik",
+    "üçgen eşitsizliği",
+    "dik kenarlar",
+    "hipotenüs",
+    "Pisagor bağıntısı",
+    "yansıma",
+    "öteleme",
+    "görüntü",
+    "simetri doğrusu",
+    "benzerlik oranı",
+    "taban",
+    "yükseklik",
+    "yüzey alanı",
+    "piramit",
+    "silindir",
+    "prizma"
+   ],
+   "4": [],
+   "5": [
+    "olasılık",
+    "çıktı",
+    "olay",
+    "eş olasılık",
+    "imkânsız olay",
+    "kesin olay"
+   ]
+  },
+  "content": "Matematik Dersi Öğretim Programı 8. SINIF KAZANIM VE AÇIKLAMALARI M. 8.1. SAYILAR VE İŞLEMLER M.8.1.1. Çarpanlar ve Katlar Terimler veya kavramlar: en büyük ortak bölen (EBOB), en küçük ortak kat (EKOK) M.8.1.1.1. Verilen pozitif tam sayıların pozitif tam sayı çarpanlarını bulur, pozitif tam sayıların pozitif tam sayı çarpanlarını üslü ifadelerin çarpımı şeklinde yazar. Bir pozitif tam sayının asal çarpanlarını bulmaya yönelik çalışmalara da yer verilir. M.8.1.1.2. İki doğal sayının en büyük ortak bölenini (EBOB) ve en küçük ortak katını (EKOK) hesaplar, ilgili problemleri çözer. Alan ve hacim hesaplamayı gerektiren problemlere girilmez. M.8.1.1.3. Verilen iki doğal sayının aralarında asal olup olmadığını belirler. M.8.1.2. Üslü İfadeler Terimler veya kavramlar: çok büyük ve çok küçük sayılar, bilimsel gösterim M.8.1.2.1. Tam sayıların, tam sayı kuvvetlerini hesaplar. M.8.1.2.2. Üslü ifadelerle ilgili temel kuralları anlar, birbirine denk ifadeler oluşturur. a � 0 k, m, n tam sayılar olmak üzere am a0=1, 1n = a-n, a n = 1-n , a n. a m= a n+m, n = a m-n a a a a ak ( ) k (a n) m = a n.m, (a.b) k = a k . b k , = (b � 0) b bk M.8.1.2.3. Sayıların ondalık gösterimlerini 10’un tam sayı kuvvetlerini kullanarak çözümler. Örneğin 82,53 = 8 .10¹ + 2 . 10 ⁰ + 5 . 10 ⁻¹ + 3 . 10 ⁻² M.8.1.2.4. Verilen bir sayıyı 10’un farklı tam sayı kuvvetlerini kullanarak ifade eder. Örneğin 51,2×10 5 sayısı 512×10 4 veya 5,12×10 6 şeklinde de ifade edilebilir. M.8.1.2.5. Çok büyük ve çok küçük sayıları bilimsel gösterimle ifade eder ve karşılaştırır. |a| , 1 veya 1’den büyük, 10’dan küçük bir gerçek sayı ve n bir tam sayı olmak üzere a x10 n gösterimi “bilimsel gösterim”dir. a’nın pozitif olduğu durumlarla sınırlı kalınır. M.8.1.3. Kareköklü İfadeler Terimler veya kavramlar: tam kare pozitif tam sayılar, karekök, gerçek sayı, irrasyonel sayı Semboller: ,ℝ M.8.1.3.1. Tam kare pozitif tam sayılarla bu sayıların karekökleri arasındaki ilişkiyi belirler. Kare modelleri kullanılarak alanla kenar arasındaki ilişkiden yararlanılarak bir sayıyla karekökü arasındaki ilişki ele alınabilir. 71 Matematik Dersi Öğretim Programı M.8.1.3.2. Tam kare olmayan kareköklü bir sayının hangi iki doğal sayı arasında olduğunu belirler. Örneğin 31 sayısının 5 ile 6 sayıları arasında bulunduğunu ve 6’ya daha yakın olduğunu belirlemeye yönelik çalışmalar yapılır. M.8.1.3.3. Kareköklü bir ifadeyi a b şeklinde yazar ve a b şeklindeki ifadede katsayıyı kök içine alır. M.8.1.3.4. Kareköklü ifadelerde çarpma ve bölme işlemlerini yapar. Paydasında a ± c veya a ± b gibi birden fazla terim bulunan ifadelerle işlemlere girilmez. M.8.1.3.5. Kareköklü ifadelerde toplama ve çıkarma işlemlerini yapar. Paydasında a ± c veya a ± b gibi birden fazla terim bulunan ifadelerle işlemlere girilmez. M.8.1.3.6. Kareköklü bir ifade ile çarpıldığında, sonucu bir doğal sayı yapan çarpanlara örnek verir. Örneğin 18 ’i doğal sayı yapan çarpanlara 2 , 5 2 ve 18 sayıları örnek olarak verilebilir. M.8.1.3.7. Ondalık ifadelerin kareköklerini belirler. Kesir olarak ifade edildiğinde payı ve paydası tam kare olan ondalık gösterimlerin kareköklerini bulmaya yönelik çalışmalara yer verilir. M.8.1.3.8. Gerçek sayıları tanır, rasyonel ve irrasyonel sayılarla ilişkilendirir. Tam kare olmayan sayıların kareköklerinin rasyonel sayı olarak belirtilemediğine (iki tam sayının oranı şeklinde yazılamadığına) dikkat çekilir. π sayısı bir irrasyonel sayı olarak tanıtılır. İrrasyonel sayı olmasına rağmen işlemlerde kolaylık sağlaması açısından π sayısı yerine 3; 3,14 veya 22/7 de alınabileceği vurgulanır. M.8.2. CEBİR M.8.2.1. Cebirsel İfadeler ve Özdeşlikler Terimler veya kavramlar: özdeşlik, çarpanlara ayırma M.8.2.1.1. Basit cebirsel ifadeleri anlar ve farklı biçimlerde yazar. a) Terim, katsayı ve değişkenin anlamları üzerinde durulur. Sabit terimin de bir katsayı olduğu vurgulanır. b) x+5, 3x, x², -6y², a².b, 2a+2b gibi temel cebirsel ifadeler üzerinde durulur. M.8.2.1.2. Cebirsel ifadelerin çarpımını yapar. a) y(3y-2), (2x+3)(5x-1) gibi işlemler üzerinde durulur. b) Cebirsel ifadelerdeki katsayılar tam sayılardan seçilir. c) Cebirsel ifadelerle çarpma işlemini modellerle yapmaya yönelik çalışmalara yer verilir. M.8.2.1.3. Özdeşlikleri modellerle açıklar. a) (a ± b)² = a² ± 2ab + b² ve a² - b² = (a-b)(a+b) özdeşlikleriyle sınırlı kalınır. b) Özdeşliklerdeki katsayılar tam sayılardan seçilir. M.8.2.1.4. Cebirsel ifadeleri çarpanlara ayırır. a) Ortak çarpan parantezine alma ile iki kare farkı ve a² ± 2ab + b² biçimindeki tam kare ifadelerin çarpanlara ayırma işlemleri ele alınır. b) Cebirsel ifadelerdeki katsayılar ve kökleri tam sayılar içinde kalacak biçimde seçilir. c) Gruplandırarak çarpanlarına ayırma yöntemine girilmez. ç) Tam kare olmayan ikinci dereceden ifadelerin çarpanlara ayrılma işlemlerine girilmez. 72 Matematik Dersi Öğretim Programı M.8.2.2. Doğrusal Denklemler Terimler veya kavramlar: bağımlı değişken, bağımsız değişken, doğrusal denklem, eğim M.8.2.2.1. Birinci dereceden bir bilinmeyenli denklemleri çözer. Bu sınıf düzeyinde katsayıları rasyonel sayı olan denklemlere yer verilir. M.8.2.2.2. Koordinat sistemini özellikleriyle tanır ve sıralı ikilileri gösterir. Koordinat sistemi üzerinde yer belirlemeyle gerçek hayat durumlarını ilişkilendirmeye yönelik çalışmalara yer verilir. M.8.2.2.3. Aralarında doğrusal ilişki bulunan iki değişkenden birinin diğerine bağlı olarak nasıl değiştiğini tablo ve denklem ile ifade eder. a) Tablo ile yapılan gösterimlerde sıralı ikililer biçiminde ifadelere de yer verilir. b) İki değişkenden birinin değerinin, diğer değişkenin aldığı değere göre nasıl değiştiği ve bu durumda hangisinin bağımlı hangisinin bağımsız değişken olduğu incelenir. M.8.2.2.4. Doğrusal denklemlerin grafiğini çizer. Doğrunun eksenleri hangi noktalarda kestiği, eksenlere paralelliği, orijinden geçip geçmediği durumlar ele alınır. M.8.2.2.5. Doğrusal ilişki içeren gerçek hayat durumlarına ait denklem, tablo ve grafiği oluşturur ve yorumlar. Doğrunun grafiği yorumlanırken doğru üzerindeki noktaların x ve y koordinatları arasındaki ilişki, eksenleri hangi noktalarda kestiği, orijinden geçip geçmediği, eksenlere paralelliği durumları ele alınır. M.8.2.2.6. Doğrunun eğimini modellerle açıklar, doğrusal denklemleri ve grafiklerini eğimle ilişkilendirir. a) Eğimin işaretinin ve büyüklüğünün anlamı üzerinde durulur. b) Günlük hayatla ilişkili modellemelerde eğimin dikey uzunluğun yatay uzunluğa oranı olduğu dikkate alınarak işareti üzerinde durulmaz. c) Gerektiğinde uygun bilgi ve iletişim teknolojilerinden yararlanılır. M.8.2.3. Eşitsizlikler Terimler veya kavramlar: büyük veya eşit, küçük veya eşit, eşitsizlik Semboller: ≥, ≤ M.8.2.3.1. Birinci dereceden bir bilinmeyenli eşitsizlik içeren günlük hayat durumlarına uygun matematik cümleleri yazar. Örneğin “Anaokuluna en az 3 yaşında olan çocuklar kabul ediliyor.”ifadesinde çocukların yaşı x ile temsil edildiğinde, eşitsizlik x ≥ 3 olarak belirtilebilir. M.8.2.3.2. Birinci dereceden bir bilinmeyenli eşitsizlikleri sayı doğrusunda gösterir. x ≥ -1, -3 ≤ t < 7, a < 1 gibi durumlar inceletilir. M.8.2.3.3. Birinci dereceden bir bilinmeyenli eşitsizlikleri çözer. a) En çok iki işlem gerektiren eşitsizlikler seçilir. b) Eşitsizliğin her iki tarafı negatif bir sayı ile çarpılır veya bölünürse eşitsizliğin yön değiştireceğinin fark edilmesine yönelik çalışmalara yer verilir. 73 Matematik Dersi Öğretim Programı M.8.3. GEOMETRİ VE ÖLÇME M.8.3.1. Üçgenler Terimler veya kavramlar: kenarortay, açıortay, yükseklik, üçgen eşitsizliği, dik kenarlar, hipotenüs, Pisagor bağıntısı M.8.3.1.1. Üçgende kenarortay, açıortay ve yüksekliği inşa eder. a) Kâğıtları katlayarak, keserek veya kareli kâğıt üzerinde çizim yaparak üçgenin elemanlarını oluşturmaya yönelik çalışmalara yer verilir. b) Eşkenar, ikizkenar ve dik üçgen gibi özel üçgenlerde kenarortay, açıortay ve yüksekliğin özelliklerini belirlemeye yönelik çalışmalara da yer verilir. M.8.3.1.2. Üçgenin iki kenar uzunluğunun toplamı veya farkı ile üçüncü kenarının uzunluğunu ilişkilendirir. a) Somut modeller kullanılarak yapılacak etkinliklere yer verilebilir. b) Uygun bilgisayar yazılımları ile üçgen eşitsizliğini anlamaya yönelik çalışmalara yer verilebilir. M.8.3.1.3. Üçgenin kenar uzunlukları ile bu kenarların karşısındaki açıların ölçülerini ilişkilendirir. M.8.3.1.4. Yeterli sayıda elemanının ölçüleri verilen bir üçgeni çizer. a) (1) Üç kenarının uzunluğu, (2) bir kenarının uzunluğu ile iki açısının ölçüsü, (3) iki kenar uzunluğu ile bu kenarların arasındaki açının ölçüsü verilen üçgenlerin uygun araçlar kullanılarak çizilmesi sağlanır. b) Dinamik geometri yazılımları ile yapılacak çalışmalara yer verilebilir. M.8.3.1.5. Pisagor bağıntısını oluşturur, ilgili problemleri çözer. a) Pisagor bağıntısının gerçek hayat uygulamalarına yönelik çalışmalara yer verilir. b) Koordinat düzlemi üzerinde verilen iki nokta arasındaki uzaklığı Pisagor bağıntısını kullanarak bulma çalışmalarına yer verilir. İki nokta arasındaki uzaklık formülü verilmez. c) Kenar uzunlukları verilen bir üçgenin dik üçgen olup olmadığına Pisagor bağıntısını kullanarak karar vermeye yönelik çalışmalar yapılır. M.8.3.2. Dönüşüm Geometrisi Terimler veya kavramlar: yansıma, öteleme, görüntü, simetri doğrusu M.8.3.2.1. Nokta, doğru parçası ve diğer şekillerin öteleme sonucundaki görüntülerini çizer. a) Kareli veya noktalı kâğıt, koordinat sistemi üzerinde çalışmalar yapılır. b) Dinamik geometri yazılımları ile yapılacak çalışmalara da yer verilebilir . c) Ötelemede şekil üzerindeki her bir noktanın aynı yönde hareket ettiği ve şekil ile görüntüsünün eş olduğu fark ettirilir. M.8.3.2.2. Nokta, doğru parçası ve diğer şekillerin yansıma sonucu oluşan görüntüsünü oluşturur. a) Kareli veya noktalı kâğıt, koordinat sistemi üzerinde çalışmalar yapılır. b) Dinamik geometri yazılımları ile yapılacak çalışmalara da yer verilebilir. c) Yansımada şekil ile görüntüsü üzerinde birbirlerine karşılık gelen noktaların simetri doğrusuna dik ve aralarındaki uzaklıkların eşit olduğu bu nedenle şekil ile görüntüsünün eş olduğu fark ettirilir. ç) Simetri doğrularının üzerinde olan şekillerle de çalışmalar yapılır. 74 Matematik Dersi Öğretim Programı M.8.3.2.3. Çokgenlerin öteleme ve yansımalar sonucunda ortaya çıkan görüntüsünü oluşturur. a) En çok iki ardışık öteleme veya yansımaya yer verilir. b) Desen, motif ve benzeri görsellerde öteleme veya yansıma dönüşümlerini belirlemeye yönelik çalışmalara yer verilir. c) Geleneksel sanatlarımızdan (çini, seramik, dokuma vb.) örnekler de dikkate alınır. M.8.3.3. Eşlik ve Benzerlik Terimler veya kavramlar: benzerlik oranı ~ ” sembolü, benzerlik için “ ~ ” Semboller: eşlik için “ = M.8.3.3.1. Eşlik ve benzerliği ilişkilendirir, eş ve benzer şekillerin kenar ve açı ilişkilerini belirler. a) Düzlemsel şekilleri karşılaştırarak eş olup olmadıklarını belirlemeye yönelik etkinliklere yer verilir. b) Eş çokgenlerde karşılıklı kenar uzunluklarının ve açı ölçülerinin eşit, benzer çokgenlerde ise karşılık gelen açı ölçülerinin eşit fakat kenar uzunluklarının orantılı olduğu vurgulanır. Eş çokgenlerin benzer olduğu ancak benzer çokgenlerin eş olmalarının gerekmediği vurgulanır. KKK, AKA gibi üçgenlerde eşlik ve benzerlik kuralları özel olarak verilmez. c) Somut modellerle, kareli kâğıtla veya kâğıtları katlayarak yapılacak çalışmalara yer verilir. M.8.3.3.2. Benzer çokgenlerin benzerlik oranını belirler, bir çokgene eş ve benzer çokgenler oluşturur. a) Somut modellerle, kareli kâğıtla veya kâğıtları katlayarak yapılacak çalışmalara yer verilir. b) Gerektiğinde uygun bilgi ve iletişim teknolojilerinden yararlanılır. c) Çokgenlerde benzerlik problemlerine girilmez. M.8.3.4. Geometrik Cisimler Terimler veya kavramlar: taban, yükseklik, yüzey alanı, piramit, silindir, prizma M.8.3.4.1. Dik prizmaları tanır, temel elemanlarını belirler, inşa eder ve açınımını çizer. a) Somut modellerle çalışmalara yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılabilir. M.8.3.4.2. Dik dairesel silindirin temel elemanlarını belirler, inşa eder ve açınımını çizer. a) Somut modellerle çalışmalara yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılabilir. M.8.3.4.3. Dik dairesel silindirin yüzey alanı bağıntısını oluşturur, ilgili problemleri çözer. a) Somut modellerle çalışmalara yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılabilir. M.8.3.4.4. Dik dairesel silindirin hacim bağıntısını oluşturur; ilgili problemleri çözer. a) Somut modellerle çalışmalara yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılabilir. c) Dik dairesel silindirin hacmini tahmin etmeye yönelik çalışmalara yer verilir. ç) Dik dairesel silindirin hacim bağıntısını dik prizmanın hacim bağıntısı ile ilişkilendirmeye yönelik çalışmalara yer verilir. 75 Matematik Dersi Öğretim Programı M.8.3.4.5. Dik piramidi tanır, temel elemanlarını belirler, inşa eder ve açınımını çizer. a) Somut modellerle çalışmalara yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılabilir. c) Alan ve hacim problemlerine girilmez. M.8.3.4.6. Dik koniyi tanır, temel elemanlarını belirler, inşa eder ve açınımını çizer. a) Somut modellerle çalışmalara yer verilir. b) Bilgi ve iletişim teknolojilerinden yararlanılabilir. c) Alan ve hacim problemlerine girilmez. M.8.4. VERİ İŞLEME M.8.4.1. Veri Analizi M.8.4.1.1. En fazla üç veri grubuna ait çizgi ve sütun grafiklerini yorumlar. M.8.4.1.2. Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar. Farklı gösterimlerin birbirlerine göre üstün ve zayıf yönleri üzerinde durulur. M.8.5. OLASILIK M.8.5.1. Basit Olayların Olma Olasılığı Terimler veya kavramlar: olasılık, çıktı, olay, eş olasılık, imkânsız olay, kesin olay M.8.5.1.1. Bir olaya ait olası durumları belirler. Örneğin 3 kırmızı, 5 mavi renkli topun bulunduğu bir torbadan top çekilmesi olayı ile ilgili olası durumların sayısının 8 olduğu ifade edilir . Birden fazla olayın olası durumları ele alınmaz. M.8.5.1.2. “Daha fazla”, “eşit”, “daha az” olasılıklı olayları ayırt eder, örnek verir. Olasılığı hesaplamayı gerektirmeyen sezgisel durumlar ele alınır. Örneğin bir okuldaki tüm öğretmen ve öğrencilerin isimlerinin yazılı olduğu bir listeden rastgele çekilen bir ismin öğrenciye ait olma olasılığının daha fazla olduğu, 15’i erkek öğrenci ve 15’i kız öğrenci olan bir sınıftan rastgele seçilen birinin kız öğrenci olma olasılığı ile erkek öğrenci olma olasılığının eşit olduğunu belirten çalışmalar yapılır."
+ },
+ "revolutionHistory": {
+  "units": {
+   "1": "Bir Kahraman Doğuyor",
+   "2": "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar",
+   "3": "Millî Bir Destan: Ya İstiklal Ya Ölüm!",
+   "4": "Atatürkçülük ve Çağdaşlaşan Türkiye",
+   "5": "Demokratikleşme Çabaları",
+   "6": "Atatürk Dönemi Türk Dış Politikası",
+   "7": "Atatürk’ün Ölümü ve Sonrası"
+  },
+  "conceptNote": "The program names its course-specific concepts once (“dersin içeriğine özgü kavramlar”, section on teaching); it has no per-unit list.",
+  "concepts": [
+   "Tekalif-i Millîye",
+   "Kuvâ-yı Millîye",
+   "millî egemenlik",
+   "tam bağımsızlık",
+   "cumhuriyet",
+   "demokrasi",
+   "meclis",
+   "insan hakları"
+  ],
+  "content": "1. ÜNİTE: BİR KAHRAMAN DOĞUYOR İTA.8.1.1. Avrupa’daki gelişmelerin yansımaları bağlamında Osmanlı Devleti’nin yirminci yüzyılın başlarındaki siyasi ve sosyal durumunu kavrar. a) Fransız İhtilali ile ortaya çıkan siyasi düşüncelere, Avrupa devletlerinin sömürgecilik faaliyetlerine, Tanzimat ve Meşrutiyet dönemlerinin Osmanlı siyasi ve sosyal yapısına etkisine kısaca değinilir. b) Osmanlı Devleti ile Avrupa devletlerinin yirminci yüzyılın başlarındaki durumu harita üzerinde gösterilir. c) Osmanlı Devleti’nin son döneminde siyasi ve sosyal hayatı etkileyen başlıca fikir akımlarına (Osmanlıcılık, İslamcılık, Türkçülük, Batıcılık) kısaca değinilir. İTA.8.1.2. Mustafa Kemal’in çocukluk ve öğrenim hayatından hareketle onun kişilik özelliklerinin oluşumu hakkında çıkarımlarda bulunur. Mustafa Kemal’in kişilik gelişimi ve yetişmesinde rol oynayan şahsiyetlere değinilir. İTA.8.1.3. Gençlik döneminde Mustafa Kemal’in fikir hayatını etkileyen önemli kişileri ve olayları kavrar. İTA.8.1.4. Mustafa Kemal’in askerlik hayatı ile ilgili olayları ve olguları onun kişilik özellikleri ile ilişkilendirir. a) Mustafa Kemal’in Birinci Dünya Savaşı öncesinde yaptığı görev ve hizmetler üzerinde durulur. b) 31 Mart Olayı, Trablusgarp Savaşı, Balkan Savaşları’na kısaca değinilir. 2.ÜNİTE: MİLLÎ UYANIŞ: BAĞIMSIZLIK YOLUNDA ATILAN ADIMLAR İTA.8.2.1. Birinci Dünya Savaşı’nın sebeplerini ve savaşın başlamasına yol açan gelişmeleri kavrar. Savaş öncesinde ülkeler arasındaki bloklaşmalara değinilir. İTA.8.2.2. Birinci Dünya Savaşı’nda Osmanlı Devleti’nin durumu hakkında çıkarımlarda bulunur. a) Birinci Dünya Savaşı’nda Osmanlı Devleti’nin savaştığı cepheler taarruz ve savunma özellikleri belirtilerek (Kafkas, Kanal, Çanakkale, Hicaz-Yemen, Irak ve Suriye) harita üzerinde gösterilir. b) Çanakkale Cephesi’ndeki deniz ve kara zaferleri ile Irak Cephesi’ndeki Kut’ül-Amâre Zaferi’ne ve Kafkas Cephesi’ndeki Sarıkamış Harekâtı’na değinilir. c) Mustafa Kemal Paşa ve diğer önemli şahsiyetlerin cephelerdeki görev ve başarıları çeşitli alıntılar üzerinden ele alınır. ç) 1915 Olayları ve Tehcir Kanunu’na değinilir. d) Birinci Dünya Savaşı’nın sonuçları ele alınır. İTA.8.2.3. Mondros Ateşkes Antlaşması’nın imzalanması ve uygulanması karşısında Osmanlı yönetiminin, Mustafa Kemal’in ve halkın tutumunu analiz eder. Mustafa Kemal’in ve halkın tepkisi millî birlik ve beraberlik ile vatanseverlik açısından ele alınır. İTA.8.2.4. Kuvâ-yı Millîye’nin oluşum sürecini ve sonrasında meydana gelen gelişmeleri kavrar. Millî cemiyetler ve millî varlığa düşman cemiyetlerin başlıca özelliklerine değinilir. 11 T.C. İnkılap Tarihi ve Atatürkçülük Dersi Öğretim Programı İTA.8.2.5. Millî Mücadele’nin hazırlık döneminde Mustafa Kemal’in yaptığı çalışmaları analiz eder. a) Mustafa Kemal’in Samsun’a çıkışı, Havza Genelgesi, Amasya Genelgesi, Erzurum Kongresi, Sivas Kongresi ve Amasya Görüşmeleri ele alınır. b) Millî Mücadele’nin hazırlık aşamasında karşılaşılan sorunlara Mustafa Kemal’in bulduğu çözüm yollarına değinilir. c) Millî Mücadele Dönemi’nde basının rolüne kısaca değinilir. İTA.8.2.6. Misakımilli’nin kabulünü ve Büyük Millet Meclisinin açılışını vatanın bütünlüğü esası ile “ulusal egemenlik” ve “tam bağımsızlık” ilkeleri ile ilişkilendirir. Birinci Büyük Millet Meclisinin nasıl teşekkül ettiğine kısaca değinilir. İTA.8.2.7. Büyük Millet Meclisine karşı ayaklanmalar ile ayaklanmaların bastırılması için alınan tedbirleri analiz eder. Hıyanet-i Vataniye Kanunu’nun çıkarılma gerekçelerine ve kanunun uygulanma sürecine değinilir. İTA.8.2.8. Mustafa Kemal’in ve Türk milletinin Sevr Antlaşması’na karşı tepkilerini değerlendirir. 3. ÜNİTE: MİLLÎ BİR DESTAN: YA İSTİKLAL YA ÖLÜM! İTA.8.3.1. Millî Mücadele Dönemi’nde Doğu Cephesi ve Güney Cephesi’nde meydana gelen gelişmeleri kavrar. a) Doğu Cephesi’nde kazanılan başarılar ve bunların siyasi önemi açıklanır. b) Güney Cephesi’nde vatanseverlik duygularıyla hareket eden Türk milletinin örgütlenmesi vurgulanarak millî ve yerel kahramanlara değinilir. İTA.8.3.2. Millî Mücadele Dönemi’nde Batı Cephesi’nde meydana gelen gelişmeleri kavrar. a) Kuvâ-yı Millîye birliklerinin faaliyetleri ve düzenli ordunun kurulma süreci ele alınır. b) I. İnönü ve II. İnönü Muharebeleri ile Kütahya-Eskişehir Muharebeleri ele alınır. c) Teşkilat-ı Esasiye Kanunu’nun kabul edilmesi, Londra Konferansı, Afganistan ile Dostluk Antlaşması, İstiklal Marşı’nın kabul edilmesi ve Moskova Antlaşması’na değinilir. İTA.8.3.3. Millî Mücadele’nin zor bir döneminde Maarif Kongresi yapan Atatürk’ün, millî ve çağdaş eğitime verdiği önemi kavrar. İTA.8.3.4. Türk milletinin millî birlik, beraberlik ve dayanışmasının bir örneği olarak Tekalif-i Millîye Emirleri doğrultusunda yapılan uygulamaları analiz eder. Millî birlik, beraberlik ve dayanışma için sorumluluk almanın önemi vurgulanır. İTA.8.3.5. Sakarya Meydan Savaşı’nın kazanılmasında ve Büyük Taarruz’un başarılı olmasında Mustafa Kemal’in rolüne ilişkin çıkarımlarda bulunur. Kars Antlaşması, Ankara Antlaşması ve Mudanya Ateşkes Antlaşması üzerinde durulur. İTA.8.3.6. Lozan Antlaşması’nın sağladığı kazanımları analiz eder. İTA.8.3.7. Millî Mücadele Dönemi’nin siyasi, sosyal ve kültürel olaylarının sanat ve edebiyat ürünlerine yansımalarına kanıtlar gösterir. 12 T.C. İnkılap Tarihi ve Atatürkçülük Dersi Öğretim Programı 4. ÜNİTE: ATATÜRKÇÜLÜK VE ÇAĞDAŞLAŞAN TÜRKİYE İTA.8.4.1. Çağdaşlaşan Türkiye’nin temeli olan Atatürk ilkelerini açıklar. Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik ve İnkılapçılık ilkeleri kavramsal düzeyde ele alınır. İTA.8.4.2. Siyasi alanda meydana gelen gelişmeleri kavrar. a) Saltanatın kaldırılması, Ankara’nın başkent oluşu, Cumhuriyet’in ilan edilmesi, Halifeliğin kaldırılması, Şeriye ve Evkâf Vekâleti’nin kaldırılması ile Erkân-ı Harbiye Vekâleti’nin kaldırılmasının neden ve sonuçları ele alınır. b) 1924 Anayasası’nın kabulüne değinilir. İTA.8.4.3. Hukuk alanında meydana gelen gelişmelerin toplumsal hayata yansımalarını kavrar. a) Hukuki düzenlemelerin gerekçeleri kısaca açıklanır. b) Türk Medeni Kanunu’nun aile yapısında ve kadının toplumsal statüsünde meydana getirdiği değişim vurgulanır. İTA.8.4.4. Eğitim ve kültür alanında yapılan inkılapları ve gelişmeleri kavrar. a) Tevhid-i Tedrisat Kanunu, Harf İnkılabı, Millet Mektepleri, Türk Tarih Kurumu ve Türk Dil Kurumu ele alınır. b) 1933 Üniversite Reformu’ndan hareketle Atatürk’ün bilimsel gelişme ve kalkınmaya verdiği önem vurgulanır. c) Atatürk’ün güzel sanatlara ve spora verdiği önem örneklerle açıklanır. İTA.8.4.5. Toplumsal alanda yapılan inkılapları ve meydana gelen gelişmeleri kavrar. a) Şapka ve kıyafetler konusunda yapılan düzenlemeler, tekke, zaviye ve türbelerin kapatılması, takvim, saat ve ölçülerde değişim ile Soyadı Kanunu ele alınır. b) Türk kadınına eğitim alanı ile sosyal, kültürel ve siyasi alanlarda sağlanan haklar ele alınır ve bu haklar diğer ülkelerde kadınlara verilen haklar ile karşılaştırılır. İTA.8.4.6. Ekonomi alanında meydana gelen gelişmeleri kavrar. a) İzmir İktisat Kongresi’nde alınan kararlar millî iktisat anlayışı ve tasarruf bilinci açılarından incelenir. b) Tarım, sanayi, ticaret ve denizcilik alanlarında yapılan çalışmalar üzerinde durulur. c) 1929 Dünya Ekonomik Bunalımı’nın Türkiye ekonomisine etkilerine değinilir. İTA.8.4.7. Atatürk Dönemi’nde sağlık alanında yapılan çalışmaları devletin temel görevleri ile ilişkilendirir. İTA.8.4.8. Cumhuriyet’in sağladığı kazanımları ve Atatürk’ün Türk milleti için gösterdiği hedefleri analiz eder. a) Büyük Nutuk ve Onuncu Yıl Nutku ele alınır. b) Atatürk’ün Gençliğe Hitabesi’nden hareketle Cumhuriyet’in korunmasında ve sürekliliğinin sağlanmasında gençliğe verilen görev ve sorumluluklar vurgulanır. c) Atatürk’ün kişilik özelliklerinden; çok yönlülüğü, akılcılığı, bilimselliği ve çağdaşlığı vurgulanır. İTA.8.4.9. Atatürk ilke ve inkılaplarını oluşturan temel esasları kavrar. Atatürk ilkeleri; millî tarih bilinci, bağımsızlık ve özgürlük, egemenliğin millete ait olması, millî kültürün geliştirilmesi, Türk milletini çağdaş uygarlık düzeyinin üzerine çıkarma ideali, millî birlik ve beraberlik ile ülke bütünlüğü bağlamında açıklanır. 13 T.C. İnkılap Tarihi ve Atatürkçülük Dersi Öğretim Programı 5. ÜNİTE: DEMOKRATİKLEŞME ÇABALARI İTA.8.5.1. Atatürk Dönemi’ndeki demokratikleşme yolunda atılan adımları açıklar. a) Cumhuriyet Halk Fırkası, Terakkiperver Cumhuriyet Fırkası ve Serbest Cumhuriyet Fırkası ele alınır. b) Demokratikleşme çabalarına ilişkin olarak Büyük Nutuk’ta yer alan kısımlardan kanıtlar gösterilir. İTA.8.5.2. Mustafa Kemal’e suikast girişimini analiz eder. İTA.8.5.3. Cumhuriyetin ilk yıllarında Türkiye Cumhuriyetine yönelik tehditleri analiz eder. 6. ÜNİTE: ATATÜRK DÖNEMİ TÜRK DIŞ POLİTİKASI İTA.8.6.1. Atatürk Dönemi Türk dış politikasının temel ilkelerini ve amaçlarını açıklar. Tam bağımsızlık, gerçekçilik, akılcılık, mütekabiliyet, barış, millî menfaatleri esas alma, Türk ve dünya kamuoyunu dikkate alma ilkeleri, Atatürk dönemi Türk dış politikası çerçevesinde işlenerek Atatürk’ün ileri görüşlülüğü vurgulanır. İTA.8.6.2. Atatürk Dönemi Türk dış politikasında yaşanan gelişmeleri analiz eder. a) Lozan Barış Antlaşması, Atatürk dönemi Türk dış politikasının temel ilkeleri ile ilişkilendirilir. b) Yabancı okullar, Dış Borçlar Sorunu, Musul Sorunu, Nüfus Mübadelesi ve Montrö Boğazlar Sözleşmesi Atatürk dönemi Türk dış politikası açısından ele alınır. c) Milletler Cemiyeti’ne girişte izlenen politika vurgulanır. d) Balkan Antantı ve Sadabat Paktı ele alınır. İTA.8.6.3. Atatürk’ün Hatay’ı ülkemize katmak konusunda yaptıklarına ve bu uğurda gösterdiği özveriye kanıtlar gösterir. Atatürk Dönemi Türk dış politikasının temel ilkeleri ile Hatay’ın anavatana katılması ilişkilendirilir. 7.ÜNİTE: ATATÜRK’ÜN ÖLÜMÜ VE SONRASI İTA.8.7.1. Atatürk’ün ölümüne ilişkin yansıma ve değerlendirmelerden hareketle onun fikir ve eserlerinin evrensel değerine ilişkin çıkarımlarda bulunur. a) Atatürk’ün ölümüne ilişkin yerli ve yabancı basında çıkan haber ve yorumlara değinilir. b) İsmet İnönü’nün cumhurbaşkanı seçilmesine değinilir. İTA.8.7.2. Atatürk’ün Türk Milleti’ne bıraktığı eserlerinden örnekler verir. Atatürk’ün “En büyük eserim Türkiye Cumhuriyeti’dir.” sözüne ve yazılı eserlerine değinilir. İTA.8.7.3. Atatürk’ün İkinci Dünya Savaşı öncesi tespitleri ve girişimleri Türkiye’nin savaşta izlediği denge siyaseti ile ilişkilendirilir. İTA.8.6.1. kazanımı ile ilişkilendirilir. İTA.8.7.4. İkinci Dünya Savaşı’ndaki gelişmelerin ve bu savaşın sonuçlarının Türkiye’ye etkilerini analiz eder. İkinci Dünya Savaşı’nın Türkiye’ye etkileri; siyasi, sosyal ve ekonomik yönden ele alınır. İTA.8.7.5. Türkiye’de çok partili siyasi hayata geçişi hızlandıran gelişmeleri, demokrasinin gerekleri açısından analiz eder. Konu işlenişi, 1946 yılında gerçekleştirilen ilk çok partili genel seçime değinilerek bitirilir. 14 T.C. İnkılap Tarihi ve Atatürkçülük Dersi Öğretim Programı"
+ },
+ "religion": {
+  "units": {
+   "1": "Kader İnancı",
+   "2": "Zekât ve Sadaka",
+   "3": "Din ve Hayat",
+   "4": "Hz. Muhammed’in Örnekliği",
+   "5": "Kur’an-ı Kerim ve Özellikleri"
+  },
+  "concepts": {
+   "1": [
+    "kader",
+    "kaza",
+    "sünnetullah",
+    "küllî irade",
+    "cüzî irade"
+   ],
+   "2": [
+    "zekât",
+    "sadaka",
+    "infak",
+    "nisap",
+    "öşür"
+   ],
+   "3": [
+    "din",
+    "birey",
+    "toplum"
+   ],
+   "4": [
+    "üsve-i hasene",
+    "sıdk",
+    "emanet",
+    "istişare",
+    "azim"
+   ],
+   "5": [
+    "Kur’an",
+    "furkan",
+    "sünnet",
+    "inanç",
+    "ibadet",
+    "ahlak",
+    "muamelat",
+    "kıssa"
+   ]
+  },
+  "content": "8. SINIF ÜNİTE, KAZANIM VE AÇIKLAMALARI 8.1. KADER İNANCI Ünite Açıklaması Bu ünitede sırasıyla; “Kader ve Kaza İnancı”, “İnsanın İradesi ve Kader”, “Kaderle İlgili Kavramlar”, “Bir Peygamber Tanıyorum: Hz. Musa (a.s.)”, “Bir Ayet Tanıyorum: Ayet el-Kürsi ve Anlamı” konularına yer verilir. Ünite genelinde ayet ve hadisler başta olmak üzere edebî metinlerden yararlanılır. Konular ele alınırken öğrencilerin tecrübelerini, hazır bulunuşluk düzeylerini ve seviyelerini dikkate alan; onların dikkatini çevresine yönlendiren bir yaklaşım benimsenir. Kaderi, insan iradesi ve sorumluluğunu devre dışı bırakan pasif bir bekleyiş ve çaresizlik gibi gören yanlış kanaatleri gidermeye yönelik anlatımlara yer verilir. Kazanım ve Açıklamaları 8.1.1. Kader ve kaza inancını ayet ve hadislerle açıklar.  Allah’ın (c.c.) her şeyi bir ölçüye göre yaratmasına,  Sünnetullah kavramı kapsamında evrendeki fiziksel, biyolojik ve toplumsal yasalara yer verilir. 8.1.2. İnsanın ilmi, iradesi, sorumluluğu ile kader arasında ilişki kurar. 8.1.3. Kaza ve kader ile ilgili kavramları analiz eder.  Kavramlar; ecel, ömür, rızık, tevekkül, başarı, başarısızlık, sağlık ve hastalık ile sınırlandırılır; kavramlar, kaderle ilişkilendirilerek ele alınır. 8.1.4. Toplumda kader ve kaza ile ilgili yaygın olan yanlış anlayışları sorgular.  Alın yazısı, kara talih, baht, kısmetsizlik gibi kalıp yargılar,  Gerekli güvenlik tedbirlerinin alınmaması sonucunda yaşanan iş kazalarının kaderle olumsuz bir şekilde ilişkilendirilerek bireysel ve toplumsal sorumluluğunun göz ardı edilmesi gibi yanlış anlayışlar eleştirel bir bakışla ele alınır. 8.1.5. Hz. Musa’nın (a.s.) hayatını ana hatlarıyla tanır.  Hz. Harun’dan (a.s.) kısaca bahsedilir. Kazanım, A’râf, Tâhâ ve Kasas surelerindeki ilgili ayetler kapsamında öğrenci düzeyi dikkate alınarak ele alınır. 8.1.6. Ayet el-Kürsi'yi okur, anlamını söyler.  Ayet el-Kürsi ile ilgili kısa açıklamalara yer verilir, ayette verilen mesajlara ve ayetin nerelerde okunduğuna değinilir. 36 Anahtar Kavramlar kader, kaza, sünnetullah, küllî irade, cüzî irade. ●▬▬▬▬๑۩۩๑▬▬▬▬▬● 8.2. ZEKÂT VE SADAKA Ünite Açıklaması Bu ünitede sırasıyla; “İslam’ın Paylaşma ve Yardımlaşmaya Verdiği Önem”, “Zekât ve Sadaka İbadeti”, “Zekât ve Sadakanın Bireysel ve Toplumsal Faydaları”, “Bir Peygamber Tanıyorum: Hz. Şuayb (a.s.)”, “Bir Sure Tanıyorum: Maûn Suresi ve Anlamı” konularına yer verilir. Ünite genelinde konular, günlük hayattan ve öğrencilerin somut deneyimlerinden örneklerle işlenir. Ayrıca öğrenci düzeyine uygun edebî metinlerden yararlanılır. Kazanım ve Açıklamaları 8.2.1. İslam’ın paylaşma ve yardımlaşmaya verdiği önemi ayet ve hadisler ışığında yorumlar. 8.2.2. Zekât ve sadaka ibadetini ayet ve hadislerle açıklar.  Zekâtın nisap miktarı, zekât verecek ve zekât verilecek kişiler fıkhi ayrıntılara girilmeden öğrenci seviyesi gözetilerek ele alınır. 8.2.3. Zekât, infak ve sadakanın bireysel ve toplumsal önemini fark eder.  İnfak kültürünün önemine,  Zekâtın fakirlik ve sosyal adaletsizliğin çözüm yollarından biri olduğuna değinilir. 8.2.4. Hz. Şuayb’in (a.s.) hayatını ana hatlarıyla tanır.  Hz. Şuayb’in, (a.s.) “ölçü ve tartıda hile yapmama” konusunda ortaya koyduğu duyarlılıkla ilgili Kur’an-ı Kerim’den örneklere yer verilir.  Kazanım, sahih kaynaklarda yer alan rivayetler ışığında ayrıntıya girilmeden ve öğrenci düzeyi dikkate alınarak ele alınır. 8.2.5. Maûn suresini okur, anlamını söyler.  Maûn suresi ile ilgili kısa açıklamalara yer verilir; surede verilen mesajlar belirlenir. Anahtar Kavramlar zekât, sadaka, infak, nisap, öşür. ●▬▬▬▬๑۩۩๑▬▬▬▬▬● 37 8.3. DİN VE HAYAT Ünite Açıklaması Bu ünitede sırasıyla; “Din, Birey ve Toplum”, “Dinin Temel Gayesi”, “Bir Peygamber Tanıyorum: Hz. Yusuf (a.s.)”, “Bir Sure Tanıyorum: Asr Suresi ve Anlamı” konularına yer verilir. Ünite genelinde konular, günlük hayattan ve öğrencilerin somut deneyimlerinden örneklerle işlenir. Konular; ayet ve hadisler başta olmak üzere, öğrenci seviyesine uygun atasözü, vecize, beyit, ilahi, nefes gibi edebî örneklerle ele alınır. Kazanım ve Açıklamaları 8.3.1. Din, birey ve toplum arasındaki ilişkiyi yorumlar.  İslam dininin temel inanç, ibadet ve ahlaki esasları bireysel, sosyal ve iktisadi hayatla ilişkilendirilerek ele alınır. 8.3.2. İslam dininin can, nesil, akıl, mal ve din emniyetiyle ilgili ortaya koyduğu ilke ve hedefleri analiz eder.  Canın korunmasında, “iş sağlığı ve güvenliği”; malın korunmasında, “haksız kazanç”; aklın korunmasında, “zararlı alışkanlıklar”; neslin korunmasında, “aile kurumunun önemi” gibi konulara da değinilir. 8.3.3. Hz. Yusuf’un (a.s.) örnek hayatından ilkeler çıkarır.  Hz. Yusuf’un (a.s.) hayatı, sahih kaynaklarda yer alan rivayetler ışığında ayrıntıya girilmeden ve öğrenci düzeyi dikkate alınarak ele alınır. 8.3.4. Asr suresini okur, anlamını söyler.  Asr suresiyle ilgili kısa açıklamalara yer verilir; surede verilen mesajlar belirlenir. Anahtar Kavramlar din, birey, toplum. ●▬▬▬▬๑۩۩๑▬▬▬▬▬● 38 8.4. HZ. MUHAMMED’İN ÖRNEKLİĞİ Ünite Açıklaması Bu ünitede sırasıyla; “Hz. Muhammed’in (s.a.v.) Doğruluğu ve Güvenilir Kişiliği”, “Hz. Muhammed’in (s.a.v.) Merhametli ve Affedici Oluşu”, “Hz. Muhammed’in (s.a.v.) İstişareye Önem Vermesi”, “Hz. Muhammed’in (s.a.v.) Davasındaki Cesaret ve Kararlılığı”, “Hz. Muhammed’in (s.a.v.) Hakkı Gözetmedeki Hassasiyeti”, “Hz. Muhammed’in (s.a.v.) İnsanlara Değer Vermesi”, “Bir Sure Tanıyorum: Kureyş Suresi ve Anlamı” konularına yer verilir. Ünite genelinde; Hz. Muhammed’in (s.a.v.) hayatındaki örnek olaylarla ilgili etkinliklere yer verilir. Konular; ayet ve hadisler başta olmak üzere Hz. Muhammed (s.a.v.) ile ilgili atasözü, vecize, beyit, ilahi, nefes gibi öğrenci seviyesine uygun edebî metinlerle desteklenir. Kazanım ve Açıklamaları 8.4.1. Hz. Muhammed’in (s.a.v.) doğruluğu ve güvenilir kişiliği ile peygamberlerin özellikleri arasında ilişki kurar. 8.4.2. Hz. Muhammed’in (s.a.v.) merhametli ve affedici oluşunu davranışlarında yansıtmaya özen gösterir. 8.4.3. Hz. Muhammed’in (s.a.v.) istişareye verdiği önemi ortaya koyan örnek olaylardan hareketle gündelik hayatla ilgili çıkarımlarda bulunur. 8.4.4. Hz. Muhammed’in (s.a.v.) cesaret ve kararlılığını örnek olaylarla açıklar. 8.4.5. Hz. Muhammed’in (s.a.v.) hakkı gözetmedeki hassasiyetine örnekler verir. 8.4.6. Hz. Muhammed’in (s.a.v.) insanlara verdiği değeri örneklerle açıklar. 8.4.7. Hz. Muhammed’in (s.a.v.) örnek davranışlarının toplumsal hayattaki önemini değerlendirir. 8.4.8. Hz. Muhammed’in (s.a.v.) hikmetli söz ve davranışlarıyla insanları iyiye ve güzele yönlendirdiğini fark eder. 8.4.9. Kureyş suresini okur, anlamını söyler.  Kureyş suresi ile ilgili kısa açıklamalara yer verilir; surede verilen mesajlar belirlenir. Anahtar Kavramlar üsve-i hasene, sıdk, emanet, istişare, azim. ●▬▬▬▬๑۩۩๑▬▬▬▬▬● 39 8.5. KUR’AN-I KERİM VE ÖZELLİKLERİ Ünite Açıklaması Bu ünitede sırasıyla; “İslam Dininin Temel Kaynakları”, “Kur’an-ı Kerim’in Ana Konuları”, “Kur’an-ı Kerim’in Temel Özellikleri”, “Bir Peygamber Tanıyorum: Hz. Nuh (a.s.)” konularına yer verilir. Ünite genelinde konular, günlük hayattan ve öğrencilerin somut deneyimlerinden örneklerle işlenir. Konular; ayet ve hadisler başta olmak üzere öğrenci seviyesine uygun atasözü, vecize, beyit, ilahi, nefes gibi edebî metinlerle desteklenir. Kazanım ve Açıklamaları 8.5.1. İslam dininin temel kaynaklarını tanır.  İslam dininin temel kaynakları; öğrenci düzeyi dikkate alınarak Kur’an ve sünnet ile sınırlandırılır.  İslam dininde sünnetin konumu örneklerle açıklanır. 8.5.2. Ayetlerden hareketle Kur’an’ın ana konularını sınıflandırır.  Kur’an-ı Kerim’in ana konuları; inanç, ibadet, ahlak, sosyal hayat ve kıssalar öğrenci düzeyine uygun olarak ele alınır. 8.5.3. Kur’an-ı Kerim’in temel özelliklerini değerlendirir.  Kur’an-ı Kerim’in temel özellikleri; Kur’an’ın iyiye, doğruya ve güzele yönlendirmesi, kötülüklerden sakındırması, yol göstermesi, açıklayıcı olması, insanları düşünmeye ve aklını kullanmaya yöneltmesi gibi konular öğrenci düzeyine uygun olarak ele alınır. 8.5.4. Hz. Nuh’un (a.s.) tevhide davetini özetler.  Kazanım; Yunus, Hud ve Nuh surelerindeki ilgili ayetler kapsamında ve öğrenci düzeyi dikkate alınarak ele alınır. Anahtar Kavramlar Kur’an, furkan, sünnet, inanç, ibadet, ahlak, muamelat, kıssa. ●▬▬▬▬๑۩۩๑▬▬▬▬▬● 40"
+ },
+ "turkish": {
+  "units": {
+   "1": "Dinleme/İzleme",
+   "2": "Konuşma",
+   "3": "Okuma",
+   "4": "Yazma"
+  },
+  "conceptNote": "The Türkçe program has no concept list; all cards come from the grade 8 outcomes.",
+  "content": "T.8.1.1. Dinlediklerinde/izlediklerinde geçen olayların gelişimi ve sonucu hakkında tahminde bulunur. T.8.1.2. Dinlediklerinde/izlediklerinde geçen bilmediği kelimelerin anlamını tahmin eder. Öğrencilerin kelime anlamlarına yönelik tahminleri ile sözlük anlamlarını karşılaştırmaları sağlanır. T.8.1.3. Dinlediklerini/izlediklerini özetler. T.8.1.4. Dinledikleri/izlediklerine yönelik sorulara cevap verir. T.8.1.5. Dinlediklerinin/izlediklerinin konusunu tespit eder. T.8.1.6. Dinlediklerinin/izlediklerinin ana fikrini/ana duygusunu tespit eder. T.8.1.7. Dinlediklerine/izlediklerine yönelik farklı başlıklar önerir. T.8.1.8. Dinlediği/izlediği hikâye edici metinleri canlandırır. T.8.1.9. Dinlediklerinde/izlediklerinde tutarlılığı sorgular. T.8.1.10. Dinledikleriyle/izledikleriyle ilgili görüşlerini bildirir. T.8.1.11. Dinledikleri/izledikleri medya metinlerini değerlendirir. Medya metinlerinin amacını ve kaynağını sorgulamaları sağlanır. T.8.1.12. Dinlediklerinde/izlediklerinde başvurulan düşünceyi geliştirme yollarını tespit eder. Düşünceyi geliştirme yollarından örneklendirme, tanık gösterme ve sayısal verilerden yararlanma belirlenir. T.8.1.13. Konuşmacının sözlü olmayan mesajlarını kavrar. T.8.1.14. Dinleme stratejilerini uygular. Seçici, yaratıcı, eleştirel, empati kurarak, not alarak dinleme gibi yöntem ve teknikleri uygulamaları sağlanır. T.8.2. KONUŞMA T.8.2.1. Hazırlıklı konuşma yapar. a) Öğrencilerin düşüncelerini mantıksal bir bütünlük içinde sunmaları, görsel, işitsel vb. destekleyici materyaller kullanmaları, sunu hazırlamaları sağlanır. b)Öğrenciler araştırma sonuçlarını sempozyum, panel, forum vb. ortamlarda sunmaya teşvik edilir. T.8.2.2. Hazırlıksız konuşma yapar. T.8.2.3. Konuşma stratejilerini uygular. Yaratıcı, güdümlü, empati kurma, tartışma, ikna etme ve eleştirel konuşma gibi yöntem ve tekniklerinin kullanılması sağlanır. T.8.2.4. Konuşmalarında beden dilini etkili bir şekilde kullanır. T.8.2.5. Kelimeleri anlamlarına uygun kullanır. T.8.2.6. Konuşmalarında yabancı dillerden alınmış, dilimize henüz yerleşmemiş kelimelerin Türkçelerini kullanır. T.8.2.7. Konuşmalarında uygun geçiş ve bağlantı ifadelerini kullanır. 47 Türkçe Dersi Öğretim Programı T.8.3. OKUMA Akıcı Okuma T.8.3.1. Noktalama işaretlerine dikkat ederek sesli ve sessiz okur. T.8.3.2. Metni türün özelliklerine uygun biçimde okur. Öğrencilerin seviyelerine uygun, edebî değeri olan şiirleri ve kısa yazıları türünün özelliğine göre okumaları ve ezberlemeleri sağlanır. T.8.3.3. Farklı yazı karakterleri ile yazılmış yazıları okur. T.8.3.4. Okuma stratejilerini kullanır. Göz atarak, özetleyerek, not alarak, tartışarak ve eleştirerek okuma gibi yöntem ve teknikleri kullanmaları sağlanır. Söz Varlığı T.8.3.5. Bağlamdan yararlanarak bilmediği kelime ve kelime gruplarının anlamını tahmin eder. a) Öğrencilerin tahmin ettikleri kelime ve kelime gruplarını öğrenmek için sözlük, atasözleri ve deyimler sözlüğü vb. araçları kullanmaları sağlanır. b) Öğrencinin öğrendiği kelime ve kelime gruplarından sözlük oluşturması teşvik edilir. T.8.3.6. Deyim, atasözü ve özdeyişlerin metne katkısını belirler. T.8.3.7. Metindeki söz sanatlarını tespit eder. Benzetme (teşbih), kişileştirme (teşhis), konuşturma (intak) ve karşıtlık (tezat), abartma (mübalağa) söz sanatlarının belirlenmesi sağlanır. T.8.3.8. Metindeki anlatım bozukluklarını belirler. Dil bilgisi yönünden anlatım bozuklukları üzerinde durulur. T.8.3.9. Fiilimsilerin cümledeki işlevlerini kavrar. Fiilimsilerin türleri fark ettirilir. Ekler ezberletilmez. T.8.3.10. Geçiş ve bağlantı ifadelerinin metnin anlamına olan katkısını değerlendirir. Oysaki, başka bir deyişle, özellikle, kısaca, böylece, ilk olarak ve son olarak ifadeleri üzerinde durulur. T.8.3.11. Metindeki anlatım biçimlerini belirler. Anlama T.8.3.12. Görsel ve başlıktan hareketle okuyacağı metnin konusunu tahmin eder. T.8.3.13. Okuduklarını özetler. T.8.3.14. Metinle ilgili soruları cevaplar. Metin içi ve metin dışı anlam ilişkisi kurulur. T.8.3.15. Metinle ilgili sorular sorar. T.8.3.16. Metnin konusunu belirler. T.8.3.17. Metnin ana fikrini/ana duygusunu belirler. T.8.3.18. Metindeki yardımcı fikirleri belirler. T.8.3.19. Metnin içeriğine uygun başlık/başlıklar belirler. 48 Türkçe Dersi Öğretim Programı T.8.3.20.Okuduğu metinlerdeki hikâye unsurlarını belirler. Olay örgüsü, mekân, zaman, şahıs ve varlık kadrosu, anlatıcı üzerinde durulur. T.8.3.21. Metnin içeriğini yorumlar. a) Yazarın olaylara bakış açısının tespit edilmesi sağlanır. b) Metindeki öznel ve nesnel yaklaşımların tespit edilmesi sağlanır. c) Metindeki örnek ve ayrıntılara atıf yapılması sağlanır. T.8.3.22. Metinde ele alınan sorunlara farklı çözümler üretir. T.8.3.23. Metinler arasında karşılaştırma yapar. Aynı metnin çeviri, farklı baskı vb. özellikleri itibarıyla karşılaştırılması sağlanır. T.8.3.24. Metindeki gerçek ve kurgusal unsurları ayırt eder. T.8.3.25. Okudukları ile ilgili çıkarımlarda bulunur. Neden-sonuç, amaç-sonuç, koşul, karşılaştırma, benzetme, örneklendirme, abartma, nesnel, öznel ve duygu belirten ifadeler üzerinde durulur. T.8.3.26. Metin türlerini ayırt eder. a) Fıkra (köşe yazısı), makale, deneme, roman, destan türleri üzerinde durulur. b) Metin türlerine ilişkin ayrıntılı bilgi verilmemelidir. T.8.3.27. Görsellerle ilgili soruları cevaplar. a) Çizgi roman ve karikatürleri yorumlayarak görüşlerini bildirmeleri sağlanır. b) Haberi/bilgiyi görsel yorumcuların nasıl ilettikleri üzerinde durulur. T.8.3.28. Metinde önemli noktaların vurgulanış biçimlerini kavrar. Altını çizmenin, koyu veya italik yazmanın, renklendirmenin, farklı punto veya font kullanmanın işlevi vurgulanır. T.8.3.29. Medya metinlerini analiz eder. Medya metinlerinin amaçlarının (kültür aktarma, olay yorumlama, bilgilendirme, eğlendirme, ikna etme) belirlenmesi sağlanır. T.8.3.30. Bilgi kaynaklarını etkili bir şekilde kullanır. T.8.3.31. Bilgi kaynaklarının güvenilirliğini sorgular. a) Blog ve şahsi internet sayfalarındaki bilgilerin güvenilirliği konusunda çalışmalar yapılır. b) Bilimsel çalışmalarda ağırlıklı olarak “edu” ve “gov” uzantılı sitelerin kullanıldığı vurgulanır. T.8.3.32. Grafik, tablo ve çizelgeyle sunulan bilgileri yorumlar. T.8.3.33. Edebî eserin yazılı metni ile medya sunumunu karşılaştırır. Kahramanlar, mekân, zaman ve olay yönünden karşılaştırılması sağlanır. T.8.3.34. Okuduklarında kullanılan düşünceyi geliştirme yollarını belirler. T.8.3.35. Metindeki iş ve işlem basamaklarını kavrar. Kullanım kılavuzları inceletilir. 49 Türkçe Dersi Öğretim Programı T.8.4. YAZMA T.8.4.1. Şiir yazar. T.8.4.2. Bilgilendirici metin yazar. a) Öğrencilerin belirledikleri bir konu ve ana fikir etrafında giriş, gelişme ve sonuç bölümlerinden oluşan bir metin taslağı oluşturmaları, gelişme bölümünde düşünceyi geliştirme yollarını kullanarak görüşlerini ifade etmeleri, görüşlerini destekleyecek kanıtlar sunmaları, sonuç bölümünde ise görüşlerini sonuca bağlamaları sağlanır. b) Öğrenciler günlük hayattan örnekler vermeye teşvik edilir. T.8.4.3. Hikâye edici metin yazar. a) Öğrencilerin anlatımın türü ve konusuna göre gerçekçi veya hayalî ögeleri tasarlamaları, uyumlu bir zaman ve mekân kurgusu yapmaları, serim, düğüm ve çözüm bölümlerine yer vermeleri sağlanır. b) Öğrenciler yazım kılavuzundan yaralanmaya, günlük hayattan örnekler vermeye yönlendirilir. T.8.4.4. Yazma stratejilerini uygular. Not alma, özet çıkarma, eleştirel, yaratıcı, serbest, kelime ve kavram havuzundan seçerek yazma, bir metinden ve duyulardan hareketle yazma gibi yöntem ve tekniklerin kullanılması sağlanır. T.8.4.5. Anlatımı desteklemek için grafik ve tablo kullanır. T.8.4.6. Bir işi işlem basamaklarına göre yazar. T.8.4.7. Yazılarını zenginleştirmek için atasözleri, deyimler ve özdeyişler kullanır. T.8.4.8. Yazılarında mizahi ögeler kullanır. T.8.4.9. Yazılarında anlatım biçimlerini kullanır. T.8.4.10. Yazdıklarında yabancı dillerden alınmış, dilimize henüz yerleşmemiş kelimelerin Türkçelerini kullanır. T.8.4.11. Formları yönergelerine uygun doldurur. T.8.4.12. Kısa metinler yazar. Haber metni, günlük ve anı yazmaya teşvik edilir. T.8.4.13. Yazdıklarının içeriğine uygun başlık belirler. T.8.4.14. Araştırmalarının sonuçlarını yazılı olarak sunar. a) Öğrencilerin taslak hazırlamaları, taslaklarında giriş, gelişme, sonuç bölümlerine yer vermeleri sağlanır. b) Kaynak gösterme hakkında bilgi verilir. T.8.4.15. Yazılarında uygun geçiş ve bağlantı ifadelerini kullanır. Oysaki, başka bir deyişle, özellikle, ilk olarak ve son olarak ifadelerinin kullanılması sağlanır. T.8.4.16. Yazdıklarını düzenler. a) Dil bilgisine dayalı anlatım bozuklukları bakımından yazdıklarını gözden geçirmesi ve düzeltmesi sağlanır. b) Metinde yer alan yazım ve noktalama kuralları ile sınırlı tutulur. T.8.4.17. Yazdıklarını paylaşır. Öğrenciler yazdıklarını sınıf ve okul panosu ile sosyal medya ortamlarında paylaşmaya, şiir ve kompozisyon yarışmalarına katılmaya teşvik edilir. T.8.4.18. Cümlenin ögelerini ayırt eder. T.8.4.19. Cümle türlerini tanır. Kavramsal tanımlamalara girilmez. T.8.4.20. Fiillerin çatı özelliklerinin anlama olan katkısını kavrar. Kavram tanımlarına girilmeden anlamsal farklılıklara değinilir. 50"
+ },
+ "english": [
+  {
+   "unit": 1,
+   "title": "Friendship",
+   "vocabulary": [
+    "back up",
+    "best friend",
+    "close friend",
+    "true friend",
+    "buddy",
+    "cool",
+    "count on",
+    "get on well with somebody",
+    "go for a walk",
+    "laid-back",
+    "mate",
+    "secret",
+    "share",
+    "support",
+    "trust"
+   ],
+   "language": "Accepting and refusing / Apologizing / Giving explanations and reasons. Would you like to come over tomorrow? —I’m sorry, but I can’t come over because my cousin is coming tomorrow. —Sure, that sounds fun! Would you like some fruit juice? —Yes, I’d love some. —No, thanks. I’m full/stuffed. —Yeah, that would be great. How about going to the cinema this Saturday? —Sure, it sounds good/great/awesome. —Yeah, why not. —I’ll text our friends to come over at 7 o’clock, then. Making simple inquiries. Are you busy tomorrow evening? —No, not at all. Why?",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Accepting and refusing / Apologizing Listening Contexts / Giving explanations and reasons E8.1.L1. Students will be able to understand the Blogs Would you like to come over tomorrow? specific information in short conversations on Diaries/Journal Entries —I’m sorry, but I can’t come over E-mails everyday topics, such as accepting and refusing Illustrations because my cousin is coming tomorrow. an offer/invitation, apologizing and making simple Lists —Sure, that sounds fun! inquiries. News Would you like some fruit juice? Notes and Messages —Yes, I’d love some. Spoken Interaction Podcasts —No, thanks. I’m full/stuffed. Posters E8.1.SI1. Students will be able to interact with Questionnaires —Yeah, that would be great. reasonable ease in structured situations and How about going to the cinema this Reports short conversations involving accepting and Songs Saturday? refusing an offer/invitation, apologizing and Stories —Sure, it sounds good/great/awesome. Tables making simple inquiries. —Yeah, why not. Videos —I’ll text our friends to come over at Websites 7 o’clock, then. Spoken Production E8.1.SP1. Students will be able to structure a talk Tasks/Activities Drama (Role Play, Simulation, Pantomime) 1 Making simple inquiries to make simple inquiries, give explanations and reasons. Find Someone Who … Are you busy tomorrow evening? Games Friendship —No, not at all. Why? Guessing Reading Information/Opinion Gap back up E8.1.R1. Students will be able to understand Information Transfer best/close/true friend, -s short and simple texts about friendship. Labeling buddy, -ies Matching E8.1.R2. Students will be able to understand Questions and Answers cool short and simple invitation letters, cards and Reordering count on e-mails. Storytelling get on well with somebody True/False/No information go for a walk Writing laid-back Assignments E8.1.W1. Students will be able to write a short • Students prepare a visual dictionary by including mate, -s and simple letter apologizing and giving reasons new vocabulary items. secret, -s for not attending a party in response to an share support invitation. İngilizce Dersi Öğretim Programı 83 trust 8. SINIF / 8th GRADE 84"
+  },
+  {
+   "unit": 2,
+   "title": "Teen Life",
+   "vocabulary": [
+    "argue",
+    "casual",
+    "fashion",
+    "impressive",
+    "relationship",
+    "ridiculous",
+    "serious",
+    "snob",
+    "teenager",
+    "terrific",
+    "trendy",
+    "unbearable",
+    "types of music"
+   ],
+   "language": "Expressing likes and dislikes. I love/like/enjoy going to concerts. I hate/dislike shopping with my parents. Expressing preferences. I prefer hip-hop concerts, I think they’re terrific. I prefer reading the news online. Stating personal opinions (Making simple inquiries). What do you do in the evenings? I usually do my homework, but I also listen to music. I love rap. And to be honest, I never listen to pop music; I can’t stand it. I think it’s unbearable. I rarely/seldom go to the theater. I am fond of/keen on camping.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Expressing likes and dislikes Listening Contexts I love/like/enjoy going to concerts. E8.2.L1. Students will be able to understand Blogs I hate/dislike shopping with my parents. phrases and expressions about regular activities Charts İngilizce Dersi Öğretim Programı Diaries/Journal Entries of teenagers. E-mails Expressing preferences Illustrations I prefer hip-hop concerts, I think they’re Spoken Interaction Lists terrific. News E8.2.SI1. Students will be able to talk about I prefer reading the news online. Notes and Messages regular activities of teenagers. Podcasts Stating personal opinions Posters (Making simple inquiries) Spoken Production Questionnaires E8.2.SP1. Students will be able to express what Reports What do you do in the evenings? Songs I usually do my homework, but they prefer, like and dislike. Stories I also listen to music. I love rap. And to E8.2.SP2. Students will be able to give a simple Videos be honest, I never listen to pop music; I description of daily activities in a simple way. Websites can’t stand it. I think it’s unbearable. I rarely/seldom go to the theater. I am Reading Tasks/Activities Drama (Role Play, Simulation, Pantomime) 2 fond of/keen on camping. E8.2.R1. Students will be able to understand Find Someone Who … Teen Life short and simple texts about regular activities of Games argue teenagers. Guessing casual Information/Opinion Gap fashion, -s Information Transfer Writing Labeling impressive relationship, -s E8.2.W1. Students will be able to write a short Matching ridiculous and simple paragraph about regular activities of Questions and Answers teenagers. Reordering serious Storytelling snob, -s True/False/No information teenager, -s terrific Assignments trendy • Students write a short and simple paragraph unbearable about a music band and state the characterictics types of music of the band. 8. SINIF / 8th GRADE"
+  },
+  {
+   "unit": 3,
+   "title": "In The Kitchen",
+   "vocabulary": [
+    "bake",
+    "bitter",
+    "boil",
+    "chop",
+    "flour",
+    "fry",
+    "ingredients",
+    "kitchen tools",
+    "knife",
+    "spoon",
+    "fork",
+    "pan",
+    "plate",
+    "oven",
+    "meal",
+    "mix",
+    "oil",
+    "peel",
+    "pour",
+    "salty",
+    "slice",
+    "sour",
+    "spicy",
+    "tasty"
+   ],
+   "language": "Describing simple processes. It’s easy to make an omlette. Let me tell you how to make an omlette. First, put some oil into a pan and heat it. Second, mix two eggs in a bowl. Then add some salt. After that, add some cheese and milk. Finally, pour the mixture into the hot pan. Expressing preferences. Do you prefer cooking pizza or pasta? —I love cooking and eating pizza. —I usually prefer cooking pasta. Making simple inquiries. Do I use two or three eggs? What can/should I use to cook soup?",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Describing simple processes Listening Contexts It’s easy to make an omlette. Let me tell E8.3.L1. Students will be able to get the gist of Blogs you how to make an omlette. First, put short, clear, simple descriptions of a process. Charts some oil into a pan and heat it. Second, Diaries/Journal Entries mix two eggs in a bowl. Then add some E-mails salt. After that, add some cheese and Spoken Interaction Illustrations milk. Finally, pour the mixture into the E8.3.SI1. Students will be able to ask and answer Lists hot pan. questions and exchange ideas and information on Menus a topic related to how something is processed. Notes and Messages Expressing preferences Podcasts Do you prefer cooking pizza or pasta? Posters Spoken Production Questionnaires —I love cooking and eating pizza. E8.3.SP1. Students will be able to give a simple Recipes —I usually prefer cooking pasta. Songs description about a process. Stories Making simple inquiries Videos Do I use two or three eggs? Reading Websites What can/should I use to cook soup? E8.3.R1. Students will be able to understand the overall meaning of short texts about a process. Tasks/Activities bake Drama (Role Play, Simulation, Pantomime) 3 bitter E8.3.R2. Students will be able to guess the Find Someone Who … boil meaning of unknown words from the text. Games In The Kitchen chop Guessing flour Writing Information/Opinion Gap fry Information Transfer E8.3.W1. Students will be able to write a series of Labeling ingredients simple phrases and sentences by using linkers to Matching kitchen tools (knife, spoon, fork, pan, plate, oven …) describe a process. Questions and Answers meal Reordering mix Storytelling oil True/False/No information peel pour Assignments salty • Students keep expanding their visual dictionary slice by including new vocabulary items. sour • Students prepare a poster about their favorite meal and provide the preparation process. spicy İngilizce Dersi Öğretim Programı 85 tasty 8. SINIF / 8th GRADE 86"
+  },
+  {
+   "unit": 4,
+   "title": "On The Phone",
+   "vocabulary": [
+    "available",
+    "connect",
+    "contact",
+    "dial",
+    "engaged",
+    "extension",
+    "get in touch",
+    "keep in touch",
+    "get back",
+    "hang on",
+    "hang up",
+    "hold",
+    "line",
+    "memo",
+    "pick up",
+    "polite",
+    "put someone through"
+   ],
+   "language": "Following phone conversations. Hello! This is ... calling, is ... in? May I speak to ...? Is ... there? Hang on a minute; I’ll get him/ her. Can you hold on a moment, please? I’m afraid he is not available at the moment. He has gone out. Would you like to leave a message? Stating decisions taken at the time of speaking. I’ll talk to you soon. I’ll see you at the café tomorrow, then. We’ll meet next Saturday, then. I’m sorry to hear that. We’ll meet up later, then. I’ll get back to you in an hour. [The phone rings] I will take that.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Following phone conversations Listening Contexts Hello! This is ... calling, is ... in? E8.4.L1. Students will be able to understand Blogs May I speak to ...? Is ... there? phrases and related vocabulary items. E-mails İngilizce Dersi Öğretim Programı Hang on a minute; I’ll get him/ her. Illustrations Can you hold on a moment, please? E8.4.L2. Students will be able to follow a phone Lists I’m afraid he is not available at the conversation. Notes and Messages moment. He has gone out. Would you Podcasts like to leave a message? Spoken Interaction Posters Songs E8.4.SI1. Students will be able to make a simple Stories Stating decisions taken at the time of phone call asking and responding to questions. Videos speaking Websites I’ll talk to you soon. Spoken Production I’ll see you at the café tomorrow, then. Tasks/Activities We’ll meet next Saturday, then. I’m sorry E8.4.SP1. Students will be able to express their decisions taken at the moment of conversation. Drama (Role Play, Simulation, Pantomime) to hear that. We’ll meet up later, then. Find Someone Who … I’ll get back to you in an hour. Games [The phone rings] I will take that. Reading Guessing E8.4.R1. Students will be able to understand Information/Opinion Gap available Information Transfer 4 short and simple texts with related vocabulary. connect Labeling contact Matching Writing Questions and Answers On The Phone dial engaged E8.4.W1. Students will be able to write short and Reordering extension simple conversations. Storytelling get/keep in touch True/False/No information get back hang on/up Assignments hold • Students work to act out a call center drama task. In groups, students are given role cards line describing tasks for each. One by one they call memo, -s the call center to share their problems. pick up polite put someone through 8. SINIF / 8th GRADE"
+  },
+  {
+   "unit": 5,
+   "title": "The Internet",
+   "vocabulary": [
+    "account",
+    "attachment",
+    "browse",
+    "browser",
+    "comment",
+    "confirm",
+    "connection",
+    "delete",
+    "download",
+    "upload",
+    "log on",
+    "log in",
+    "log off",
+    "register",
+    "reply",
+    "screen",
+    "search engine",
+    "sign in",
+    "sign up",
+    "social networking site",
+    "website"
+   ],
+   "language": "Accepting and refusing / Making excuses. Would you like to join our WhatsApp group? —Yes, sure/That sounds great. —No, thanks. I am really busy. Why don’t we chat online at two o’clock? I want to tell you something important. —I’m sorry, but I can’t. My internet is broken. What do you mean? Do you mean the Internet connection? —Yes. It isn’t working properly.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Accepting and refusing / Making Listening Contexts excuses E8.5.L1. Students will be able to understand the Blogs Would you like to join our WhatsApp gist of oral texts. Charts group? Diaries/Journal Entries E8.5.L2. Students will be able to comprehend E-mails —Yes, sure/That sounds great. —No, thanks. I am really busy. Why phrases and related vocabulary items. Illustrations don’t we chat online at two o’clock? I Lists want to tell you something important. Spoken Interaction News —I’m sorry, but I can’t. My internet is Reports E8.5.SI1. Students will be able to talk about their Notes and Messages broken. Internet habits. Podcasts What do you mean? Do you mean the Posters Internet connection? E8.5.SI2. Students will be able to exchange information about the Internet. Questionnaires —Yes. It isn’t working properly. Songs Stories account, -s Spoken Production Videos attachment, -s E8.5.SP1. Students will be able to make excuses, Websites browse and to accept and refuse offers by using a series browser, -s Tasks/Activities of phrases and simple sentences. comment, -s Drama (Role Play, Simulation, Pantomime) 5 confirm Find Someone Who … connection, -s Reading Games The Internet delete E8.5.R1. Students will be able to identify main Guessing download/upload ideas in short and simple texts about internet Information/Opinion Gap log on/in/off habits. Information Transfer register Labeling E8.5.R2. Students will be able to find specific Matching reply screen, -s search engine, -s information about the Internet in various texts. Questions and Answers sign in/up Reordering social networking site, -s Writing Storytelling website True/False/No information E8.5.W1. Students will be able to write a basic paragraph to describe their internet habits. Assignments • Students keep expanding their visual dictionary by including new vocabulary items. • Students prepare a poster to illustrate their internet habits and hang it on the classroom İngilizce Dersi Öğretim Programı walls. 87 8. SINIF / 8th GRADE 88"
+  },
+  {
+   "unit": 6,
+   "title": "Adventures",
+   "vocabulary": [
+    "amusing",
+    "bungee-jumping",
+    "canoeing",
+    "caving",
+    "challenging",
+    "disappointing",
+    "entertaining",
+    "exciting",
+    "extreme sports",
+    "fascinating",
+    "hang-gliding",
+    "kayaking",
+    "motor-racing",
+    "paragliding",
+    "rafting",
+    "skateboarding",
+    "take risks"
+   ],
+   "language": "Expressing preferences / Giving explanations and reasons. What do you prefer doing on summer holidays? —I would rather go rafting than canoeing because it is easier. —I prefer rafting to kayaking because it is more entertaining. Making comparisons. I think bungee-jumping is more/less dangerous and challenging than canoeing. I think extreme sports are more exciting than indoor sports.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Expressing preferences / Giving Listening Contexts explanations and reasons E8.6.L1. Students will be able to follow a Blogs What do you prefer doing on summer Charts İngilizce Dersi Öğretim Programı discussion on adventures. holidays? Diaries/Journal Entries E8.6.L2. Students will be able to understand the E-mails —I would rather go rafting than canoeing because it is easier. main points of simple messages. Illustrations —I prefer rafting to kayaking because it Lists is more entertaining. Spoken Interaction Maps News E8.6.SI1. Students will be able to interact with Notes and Messages Making comparisons reasonable ease in short conversations. Podcasts I think bungee-jumping is more/less E8.6.SI2. Students will be able to talk about Posters dangerous and challenging than Questionnaires comparisons, preferences and their reasons. canoeing. Reports I think extreme sports are more exciting Songs than indoor sports. Spoken Production Stories E8.6.SP1. Students will be able to make Videos amusing comparisons about sports and games by using Websites bungee-jumping simple descriptive language. 6 canoeing Tasks/Activities caving Drama (Role Play, Simulation, Pantomime) Reading Find Someone Who … Adventures challenging disappointing E8.6.R1. Students will be able to understand Games short and simple texts to find the main points Guessing entertaining about adventures. Information/Opinion Gap exciting Information Transfer extreme sports Labeling fascinating Writing Matching hang-gliding E8.6.W1. Students will be able to write a short Questions and Answers kayaking Reordering motor-racing and simple paragraph comparing two objects. Storytelling paragliding True/False/No information rafting skateboarding Assignments take risks • Students search the Internet and find towns/ cities from Turkey where different kinds of extreme sports can be performed. They prepare a poster in which they illustrate three of those sports. 8. SINIF / 8th GRADE"
+  },
+  {
+   "unit": 7,
+   "title": "Tourism",
+   "vocabulary": [
+    "all-inclusive",
+    "ancient",
+    "architecture",
+    "attraction",
+    "bed and breakfast",
+    "countryside",
+    "culture",
+    "cultural destination",
+    "fascinating",
+    "historic site",
+    "incredible",
+    "resort",
+    "rural",
+    "urban"
+   ],
+   "language": "Describing places. What do you think about Rome? Did you enjoy your trip? —It was incredible. It’s truly an ancient city, and the weather was just perfect. It is in fact usually warm and sunny in Rome. Expressing preferences. Which one do you prefer? Historic sites or the seaside? —I’d rather visit historic sites because they are usually more interesting. Giving explanations/reasons. —I think/guess/believe/suppose it is exciting. —In my opinion/to me, it is lovely. —In my opinion/to me, it sounds/looks fascinating. Making comparisons. —In my opinion/to me, historical architecture is more beautiful than modern architecture. —I think/guess/believe/suppose all-inclusive hotels are more attractive than bed and breakfasts. Talking about experiences. Have you ever been to …? —Yes, I have. —No, I have not. —I have been to Side before. —I have never been to Mardin.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Describing places Listening Contexts What do you think about Rome? E8.7.L1. Students will be able to understand and Advertisements Did you enjoy your trip? Blogs —It was incredible. It’s truly an ancient city, extract the specific information from short and simple oral texts. Charts and the weather was just perfect. It is in fact Diaries/Journal Entries usually warm and sunny in Rome. E-mails Spoken Interaction Illustrations Expressing preferences E8.7.SI1. Students will be able to exchange Which one do you prefer? Historic sites or Maps the seaside? information about tourism. Lists —I’d rather visit historic sites because they E8.7.SI2. Students will be able to talk about their News are usually more interesting. favorite tourist attractions by giving details. Reports Notes and Messages Giving explanations/reasons Podcasts —I think/guess/believe/suppose it is Spoken Production E8.7.SP1. Students will be able to express their Posters exciting. —In my opinion/to me, it is lovely. preferences for particular tourist attractions and Questionnaires —In my opinion/to me, it sounds/looks Songs give reasons. fascinating. Stories E8.7.SP2. Students will be able to make simple Videos Making comparisons comparisons between different tourist attractions. Websites —In my opinion/to me, historical architecture E8.7.SP3. Students will be able to express their is more beautiful than modern architecture. experiences about places. Tasks/Activities 7 —I think/guess/believe/suppose all-inclusive Drama (Role Play, Simulation, Pantomime) hotels are more attractive than bed and Tourism Reading Find Someone Who … breakfasts. E8.7.R1. Students will be able to find specific Games Talking about experiences information from various texts about tourism. Guessing Have you ever been to …? Information/Opinion Gap —Yes, I have. Information Transfer —No, I have not. Writing Labeling —I have been to Side before. E8.7.W1. Students will be able to design a Matching —I have never been to Mardin. brochure, advertisement or a postcard about Questions and Answers their favorite tourist attraction(s). Reordering all-inclusive ancient Storytelling architecture True/False/No information attraction, -s bed and breakfast Assignments countryside • Students keep expanding their visual dictionary by culture/cultural destination including new vocabulary items. fascinating • Students interview with the peers about their holiday historic site, -s preferences, and then they prepare a travel plan using incredible resort, -s İngilizce Dersi Öğretim Programı maps and pictures to compare each destination. 89 rural urban 8. SINIF / 8th GRADE 90"
+  },
+  {
+   "unit": 8,
+   "title": "Chores",
+   "vocabulary": [
+    "arrive on time",
+    "clean up",
+    "do the laundry",
+    "doing chores",
+    "iron",
+    "keep quiet",
+    "keep promises",
+    "break promises",
+    "load the dishwasher",
+    "empty the dishwasher",
+    "make the bed",
+    "obey the rules",
+    "return books",
+    "set the table",
+    "take out the garbage",
+    "tidy up",
+    "to-do list",
+    "wash the dishes",
+    "dry the dishes"
+   ],
+   "language": "Expressing likes and dislikes. I like it when my parents give me some pocket money. I don’t like it when my mom asks too many questions. Expressing obligation. Do you have to help your parents in housework? —Well, I must help my parents to set the table. —I must help my brother to do his homework. We must respect the elderly/ people/ each other. My brother has to respect my rights. Expressing responsibilities. I’m responsible for cooking dinner. S/he is in charge of taking out the garbage. Don’t you think it is necessary to tidy up your room? It is time to do the laundry.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Expressing likes and dislikes Listening Contexts I like it when my parents give me some E8.8.L1. Students will be able to identify the Advertisements pocket money. main points of a short talk describing the Blogs İngilizce Dersi Öğretim Programı I don’t like it when my mom asks too responsibilities of people. Charts many questions. E8.8.L2. Students will be able to understand Diaries/Journal Entries obligations, likes and dislikes in various oral texts. E-mails Expressing obligation E8.8.L3. Students will be able to follow topic Illustrations Do you have to help your parents in housework? change during factual, short talks. Lists —Well, I must help my parents to set Notes and Messages the table. Spoken Interaction Podcasts —I must help my brother to do his E8.8.SI1. Students will be able to interact during Posters homework. simple, routine tasks requiring a direct exchange Questionnaires We must respect the elderly/ people/ of information. Songs each other. E8.8.SI2. Students will be able to talk about Stories My brother has to respect my rights. responsibilities. Videos Websites Expressing responsibilities I’m responsible for cooking dinner. Spoken Production S/he is in charge of taking out the E8.8.SP1. Students will be able to express their Tasks/Activities garbage. obligations, likes and dislikes in simple terms. Drama (Role Play, Simulation, Pantomime) 8 Don’t you think it is necessary to tidy up Find Someone Who … Chores your room? Reading Games It is time to do the laundry. E8.8.R1. Students will be able to understand Guessing various short and simple texts about Information/Opinion Gap arrive on time responsibilities. Information Transfer clean up Labeling do the laundry Matching Writing doing chores Questions and Answers iron E8.8.W1. Students will be able to write short and keep quiet simple poems/stories about their feelings and Reordering keep/break promises responsibilities. Storytelling load/empty the dishwasher True/False/No information make the bed obey the rules Assignments return books • Students keep expanding their visual dictionary by set the table including new vocabulary items. take out the garbage/trash • Students write a short paragraph explaining the tidy up responsibilities of their family members. to-do list wash/dry the dishes 8. SINIF / 8th GRADE"
+  },
+  {
+   "unit": 9,
+   "title": "Science",
+   "vocabulary": [
+    "cell",
+    "cure",
+    "discover",
+    "do an experiment",
+    "explode",
+    "explore",
+    "find out",
+    "genius",
+    "high-tech",
+    "invent",
+    "lab",
+    "process",
+    "result",
+    "safety",
+    "scientific",
+    "search",
+    "succeed",
+    "test tube",
+    "vaccination"
+   ],
+   "language": "Describing the actions happening currently. My brother and his friends are preparing a science project nowadays. They are doing some research in the library. What kind of books are you reading in these days/currently? —I am reading a science fiction novel. —Currently, I am reading a book about space travel. Talking about past events. Scientific achievements of the past century changed the world. For example, Archimedes invented the water screw. Researchers found some new fossils, and now they are working on them in the labs. Newton discovered the gravity of the matter and now scientists are exploring the solar gravity.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Describing the actions happening Listening Contexts currently E8.9.L1. Students will be able to recognize main ideas Advertisements My brother and his friends are preparing a and key information in short oral texts about science. Blogs science project nowadays. They are doing Charts some research in the library. Spoken Interaction Diaries/Journal Entries What kind of books are you reading in these E8.9.SI1. Students will be able to talk about actions E-mails days/currently? happening currently and in the past. Illustrations —I am reading a science fiction novel. Lists —Currently, I am reading a book about E8.9.SI2. Students will be able to involve in simple Maps space travel. discussions about scientific achievements. News Notes and Messages Talking about past events Spoken Production Podcasts Scientific achievements of the past E8.9.SP1. Students will be able to describe actions Posters century changed the world. For example, happening currently. Questionnaires Archimedes invented the water screw. E8.9.SP2. Students will be able to present information Reports Researchers found some new fossils, and about scientific achievements in a simple way. Songs now they are working on them in the labs. Stories Newton discovered the gravity of the matter Reading Videos and now scientists are exploring the solar E8.9.R1. Students will be able to understand short and Websites gravity. simple texts about actions happening currently and in 9 the past. Tasks/Activities cell, -s Science cure, -s E8.9.R2. Students will be able to identify main ideas Drama (Role Play, Simulation, Pantomime) discover and supporting details in short texts about science. Find Someone Who … do an experiment Games explode Writing Guessing explore E8.9.W1. Students will be able to write simple Information/Opinion Gap find out descriptions of scientific achievements in a short Information Transfer genius, -es paragraph. Labeling high-tech Matching invent Questions and Answers lab, -s Reordering process, -es Storytelling result, -s True/False/No information safety scientific Assignments search • Students keep expanding their visual dictionary by succeed including new vocabulary items. test tube, -s • Students prepare a poster about scientific inventions/ İngilizce Dersi Öğretim Programı 91 vaccination, -s discoveries. 8. SINIF / 8th GRADE 92"
+  },
+  {
+   "unit": 10,
+   "title": "Natural Forces",
+   "vocabulary": [
+    "avalanche",
+    "disaster",
+    "drought",
+    "earthquake",
+    "erosion",
+    "flood",
+    "global warming",
+    "hurricane",
+    "landslide",
+    "melt",
+    "suffer",
+    "survivor",
+    "tornado",
+    "tsunami",
+    "volcano"
+   ],
+   "language": "Making predictions about the future (Giving reasons and results). —I think we will have water shortage in the future because we waste too much water. So we should/must stop wasting water sources. —I think there will be serious droughts. So schools should educate students to use less water. Do you think there will be a water shortage? —Yes. There won’t be enough water. —No. There will be a lot of rain in the future.",
+   "text": "Unit / Functions & Useful Language Language Skills and Learning Outcomes Suggested Contexts, Tasks and Assignments Theme Making predictions about the future Listening Contexts (Giving reasons and results) E8.10.L1. Students will be able to identify the main Advertisements —I think we will have water shortage in the points of TV news about natural forces and disasters. Blogs İngilizce Dersi Öğretim Programı future because we waste too much water. Charts So we should/must stop wasting water Diaries/Journal Entries Spoken Interaction sources. E-mails E8.10.SI1. Students will be able to talk about Illustrations —I think there will be serious droughts. So predictions concerning future of the Earth. Lists schools should educate students to use less water. E8.10.SI2. Students will be able to negotiate reasons Maps Do you think there will be a water shortage? and results to support their predictions about natural News —Yes. There won’t be enough water. forces and disasters. Notes and Messages —No. There will be a lot of rain in the future. Podcasts Spoken Production Posters avalanche, -s E8.10.SP1. Students will be able to express Questionnaires disaster, -s predictions concerning future of the Earth. Reports drought, -s Songs E8.10.SP2. Students will be able to give reasons and Stories earthquake, -s results to support their predictions about natural forces erosion Videos and disasters. flood, -s Weather Reports global warming Websites 10 Reading hurricane, -s land E8.10.R1. Students will be able to identify specific Tasks/Activities slide, -s information in simple texts about natural forces and Drama (Role Play, Simulation, Pantomime) Natural Forces melt disasters. Find Someone Who … suffer Games survivor, -s Writing Guessing tornado, -es E8.10.W1. Students will be able to write a short and Information/Opinion Gap tsunami, s simple paragraph about reasons and results of natural Information Transfer volcano, -es forces and disasters. Labeling Matching Questions and Answers Reordering Storytelling True/False/No information Assignments • Students complete and reflect on their visual dictionaries. İngilizce Dersi Öğretim Programı"
+  }
+ ]
+}

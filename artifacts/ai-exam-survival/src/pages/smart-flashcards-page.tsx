@@ -72,12 +72,29 @@ import {
   socialSubjectsOf,
   type SocialSubject,
 } from './flashcards-grade-social';
+import {
+  GRADE8_ENGLISH_UNITS,
+  GRADE8_SUBJECTS,
+  GRADE8_SUBJECT_DECKS,
+  createGrade8EnglishDeck,
+  createGrade8SubjectDeck,
+  grade8EnglishDeckId,
+  grade8EnglishDeckName,
+  grade8EnglishLabel,
+  grade8SubjectDeckId,
+  grade8SubjectDeckName,
+  type Grade8Subject,
+} from './flashcards-grade8';
 import { YDT_DECK_KEYS, YDT_DECK_NAMES, createYdtDeck, ydtDeckId, ydtDeckName, type YdtDeckKey } from './flashcards-ydt-words';
 import type { EnglishLevel } from './quiz-bank-english';
 import { Menti } from '@/components/menti';
 import { deckName, deckTopic, localizeCard } from '@/i18n/content';
 import { findDuplicateDeck, isOwnDeckName, studyAdvice } from './flashcards-guide';
 import { useI18n } from '@/i18n/i18n';
+
+// Stage 27C: grades in the "decks for my grade" box (grade 8 has its own LGS decks).
+type BoxGrade = '8' | GradeDeckGrade;
+const BOX_GRADES: BoxGrade[] = ['8', ...GRADE_DECK_GRADES];
 
 // ---------- shared styles (match Study Planner and Quiz Center) ----------
 
@@ -572,11 +589,13 @@ export default function SmartFlashcardsPage() {
 
   const [filterGrade, setFilterGrade] = useState<'all' | FlashcardGrade>('all');
   // Stage 22E: grade shown in the "decks for my grade" box; follows the grade filter when one is chosen. Not saved.
-  const [gradeDeckGrade, setGradeDeckGrade] = useState<GradeDeckGrade>('9');
+  // Stage 27C: grade 8 joins the box (its own LGS decks from the 2018 programs).
+  const [gradeDeckGrade, setGradeDeckGrade] = useState<BoxGrade>('9');
   useEffect(() => {
-    // Stage 27A: grade 8 has no grade decks yet, so the box keeps its own grade then.
-    if (filterGrade !== 'all' && (GRADE_DECK_GRADES as readonly string[]).includes(filterGrade)) setGradeDeckGrade(filterGrade as GradeDeckGrade);
+    if (filterGrade !== 'all' && (BOX_GRADES as readonly string[]).includes(filterGrade)) setGradeDeckGrade(filterGrade as BoxGrade);
   }, [filterGrade]);
+  // Grades 9–12 decks (Stages 22E–22G); only used while the box shows one of those grades.
+  const boxGrade: GradeDeckGrade = gradeDeckGrade === '8' ? '9' : gradeDeckGrade;
   const [filterSubject, setFilterSubject] = useState<'all' | FlashcardSubject>('all');
   const [session, setSession] = useState<Session | null>(() => {
     const deckId = initialLoad.data.selectedDeckId;
@@ -815,6 +834,33 @@ export default function SmartFlashcardsPage() {
     let name = socialGradeDeckName(grade, subject, lang);
     if (findDuplicateDeck(name, data.decks, null)) name = `${name} 2`;
     const { deck, cards } = createSocialGradeDeck(grade, subject, lang, name);
+    setData((current) => ({ ...current, decks: [...current.decks, deck], cards: [...current.cards, ...cards], selectedDeckId: deck.id }));
+    setSession(createSession(deck.id, 'learn', cards, data));
+    setDeckForm(null);
+    setConfirm(null);
+    setNotice({ tone: 'success', message: `“${deck.name}” was added with ${cards.length} cards. Start with Learn mode.` });
+    window.requestAnimationFrame(() => studyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
+  // Stage 27C: add a grade 8 English unit deck or LGS subject deck (only when the student taps its button).
+  function addGrade8EnglishDeck(unit: number) {
+    if (data.decks.some((deck) => deck.id === grade8EnglishDeckId(unit))) return;
+    let name = grade8EnglishDeckName(unit, lang);
+    if (findDuplicateDeck(name, data.decks, null)) name = `${name} 2`;
+    const { deck, cards } = createGrade8EnglishDeck(unit, lang, name);
+    setData((current) => ({ ...current, decks: [...current.decks, deck], cards: [...current.cards, ...cards], selectedDeckId: deck.id }));
+    setSession(createSession(deck.id, 'learn', cards, data));
+    setDeckForm(null);
+    setConfirm(null);
+    setNotice({ tone: 'success', message: `“${deck.name}” was added with ${cards.length} cards. Start with Learn mode.` });
+    window.requestAnimationFrame(() => studyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
+  function addGrade8SubjectDeck(subject: Grade8Subject) {
+    if (data.decks.some((deck) => deck.id === grade8SubjectDeckId(subject))) return;
+    let name = grade8SubjectDeckName(subject, lang);
+    if (findDuplicateDeck(name, data.decks, null)) name = `${name} 2`;
+    const { deck, cards } = createGrade8SubjectDeck(subject, lang, name);
     setData((current) => ({ ...current, decks: [...current.decks, deck], cards: [...current.cards, ...cards], selectedDeckId: deck.id }));
     setSession(createSession(deck.id, 'learn', cards, data));
     setDeckForm(null);
@@ -1391,14 +1437,22 @@ export default function SmartFlashcardsPage() {
 
         <div className="mt-4 rounded-[12px] border border-[#dee8e5] bg-[#f4f9f8] px-4 py-3" data-testid="grade-decks">
           <p className="text-[12px] font-bold text-[#204e4f]">{tx('Decks for my grade')}</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]">
-            {tx('English: one deck of 25 words for each theme of the MEB English curriculum, from the theme\'s target vocabulary. A deck is added only when you tap it.')}
-          </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]">
-            {tx('Other subjects: 25 key concepts from the units of the grade\'s MEB curriculum, each with a short definition. Grade 12 History uses the İnkılap Tarihi curriculum; Philosophy is in grades 10 and 11.')}
-          </p>
-          <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label={tx('Grade')}>
-            {GRADE_DECK_GRADES.map((grade) => (
+          {gradeDeckGrade === '8' ? (
+            <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]" data-testid="grade8-decks-note">
+              {tx('Grade 8 (LGS): 40 cards for each English unit and each LGS subject, from the MEB programs that grade 8 still follows. A deck is added only when you tap it.')}
+            </p>
+          ) : (
+            <>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]">
+                {tx('English: one deck of 25 words for each theme of the MEB English curriculum, from the theme\'s target vocabulary. A deck is added only when you tap it.')}
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]">
+                {tx('Other subjects: 25 key concepts from the units of the grade\'s MEB curriculum, each with a short definition. Grade 12 History uses the İnkılap Tarihi curriculum; Philosophy is in grades 10 and 11.')}
+              </p>
+            </>
+          )}
+          <div className="mt-3 grid grid-cols-5 gap-2" role="group" aria-label={tx('Grade')}>
+            {BOX_GRADES.map((grade) => (
               <button
                 key={grade}
                 type="button"
@@ -1415,78 +1469,133 @@ export default function SmartFlashcardsPage() {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('English')}</p>
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {ENGLISH_GRADE_THEMES[gradeDeckGrade].map(({ theme }) => {
-              const added = data.decks.some((deck) => deck.id === englishGradeDeckId(gradeDeckGrade, theme));
-              const label = englishGradeThemeLabel(gradeDeckGrade, theme, lang);
-              return (
-                <button
-                  key={theme}
-                  type="button"
-                  onClick={() => addEnglishGradeDeck(gradeDeckGrade, theme)}
-                  disabled={added}
-                  aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
-                  className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
-                    added
-                      ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
-                      : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
-                  }`}
-                  data-testid={`button-add-grade-deck-english-${gradeDeckGrade}-${theme}`}
-                >
-                  {added ? `✓ ${label}` : `+ ${label}`}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('Mathematics and science: key concepts')}</p>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {SCIENCE_SUBJECTS.map((subject) => {
-              const added = data.decks.some((deck) => deck.id === scienceGradeDeckId(gradeDeckGrade, subject));
-              const label = PROGRAM_NAMES[subject][lang];
-              return (
-                <button
-                  key={subject}
-                  type="button"
-                  onClick={() => addScienceGradeDeck(gradeDeckGrade, subject)}
-                  disabled={added}
-                  aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
-                  className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
-                    added
-                      ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
-                      : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
-                  }`}
-                  data-testid={`button-add-grade-deck-${subject.toLowerCase()}-${gradeDeckGrade}`}
-                >
-                  {added ? `✓ ${label}` : `+ ${label}`}
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('Social sciences and literature: key concepts')}</p>
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {socialSubjectsOf(gradeDeckGrade).map((subject) => {
-              const added = data.decks.some((deck) => deck.id === socialGradeDeckId(gradeDeckGrade, subject));
-              const label = SOCIAL_SUBJECT_NAMES[subject][lang];
-              return (
-                <button
-                  key={subject}
-                  type="button"
-                  onClick={() => addSocialGradeDeck(gradeDeckGrade, subject)}
-                  disabled={added}
-                  aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
-                  className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
-                    added
-                      ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
-                      : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
-                  }`}
-                  data-testid={`button-add-grade-deck-${subject.toLowerCase()}-${gradeDeckGrade}`}
-                >
-                  {added ? `✓ ${label}` : `+ ${label}`}
-                </button>
-              );
-            })}
-          </div>
+          {gradeDeckGrade === '8' ? (
+            <>
+              <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('English: unit decks')}</p>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {GRADE8_ENGLISH_UNITS.map(({ unit }) => {
+                  const added = data.decks.some((deck) => deck.id === grade8EnglishDeckId(unit));
+                  const label = grade8EnglishLabel(unit, lang);
+                  return (
+                    <button
+                      key={unit}
+                      type="button"
+                      onClick={() => addGrade8EnglishDeck(unit)}
+                      disabled={added}
+                      aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
+                      className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
+                        added
+                          ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
+                          : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
+                      }`}
+                      data-testid={`button-add-grade8-english-${unit}`}
+                    >
+                      {added ? `✓ ${label}` : `+ ${label}`}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('LGS subjects: key concepts')}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {GRADE8_SUBJECTS.map((subject) => {
+                  const added = data.decks.some((deck) => deck.id === grade8SubjectDeckId(subject));
+                  const label = GRADE8_SUBJECT_DECKS[subject].short[lang];
+                  return (
+                    <button
+                      key={subject}
+                      type="button"
+                      onClick={() => addGrade8SubjectDeck(subject)}
+                      disabled={added}
+                      aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
+                      className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
+                        added
+                          ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
+                          : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
+                      }`}
+                      data-testid={`button-add-grade8-${grade8SubjectDeckId(subject).replace('-grade-8', '')}`}
+                    >
+                      {added ? `✓ ${label}` : `+ ${label}`}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('English')}</p>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {ENGLISH_GRADE_THEMES[boxGrade].map(({ theme }) => {
+                  const added = data.decks.some((deck) => deck.id === englishGradeDeckId(boxGrade, theme));
+                  const label = englishGradeThemeLabel(boxGrade, theme, lang);
+                  return (
+                    <button
+                      key={theme}
+                      type="button"
+                      onClick={() => addEnglishGradeDeck(boxGrade, theme)}
+                      disabled={added}
+                      aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
+                      className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
+                        added
+                          ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
+                          : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
+                      }`}
+                      data-testid={`button-add-grade-deck-english-${boxGrade}-${theme}`}
+                    >
+                      {added ? `✓ ${label}` : `+ ${label}`}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('Mathematics and science: key concepts')}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {SCIENCE_SUBJECTS.map((subject) => {
+                  const added = data.decks.some((deck) => deck.id === scienceGradeDeckId(boxGrade, subject));
+                  const label = PROGRAM_NAMES[subject][lang];
+                  return (
+                    <button
+                      key={subject}
+                      type="button"
+                      onClick={() => addScienceGradeDeck(boxGrade, subject)}
+                      disabled={added}
+                      aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
+                      className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
+                        added
+                          ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
+                          : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
+                      }`}
+                      data-testid={`button-add-grade-deck-${subject.toLowerCase()}-${boxGrade}`}
+                    >
+                      {added ? `✓ ${label}` : `+ ${label}`}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-3 text-[12px] font-bold text-[#204e4f]">{tx('Social sciences and literature: key concepts')}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                {socialSubjectsOf(boxGrade).map((subject) => {
+                  const added = data.decks.some((deck) => deck.id === socialGradeDeckId(boxGrade, subject));
+                  const label = SOCIAL_SUBJECT_NAMES[subject][lang];
+                  return (
+                    <button
+                      key={subject}
+                      type="button"
+                      onClick={() => addSocialGradeDeck(boxGrade, subject)}
+                      disabled={added}
+                      aria-label={added ? tx('{level} deck added', { level: label }) : tx('Add the {level} deck', { level: label })}
+                      className={`min-h-11 rounded-[12px] border px-3 text-left text-[13px] font-bold transition-colors ${
+                        added
+                          ? 'cursor-default border-[#c1e4d3] bg-[#eaf6f0] text-[#206d47]'
+                          : 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:border-[#7fd4ce]'
+                      }`}
+                      data-testid={`button-add-grade-deck-${subject.toLowerCase()}-${boxGrade}`}
+                    >
+                      {added ? `✓ ${label}` : `+ ${label}`}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="mt-3 rounded-[12px] border border-[#dee8e5] bg-[#f4f9f8] px-4 py-3" data-testid="english-level-decks">
