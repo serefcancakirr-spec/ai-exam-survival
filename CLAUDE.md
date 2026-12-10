@@ -19,8 +19,8 @@ Reply in the language the teacher writes in (usually Turkish).
   `PORT=4180 BASE_PATH=/ pnpm run build` and `PORT=4180 BASE_PATH=/ pnpm run serve` (both variables are required).
 - Typecheck: `pnpm run typecheck` in `artifacts/ai-exam-survival`.
 - All tests (typecheck, build, logic tests, browser tests): `bash tests/run-tests.sh` from the repository root.
-  Expected today: logic 286/286; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
-  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page).
+  Expected today: logic 293/293; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
+  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter).
   Every browser test except stage24 runs with `tests/browser/guide-seen.cjs` (the app reads the guide as seen, nothing is written, so it does not open over the page).
   Add new tests for each stage under `tests/model` (node:test, TypeScript) or `tests/browser` (Playwright, clock fixed to 5 Nov 2026, Europe/Istanbul).
 - Pages: Home, Study Planner, Quiz Center, Smart Flashcards, Exam Calendar (month view + preparation steps), AI Study Coach (rule-based, no live AI), Progress Tracker, About and Privacy (`/about`, Stage 17).
@@ -360,8 +360,19 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   (ÖSYM 2027 calendar PDF). A row disappears after its (last) exam day; add the 2028 dates when MEB and ÖSYM announce them.
 - Streak = the Progress Tracker rule (days in a row up to today or yesterday). Stage 28A added finished practice exams (exam mode
   `finishedAt`) as days with activity, counted as quizzes in the weekly chart (`examDates` parameter of `buildActivity` / `buildOverview`).
-- Read only (getItem): no new storage key, nothing written. Next: 28B visitor counter (GoatCounter; teacher chose to show the number on
-  the site and to see details on goatcounter.com; plan, privacy text update and samples first).
+- Read only (getItem): no new storage key, nothing written.
+
+## Visitor counter (Stage 28B; teacher chose to show the number on the site and to see details on goatcounter.com)
+- GoatCounter account `aiexamsurvival` (made by the teacher; "Allow adding visitor counts" turned on; Claude never has the password).
+  `src/analytics/visit-counter.ts` (pure, tested) and `visit-counter-ui.tsx`: `VisitTracker` (mounted once in `App.tsx` next to
+  `UsageGuide`) sends a 1×1 image request to `https://aiexamsurvival.goatcounter.com/count` for every opened page (path, title,
+  referring site only, screen size, cache buster), only on aiexamsurvival.com.tr / www and never when `navigator.webdriver` is true
+  (tests, dev and previews never count). No count.js, no cookies, no storage. `VisitTotal` at the bottom of the home footer
+  (`visit-total`): "Bu site şimdiye kadar {count} kez ziyaret edildi." from `/counter/TOTAL.json` (GoatCounter caches it up to 4 hours);
+  hidden when it cannot be read. The service worker leaves GoatCounter requests alone.
+- Privacy: `about.privacy3` says what is sent and that GoatCounter stores no IP address or browser string (checked in the GoatCounter
+  source docs: sessions.md, gdpr.md); `about.updated` = Aralık 2026. Tests answer GoatCounter's addresses inside the browser
+  (`stage28b-test` maps aiexamsurvival.com.tr to the local server).
 
 ## Felsefe and Din Kültürü in Quiz Center (Stage 22B-2b)
 - New quiz subjects `Philosophy` (Felsefe, grades 10–11 only) and `Religion` (Din Kültürü ve Ahlak Bilgisi, grades 9–12),
@@ -381,8 +392,8 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
 - `src/pages/about-page.tsx` at `/about`; texts are `about.*` keys. Every page footer has a small “Hakkında · Gizlilik” link
   (`FooterAboutLink`, test id `link-footer-about`) added inside the footer text, so the footer layout stays the same.
 - Says “AI Kulübü” only (no school or student names, teacher's choice). Contact: aiexamsurvival@gmail.com (teacher approved).
-- Privacy text must stay true: no account, no server, data only in this browser, no ads/analytics/cookies; GitHub Pages and
-  Google Fonts can see the IP address. Update it if any of this changes. MEB note: questions are not approved by MEB
+- Privacy text must stay true: no account, no server, data only in this browser, no ads, no cookies; page visits are counted with
+  GoatCounter (Stage 28B, `about.privacy3`); GitHub Pages and Google Fonts can see the IP address. Update it if any of this changes. MEB note: questions are not approved by MEB
   (`about.content1` names grades 9, 10, 11, Felsefe (10–11), Din Kültürü (9–12) and English A1–C1; mistakes can be reported by e-mail).
 - “Delete all my data on this device” (teacher approved): asks first, then removes only the keys in `APP_STORAGE_KEYS`
   (the 10 saved-data keys above). A model test checks the list matches every key used in the code.
@@ -486,7 +497,9 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   27C (grade 8 decks; plan and samples approved, teacher chose A = fill English decks from the unit's language examples and asked for
   40 cards per deck): built and tested, backup tag `backup/before-stage-27c` (local only); merged into `main` (PR #37), deployed, tested on the tablet and approved by the teacher. Stage 27 (grade 8) is done.
 - Stage 28 (teacher's idea "Seri takibi ve sayaç"; split: 28A countdown + streak, 28B visitor counter): 28A plan (1A, 2A) and samples
-  approved; built and tested, backup tag `backup/before-stage-28a` (local only); merged into `main` (PR #38), deployed, tested on the tablet and approved by the teacher. Next: 28B plan.
+  approved; built and tested, backup tag `backup/before-stage-28a` (local only); merged into `main` (PR #38), deployed, tested on the tablet and approved by the teacher.
+  28B (GoatCounter; teacher made the account `aiexamsurvival`; plan and samples approved): built and tested, backup tag
+  `backup/before-stage-28b` (local only); waiting for the teacher's "Aç" for the PR.
 - Network: the personal environment also allows dokuman.osym.gov.tr, www.osym.gov.tr, dergipark.org.tr, www.wgtn.ac.nz
   (ÖSYM booklets and word-list sources for Stage 22D).
 - Order approved by the teacher: 19A → 19B (grade 11 History, Geography, Literature) → Stage 20 new calm design (teacher asked

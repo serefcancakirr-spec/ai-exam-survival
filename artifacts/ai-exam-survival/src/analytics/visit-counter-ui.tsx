@@ -46,7 +46,7 @@ export function VisitTotal() {
   if (total === null) return null;
   return (
     <p className="pb-6 text-center text-[12px] text-[#596a72]" data-testid="visit-total">
-      {t('home.visitTotal', { count: formatTotal(total, locale ?? 'tr') })}
+      {t('home.visitTotal', { count: formatTotal(total, locale ?? 'en') })}
     </p>
   );
 }
