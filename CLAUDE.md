@@ -500,6 +500,9 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   approved; built and tested, backup tag `backup/before-stage-28a` (local only); merged into `main` (PR #38), deployed, tested on the tablet and approved by the teacher.
   28B (GoatCounter; teacher made the account `aiexamsurvival`; plan and samples approved): built and tested, backup tag
   `backup/before-stage-28b` (local only); merged into `main` (PR #39), deployed, tested on the tablet and approved by the teacher. Stage 28 is done.
+- Next stage ideas proposed on 10 Dec 2026 (not chosen yet; teacher will decide on the next day): 1) grade 12 in Quiz Center from the
+  existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
+  saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).
 - Network: the personal environment also allows dokuman.osym.gov.tr, www.osym.gov.tr, dergipark.org.tr, www.wgtn.ac.nz
   (ÖSYM booklets and word-list sources for Stage 22D).
 - Order approved by the teacher: 19A → 19B (grade 11 History, Geography, Literature) → Stage 20 new calm design (teacher asked
