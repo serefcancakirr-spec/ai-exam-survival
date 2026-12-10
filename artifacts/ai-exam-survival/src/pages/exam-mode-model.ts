@@ -1,24 +1,27 @@
 // Stage 22A: YKS exam mode (TYT; Stage 22B-1 adds AYT Sayısal) – rules without screen code, so they can be tested on their own.
-// Net = correct − wrong ÷ 4. No scores, rankings or university estimates (teacher's rule).
+// Net = correct − wrong ÷ 4 (LGS, Stage 27B: ÷ 3). No scores, rankings or university estimates (teacher's rule).
 // Saved in this browser only, under one key (teacher approved): the last 20 results and the exam in progress.
 
 import { SECTION_OF, TYT_LETTERS, type TytLetter, type TytQuestion, type TytSection, type TytSubject } from './tyt-bank';
 import { EXAM_BY_ID, EXAM_QUESTIONS } from './exam-bank';
 import { ydtHalfIds, ydtSetIds } from './ydt-bank';
+import { LGS_SAYISAL, LGS_SOZEL, lgsIds } from './lgs-bank';
 
 export const EXAM_STORAGE_KEY = 'ai-exam-survival:exam-mode:v1';
 export const MAX_SAVED_EXAMS = 20;
 
-export const EXAM_KINDS = ['tyt-mini', 'tyt-full', 'ayt-say-mini', 'ayt-mat', 'ayt-fen', 'ayt-soz-mini', 'ayt-ea-mini', 'ayt-tde', 'ayt-sos2', 'ayt-full', 'ydt-mini', 'ydt-full'] as const;
+export const EXAM_KINDS = ['tyt-mini', 'tyt-full', 'ayt-say-mini', 'ayt-mat', 'ayt-fen', 'ayt-soz-mini', 'ayt-ea-mini', 'ayt-tde', 'ayt-sos2', 'ayt-full', 'ydt-mini', 'ydt-full', 'lgs-soz-mini', 'lgs-say-mini', 'lgs-soz', 'lgs-say'] as const;
 export type ExamKind = (typeof EXAM_KINDS)[number];
 // AYT booklet order: Türk Dili ve Edebiyatı–Sosyal Bilimler-1, Sosyal Bilimler-2, Matematik, Fen Bilimleri.
-export const SECTION_ORDER: TytSection[] = ['turkce', 'sosyal', 'matematik', 'fen', 'ayttde', 'aytsos2', 'aytmatematik', 'aytfen', 'ydt'];
+export const SECTION_ORDER: TytSection[] = ['turkce', 'sosyal', 'matematik', 'fen', 'ayttde', 'aytsos2', 'aytmatematik', 'aytfen', 'ydt',
+  'lgsturkce', 'lgsinkilap', 'lgsdin', 'lgsingilizce', 'lgsmatematik', 'lgsfen'];
 const SUBJECT_ORDER: TytSubject[] = [
   'turkce', 'tarih', 'cografya', 'felsefe', 'din', 'matematik', 'fizik', 'kimya', 'biyoloji',
   'aytedebiyat', 'ayttarih1', 'aytcografya1',
   'ayttarih2', 'aytcografya2', 'aytfelsefe', 'aytmantik', 'aytpsikoloji', 'aytsosyoloji', 'aytdin',
   'aytmatematik', 'aytfizik', 'aytkimya', 'aytbiyoloji',
   'ydt',
+  'lgsturkce', 'lgsinkilap', 'lgsdin', 'lgsingilizce', 'lgsmatematik', 'lgsfen',
 ];
 
 /** Real TYT: 120 questions, 165 minutes. The mini exam keeps the proportions and the time per question. */
@@ -73,7 +76,16 @@ export const EXAM_PLAN: Record<ExamKind, { questions: number; minutes: number; p
   // Stage 22C: YDT (English), 80 questions in 180 minutes; the mini is one half of a set (40 questions, 90 minutes).
   'ydt-mini': { questions: 40, minutes: 90, perSubject: { ydt: 40 } },
   'ydt-full': { questions: 80, minutes: 180, perSubject: { ydt: 80 } },
+  // Stage 27B: LGS (grade 8). Real LGS: Sözel 50 questions / 75 min, Sayısal 40 / 80 min; minis are half of each subject.
+  'lgs-soz': { questions: 50, minutes: 75, perSubject: { lgsturkce: 20, lgsinkilap: 10, lgsdin: 10, lgsingilizce: 10 } },
+  'lgs-say': { questions: 40, minutes: 80, perSubject: { lgsmatematik: 20, lgsfen: 20 } },
+  'lgs-soz-mini': { questions: 25, minutes: 38, perSubject: { lgsturkce: 10, lgsinkilap: 5, lgsdin: 5, lgsingilizce: 5 } },
+  'lgs-say-mini': { questions: 20, minutes: 40, perSubject: { lgsmatematik: 10, lgsfen: 10 } },
 };
+
+/** Stage 27B: LGS exams have four options and the LGS net rule (3 wrong answers cancel 1 correct one). */
+export const isLgsKind = (kind: ExamKind) => kind.startsWith('lgs-');
+export const wrongPerCorrect = (kind: ExamKind) => (isLgsKind(kind) ? 3 : 4);
 
 export type RunningExam = {
   id: string;
@@ -119,6 +131,12 @@ export function buildExam(kind: ExamKind, round: number): string[] {
   // (set 1 first half, set 1 second half, set 2 first half …), so six minis or three full exams show all 240 questions.
   if (kind === 'ydt-full') return ydtSetIds(round % 3);
   if (kind === 'ydt-mini') return ydtHalfIds(Math.floor((round % 6) / 2), round % 2);
+  // Stage 27B: full LGS sections take the two sets in turn; minis take the halves in turn (set 1 first half, set 1 second
+  // half, set 2 first half …), so four minis or two full sections show all questions of that section.
+  if (kind === 'lgs-soz') return lgsIds(round % 2, LGS_SOZEL);
+  if (kind === 'lgs-say') return lgsIds(round % 2, LGS_SAYISAL);
+  if (kind === 'lgs-soz-mini') return lgsIds(Math.floor((round % 4) / 2), LGS_SOZEL, (round % 2) as 0 | 1);
+  if (kind === 'lgs-say-mini') return lgsIds(Math.floor((round % 4) / 2), LGS_SAYISAL, (round % 2) as 0 | 1);
   const counts = { ...EXAM_PLAN[kind].perSubject };
   if (kind === 'tyt-mini') {
     // Sosyal 5 = 1 each + 1 extra; Fen 5 = 2 + 2 + 1, the single one taking turns
@@ -186,7 +204,7 @@ export function formatClock(totalSeconds: number) {
 
 // ---------- results ----------
 
-export const net = (correct: number, wrong: number) => Math.round((correct - wrong / 4) * 100) / 100;
+export const net = (correct: number, wrong: number, perCorrect = 4) => Math.round((correct - wrong / perCorrect) * 100) / 100;
 
 export function scoreExam(exam: RunningExam, now = new Date(), timedOut = false): ExamResult {
   const sections: SectionResult[] = SECTION_ORDER.map((section) => ({ section, total: 0, correct: 0, wrong: 0, blank: 0, net: 0 }));
@@ -200,7 +218,8 @@ export function scoreExam(exam: RunningExam, now = new Date(), timedOut = false)
     else if (chosen === question.answer) row.correct += 1;
     else row.wrong += 1;
   }
-  for (const row of sections) row.net = net(row.correct, row.wrong);
+  const per = wrongPerCorrect(exam.kind);
+  for (const row of sections) row.net = net(row.correct, row.wrong, per);
   const used = sections.filter((s) => s.total > 0);
   return {
     id: exam.id,
@@ -211,7 +230,7 @@ export function scoreExam(exam: RunningExam, now = new Date(), timedOut = false)
     finishedAt: now.toISOString(),
     timedOut,
     sections: used,
-    totalNet: net(used.reduce((n, s) => n + s.correct, 0), used.reduce((n, s) => n + s.wrong, 0)),
+    totalNet: net(used.reduce((n, s) => n + s.correct, 0), used.reduce((n, s) => n + s.wrong, 0), per),
   };
 }
 

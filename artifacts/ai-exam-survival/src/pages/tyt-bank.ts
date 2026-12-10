@@ -15,8 +15,11 @@ export const AYT_SUBJECTS = [
 ] as const;
 /** Stage 22C: YDT (English) uses the same question format (src/pages/ydt-bank.ts). */
 export const YDT_SUBJECTS = ['ydt'] as const;
-export type TytSubject = (typeof TYT_SUBJECTS)[number] | (typeof AYT_SUBJECTS)[number] | (typeof YDT_SUBJECTS)[number];
-export type TytSection = 'turkce' | 'sosyal' | 'matematik' | 'fen' | 'aytmatematik' | 'aytfen' | 'ayttde' | 'aytsos2' | 'ydt';
+/** Stage 27B: LGS (grade 8) uses the same format with four options (src/pages/lgs-bank.ts); each subject is its own test. */
+export const LGS_SUBJECTS = ['lgsturkce', 'lgsinkilap', 'lgsdin', 'lgsingilizce', 'lgsmatematik', 'lgsfen'] as const;
+export type LgsSubject = (typeof LGS_SUBJECTS)[number];
+export type TytSubject = (typeof TYT_SUBJECTS)[number] | (typeof AYT_SUBJECTS)[number] | (typeof YDT_SUBJECTS)[number] | LgsSubject;
+export type TytSection = 'turkce' | 'sosyal' | 'matematik' | 'fen' | 'aytmatematik' | 'aytfen' | 'ayttde' | 'aytsos2' | 'ydt' | LgsSubject;
 export const SECTION_OF: Record<TytSubject, TytSection> = {
   turkce: 'turkce', tarih: 'sosyal', cografya: 'sosyal', felsefe: 'sosyal', din: 'sosyal',
   matematik: 'matematik', fizik: 'fen', kimya: 'fen', biyoloji: 'fen',
@@ -24,6 +27,7 @@ export const SECTION_OF: Record<TytSubject, TytSection> = {
   aytedebiyat: 'ayttde', ayttarih1: 'ayttde', aytcografya1: 'ayttde',
   ayttarih2: 'aytsos2', aytcografya2: 'aytsos2', aytfelsefe: 'aytsos2', aytmantik: 'aytsos2', aytpsikoloji: 'aytsos2', aytsosyoloji: 'aytsos2', aytdin: 'aytsos2',
   ydt: 'ydt',
+  lgsturkce: 'lgsturkce', lgsinkilap: 'lgsinkilap', lgsdin: 'lgsdin', lgsingilizce: 'lgsingilizce', lgsmatematik: 'lgsmatematik', lgsfen: 'lgsfen',
 };
 export type TytLetter = 'A' | 'B' | 'C' | 'D' | 'E';
 export const TYT_LETTERS: TytLetter[] = ['A', 'B', 'C', 'D', 'E'];
@@ -381,7 +385,7 @@ const SEEDS: Seed[] = [
 
 // ---------- option order ----------
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
-function numericValue(text: string): number | null {
+export function numericValue(text: string): number | null {
   const t = text.replace(/−/g, '-').replace(/\./g, ':').replace(/,/g, '.').trim();
   if (ROMAN.includes(text)) return ROMAN.indexOf(text) + 1;
   if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);

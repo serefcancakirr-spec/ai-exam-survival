@@ -14,7 +14,7 @@ const answer = (id: string) => { const q = EXAM_BY_ID.get(id)!; return q.options
 
 test('240 YDT questions: three sets of 80 in the YDT question types, in the booklet order', () => {
   assert.equal(YDT_QUESTIONS.length, 240);
-  assert.equal(new Set(EXAM_QUESTIONS.map((q) => q.id)).size, 565, 'TYT 120 + AYT 160 + YDT 285 (240 used + 45 retired, kept for saved exams), all ids different');
+  assert.equal(new Set(EXAM_QUESTIONS.filter((q) => !q.id.startsWith('lgs-')).map((q) => q.id)).size, 565, 'TYT 120 + AYT 160 + YDT 285 (240 used + 45 retired, kept for saved exams), all ids different (LGS: stage27b-model)');
   assert.equal(YDT_ALL_QUESTIONS.length, 285);
   assert.equal(Object.values(YDT_PLAN).reduce((n, p) => n + p.full, 0), 80);
   assert.equal(Object.values(YDT_PLAN).reduce((n, p) => n + p.firstHalf, 0), 40);

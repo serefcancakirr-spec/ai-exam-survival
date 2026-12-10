@@ -12,6 +12,7 @@ import {
   EXAM_STORAGE_KEY,
   SECTION_ORDER,
   addResult,
+  isLgsKind,
   formatClock,
   readExamData,
   roundFor,
@@ -34,6 +35,12 @@ const SECTION_KEY: Record<TytSection, MessageKey> = {
   ayttde: 'exam.section.ayttde',
   aytsos2: 'exam.section.aytsos2',
   ydt: 'exam.section.ydt',
+  lgsturkce: 'exam.section.lgsturkce',
+  lgsinkilap: 'exam.section.lgsinkilap',
+  lgsdin: 'exam.section.lgsdin',
+  lgsingilizce: 'exam.section.lgsingilizce',
+  lgsmatematik: 'exam.section.lgsmatematik',
+  lgsfen: 'exam.section.lgsfen',
 };
 const SUBJECT_KEY: Record<TytSubject, MessageKey> = {
   turkce: 'exam.subject.turkce',
@@ -60,8 +67,14 @@ const SUBJECT_KEY: Record<TytSubject, MessageKey> = {
   aytsosyoloji: 'exam.subject.sosyoloji',
   aytdin: 'exam.subject.din',
   ydt: 'exam.subject.ydt',
+  lgsturkce: 'exam.subject.turkce',
+  lgsinkilap: 'exam.subject.inkilap',
+  lgsdin: 'exam.subject.din',
+  lgsingilizce: 'exam.subject.ydt',
+  lgsmatematik: 'exam.subject.matematik',
+  lgsfen: 'exam.subject.fen',
 };
-const KIND_KEY: Record<ExamKind, MessageKey> = { 'tyt-mini': 'exam.kind.mini', 'tyt-full': 'exam.kind.full', 'ayt-say-mini': 'exam.kind.aytSayMini', 'ayt-mat': 'exam.kind.aytMat', 'ayt-fen': 'exam.kind.aytFen', 'ayt-soz-mini': 'exam.kind.aytSozMini', 'ayt-ea-mini': 'exam.kind.aytEaMini', 'ayt-tde': 'exam.kind.aytTde', 'ayt-sos2': 'exam.kind.aytSos2', 'ayt-full': 'exam.kind.aytFull', 'ydt-mini': 'exam.kind.ydtMini', 'ydt-full': 'exam.kind.ydtFull' };
+const KIND_KEY: Record<ExamKind, MessageKey> = { 'tyt-mini': 'exam.kind.mini', 'tyt-full': 'exam.kind.full', 'ayt-say-mini': 'exam.kind.aytSayMini', 'ayt-mat': 'exam.kind.aytMat', 'ayt-fen': 'exam.kind.aytFen', 'ayt-soz-mini': 'exam.kind.aytSozMini', 'ayt-ea-mini': 'exam.kind.aytEaMini', 'ayt-tde': 'exam.kind.aytTde', 'ayt-sos2': 'exam.kind.aytSos2', 'ayt-full': 'exam.kind.aytFull', 'ydt-mini': 'exam.kind.ydtMini', 'ydt-full': 'exam.kind.ydtFull', 'lgs-soz-mini': 'exam.kind.lgsSozMini', 'lgs-say-mini': 'exam.kind.lgsSayMini', 'lgs-soz': 'exam.kind.lgsSoz', 'lgs-say': 'exam.kind.lgsSay' };
 /** Stage 22B-1: exams grouped on the start screen. Test ids of the TYT buttons stay as in Stage 22A. */
 const GROUPS: { title: MessageKey; kinds: ExamKind[] }[] = [
   { title: 'exam.groupTyt', kinds: ['tyt-mini', 'tyt-full'] },
@@ -70,9 +83,11 @@ const GROUPS: { title: MessageKey; kinds: ExamKind[] }[] = [
   { title: 'exam.groupAytFull', kinds: ['ayt-full'] },
   // Stage 22C
   { title: 'exam.groupYdt', kinds: ['ydt-mini', 'ydt-full'] },
+  // Stage 27B: LGS (grade 8)
+  { title: 'exam.groupLgs', kinds: ['lgs-soz-mini', 'lgs-say-mini', 'lgs-soz', 'lgs-say'] },
 ];
-const GROUP_TEST_ID: Record<string, string> = { 'exam.groupTyt': 'tyt', 'exam.groupAytSay': 'ayt-say', 'exam.groupAytSoz': 'ayt-soz', 'exam.groupAytFull': 'ayt-full', 'exam.groupYdt': 'ydt' };
-const START_TEST_ID: Record<ExamKind, string> = { 'tyt-mini': 'mini', 'tyt-full': 'full', 'ayt-say-mini': 'ayt-say-mini', 'ayt-mat': 'ayt-mat', 'ayt-fen': 'ayt-fen', 'ayt-soz-mini': 'ayt-soz-mini', 'ayt-ea-mini': 'ayt-ea-mini', 'ayt-tde': 'ayt-tde', 'ayt-sos2': 'ayt-sos2', 'ayt-full': 'ayt-full', 'ydt-mini': 'ydt-mini', 'ydt-full': 'ydt-full' };
+const GROUP_TEST_ID: Record<string, string> = { 'exam.groupTyt': 'tyt', 'exam.groupAytSay': 'ayt-say', 'exam.groupAytSoz': 'ayt-soz', 'exam.groupAytFull': 'ayt-full', 'exam.groupYdt': 'ydt', 'exam.groupLgs': 'lgs' };
+const START_TEST_ID: Record<ExamKind, string> = { 'tyt-mini': 'mini', 'tyt-full': 'full', 'ayt-say-mini': 'ayt-say-mini', 'ayt-mat': 'ayt-mat', 'ayt-fen': 'ayt-fen', 'ayt-soz-mini': 'ayt-soz-mini', 'ayt-ea-mini': 'ayt-ea-mini', 'ayt-tde': 'ayt-tde', 'ayt-sos2': 'ayt-sos2', 'ayt-full': 'ayt-full', 'ydt-mini': 'ydt-mini', 'ydt-full': 'ydt-full', 'lgs-soz-mini': 'lgs-soz-mini', 'lgs-say-mini': 'lgs-say-mini', 'lgs-soz': 'lgs-soz', 'lgs-say': 'lgs-say' };
 
 const button =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-4 text-[13px] font-bold text-[#26726d] transition-colors hover:border-[#7fd4ce] disabled:cursor-not-allowed disabled:opacity-45';
@@ -221,6 +236,7 @@ function ExamHome({ results, onStart, onOpen }: { results: ExamResult[]; onStart
       </div>
       {group.title === 'exam.groupAytFull' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-full-note">{t('exam.fullNote')}</p>}
       {group.title === 'exam.groupYdt' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-ydt-note">{t('exam.ydtNote')}</p>}
+      {group.title === 'exam.groupLgs' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-lgs-note">{t('exam.lgsNote')}</p>}
       </div>
       ))}
       <p className="mt-3 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-note">{t('exam.note')}</p>
@@ -356,7 +372,7 @@ function ExamRunner({ exam, onChange, onFinish }: { exam: RunningExam; onChange:
           {t('exam.questionOf', { number: index + 1, total: questions.length })} · {t(SUBJECT_KEY[question.subject])} · {question.topic}
         </p>
         {question.passage && <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.75] text-[#1a3e3f]" data-testid="exam-passage">{question.passage}</p>}
-        <p className="mt-3 text-[16px] font-bold leading-[1.6] text-[#1a3e3f]">{question.prompt}</p>
+        <p className="mt-3 whitespace-pre-line text-[16px] font-bold leading-[1.6] text-[#1a3e3f]">{question.prompt}</p>
         <div className="mt-4 grid gap-2" role="radiogroup" aria-label={t('exam.optionsLabel')}>
           {question.options.map((text, k) => {
             const letter = TYT_LETTERS[k];
@@ -418,7 +434,7 @@ function ExamRunner({ exam, onChange, onFinish }: { exam: RunningExam; onChange:
   );
 }
 
-const EXAM_KIND_TITLE: Record<ExamKind, MessageKey> = { 'tyt-mini': 'exam.kind.mini', 'tyt-full': 'exam.kind.full', 'ayt-say-mini': 'exam.kind.aytSayMini', 'ayt-mat': 'exam.kind.aytMat', 'ayt-fen': 'exam.kind.aytFen', 'ayt-soz-mini': 'exam.kind.aytSozMini', 'ayt-ea-mini': 'exam.kind.aytEaMini', 'ayt-tde': 'exam.kind.aytTde', 'ayt-sos2': 'exam.kind.aytSos2', 'ayt-full': 'exam.kind.aytFull', 'ydt-mini': 'exam.kind.ydtMini', 'ydt-full': 'exam.kind.ydtFull' };
+const EXAM_KIND_TITLE: Record<ExamKind, MessageKey> = { 'tyt-mini': 'exam.kind.mini', 'tyt-full': 'exam.kind.full', 'ayt-say-mini': 'exam.kind.aytSayMini', 'ayt-mat': 'exam.kind.aytMat', 'ayt-fen': 'exam.kind.aytFen', 'ayt-soz-mini': 'exam.kind.aytSozMini', 'ayt-ea-mini': 'exam.kind.aytEaMini', 'ayt-tde': 'exam.kind.aytTde', 'ayt-sos2': 'exam.kind.aytSos2', 'ayt-full': 'exam.kind.aytFull', 'ydt-mini': 'exam.kind.ydtMini', 'ydt-full': 'exam.kind.ydtFull', 'lgs-soz-mini': 'exam.kind.lgsSozMini', 'lgs-say-mini': 'exam.kind.lgsSayMini', 'lgs-soz': 'exam.kind.lgsSoz', 'lgs-say': 'exam.kind.lgsSay' };
 
 // ---------- results and review ----------
 
@@ -492,7 +508,7 @@ function ExamResultView({ result, onBack, onNew }: { result: ExamResult; onBack:
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-net-note">{t('exam.netNote')}</p>
+      <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-net-note">{t(isLgsKind(result.kind) ? 'exam.lgsNetNote' : 'exam.netNote')}</p>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display text-[17px] font-bold text-[#1a3e3f]">{t('exam.reviewTitle')}</h3>
@@ -531,7 +547,7 @@ function ExamResultView({ result, onBack, onNew }: { result: ExamResult; onBack:
                   <p className="mt-2 whitespace-pre-line text-[14px] leading-[1.7] text-[#1a3e3f]">{q.passage}</p>
                 </details>
               )}
-              <p className="mt-2 text-[14px] font-bold leading-relaxed text-[#1a3e3f]">{q.prompt}</p>
+              <p className="mt-2 whitespace-pre-line text-[14px] font-bold leading-relaxed text-[#1a3e3f]">{q.prompt}</p>
               <ul className="mt-2 grid gap-1.5">
                 {q.options.map((text, k) => {
                   const letter = TYT_LETTERS[k];
