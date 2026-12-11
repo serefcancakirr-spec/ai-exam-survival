@@ -513,7 +513,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   28B (GoatCounter; teacher made the account `aiexamsurvival`; plan and samples approved): built and tested, backup tag
   `backup/before-stage-28b` (local only); merged into `main` (PR #39), deployed, tested on the tablet and approved by the teacher. Stage 28 is done.
 - Stage 29 (teacher chose ideas 2, 3, 4 on 11 Dec 2026, in that order): 29A wrong-answer notebook (plan 1A + blanks, samples approved): built and
-  tested, backup tag `backup/before-stage-29a` (local only); waiting for the teacher's "Aç" for the PR. Then 29B back up / restore as a file,
+  tested, backup tag `backup/before-stage-29a` (local only); merged into `main` (PR #40), deployed, tested on the tablet and approved by the teacher. Then 29B back up / restore as a file,
   29C dark mode (plan and samples first for each).
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
