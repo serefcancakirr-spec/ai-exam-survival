@@ -25,6 +25,8 @@ export const APP_STORAGE_KEYS = [
   GUIDE_KEY,
   // Stage 29A: questions solved again in the wrong-answer notebook
   'ai-exam-survival:mistakes:v1',
+  // Stage 29C: light / dark choice
+  'ai-exam-survival:theme:v1',
 ] as const;
 
 export const CONTACT_EMAIL = 'aiexamsurvival@gmail.com';

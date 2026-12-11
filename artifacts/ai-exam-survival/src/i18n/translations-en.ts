@@ -650,6 +650,9 @@ export const EN = {
   "backup.progressText": "Your records are only on this device. Save a backup file now and then so they are not lost.",
   "backup.progressRestore": "To restore a backup:",
   "backup.progressRestoreLink": "About and Privacy page",
+  // ---------- Stage 29C: dark mode ----------
+  "theme.toDark": "Switch to dark mode",
+  "theme.toLight": "Switch to light mode",
   'quiz.footer': 'AI Exam Survival · Quiz Center sample practice',
 } as const;
 

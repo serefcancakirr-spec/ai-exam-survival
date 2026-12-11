@@ -5,6 +5,8 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { startPwa } from '@/pwa/pwa';
 
 import './index.css';
+// Stage 29C: dark mode colours (generated; used only while <html> has the class theme-dark)
+import './theme/dark-colors.css';
 
 startPwa();
 
