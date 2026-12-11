@@ -31,6 +31,7 @@ import { learningName } from '@/i18n/content';
 import { useI18n } from '@/i18n/i18n';
 import { EXAM_STORAGE_KEY } from './exam-mode-model';
 import { examModeDates } from './home-today-model';
+import { BackupLink } from '@/backup/backup-ui';
 
 /** "November 5, 2026" / "5 Kasım 2026": the long date without the weekday. */
 function useShortDate() {
@@ -110,7 +111,11 @@ function ProgressFrame({ children }: { children: ReactNode }) {
           </p>
           <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">{tx('From this device')}</span>
         </div>
-        <div className="mt-4 space-y-5 sm:space-y-6">{children}</div>
+        <div className="mt-4 space-y-5 sm:space-y-6">
+          {children}
+          {/* Stage 29B: backup file (downloading writes nothing) */}
+          <BackupLink />
+        </div>
       </main>
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
