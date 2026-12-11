@@ -39,6 +39,7 @@ import { usesLgs } from './quiz-bank-lgs8';
 import { ENGLISH_LEVELS, SUGGESTED_LEVEL, englishFocus } from './quiz-bank-english';
 import { PassageBlock } from './english-passage-view';
 import { ExamMode } from './exam-mode';
+import { MistakeNotebook } from './mistakes-notebook';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 
@@ -1102,6 +1103,8 @@ export default function FunctionalQuizCenterPage() {
 
   const [setup, setSetup] = useState<QuizSetup>(DEFAULT_SETUP);
   const [examActive, setExamActive] = useState(false);
+  // Stage 29A: while a notebook round is open, only the notebook is shown.
+  const [notebookActive, setNotebookActive] = useState(false);
   const [activeQuestions, setActiveQuestions] = useState<QuizQuestion[] | null>(
     null,
   );
@@ -1350,7 +1353,7 @@ export default function FunctionalQuizCenterPage() {
 
         <div className="mt-4 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="space-y-5">
-            {examActive ? null : submitted && latestAttempt ? (
+            {examActive || notebookActive ? null : submitted && latestAttempt ? (
               <QuizResults
                 attempt={latestAttempt}
                 onRetry={retryQuiz}
@@ -1386,10 +1389,15 @@ export default function FunctionalQuizCenterPage() {
               />
             )}
 
-            {/* Stage 22A: YKS exam mode (TYT); while an exam or its result is open, only the exam is shown */}
-            <ExamMode onActiveChange={setExamActive} />
+            {/* Stage 29A: wrong-answer notebook, shown with the quiz setup (not during a quiz or an exam) */}
+            {!examActive && !activeQuestions && (
+              <MistakeNotebook attempts={attempts} onActiveChange={setNotebookActive} />
+            )}
 
-            {!examActive && <QuizHistory
+            {/* Stage 22A: YKS exam mode (TYT); while an exam or its result is open, only the exam is shown */}
+            {!notebookActive && <ExamMode onActiveChange={setExamActive} />}
+
+            {!examActive && !notebookActive && <QuizHistory
               attempts={attempts}
               expandedAttemptId={expandedAttemptId}
               onToggle={(id) =>
