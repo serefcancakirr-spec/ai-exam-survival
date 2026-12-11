@@ -3,7 +3,8 @@
 // Colours are mapped in OKLCH by role: light surfaces become dark surfaces (cards stay a little lighter than the page),
 // dark text becomes light text, light borders become dark borders; saturated buttons and the deep teal blocks keep their colour.
 // Run after adding or changing colour classes:  node scripts/theme/make-dark-css.mjs   (stage29c-model checks the file is up to date)
-// Options: --palette=teal|grey (default teal), --scope=<extra root class> (used only to make side-by-side samples).
+// Options: --palette=teal|grey (default teal = teacher's choice A "Gece turkuazı"; grey was sample B), --scope=<extra root class>
+// (used only for side-by-side samples), --out=<file> (stage29c-model writes a copy and compares).
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -161,9 +162,7 @@ export function buildCss(paletteName = 'teal', scope = '') {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const target = args.out ?? join(SRC, 'theme/dark-colors.css');
-  const css = args.both
-    ? buildCss('teal', 'dark-a') + buildCss('grey', 'dark-b')
-    : buildCss(args.palette ?? 'teal', args.scope ?? '');
+  const css = buildCss(args.palette ?? 'teal', args.scope ?? '');
   writeFileSync(target, css);
   console.log(`${target}: ${css.split('\n').length} lines`);
 }
