@@ -9,6 +9,7 @@ import {
 import { Link, useLocation } from 'wouter';
 import { scrollToSectionSoon } from '@/components/scroll-manager';
 import LanguageSwitch from '@/components/language-switch';
+import ThemeSwitch from '@/theme/theme-switch';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 
@@ -84,6 +85,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeSwitch />
           <LanguageSwitch />
           <Link
             href="/#all-tools"

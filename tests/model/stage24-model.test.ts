@@ -46,7 +46,7 @@ test('opens by itself only on the home page, only for a new student who has not 
   assert.equal(shouldAutoOpen(new Store(), '/quiz-center'), false);
   assert.equal(shouldAutoOpen(new Store({ [GUIDE_KEY]: '{"version":1,"seen":true}' }), '/'), false);
   assert.equal(shouldAutoOpen(new Store({ [GUIDE_KEY]: 'broken' }), '/'), false);
-  for (const key of APP_STORAGE_KEYS.filter((k) => k !== GUIDE_KEY && k !== 'ai-exam-survival:language:v1')) {
+  for (const key of APP_STORAGE_KEYS.filter((k) => k !== GUIDE_KEY && k !== 'ai-exam-survival:language:v1' && k !== 'ai-exam-survival:theme:v1')) {
     assert.equal(shouldAutoOpen(new Store({ [key]: '{}' }), '/'), false, `${key} means the student is not new`);
   }
   const blocked = { getItem: () => { throw new Error('blocked'); } };
@@ -65,8 +65,8 @@ test('closing saves only {version: 1, seen: true}; an unreadable value is never 
   assert.equal(broken.getItem(GUIDE_KEY), '{oops');
 });
 
-test('"Delete my data" also removes the guide note (11 keys since Stage 29A)', () => {
-  assert.equal(APP_STORAGE_KEYS.length, 11);
+test('"Delete my data" also removes the guide note (12 keys since Stage 29C)', () => {
+  assert.equal(APP_STORAGE_KEYS.length, 12);
   assert.ok((APP_STORAGE_KEYS as readonly string[]).includes(GUIDE_KEY));
   const s = new Store({ [GUIDE_KEY]: '{"version":1,"seen":true}', other: 'x' });
   assert.equal(deleteAppData(s), true);

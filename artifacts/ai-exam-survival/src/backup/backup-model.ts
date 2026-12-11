@@ -27,8 +27,9 @@ export function makeBackup(storage: Reader, now: Date): Backup {
 }
 
 /** Only the language choice or the guide note is not worth a backup file. */
-export const hasData = (backup: Backup) =>
-  Object.keys(backup.data).some((key) => key !== LANGUAGE_KEY && key !== 'ai-exam-survival:guide:v1');
+// Settings alone (language, light/dark theme, the guide note) are not something to back up.
+const SETTING_KEYS = [LANGUAGE_KEY, 'ai-exam-survival:guide:v1', 'ai-exam-survival:theme:v1'];
+export const hasData = (backup: Backup) => Object.keys(backup.data).some((key) => !SETTING_KEYS.includes(key));
 
 /** "ai-exam-survival-yedek-2026-12-11.json" (the device's own date). */
 export function backupFileName(now: Date) {
@@ -39,6 +40,7 @@ export function backupFileName(now: Date) {
 function validValue(key: string, value: unknown) {
   if (typeof value !== 'string') return false;
   if (key === LANGUAGE_KEY) return value === 'tr' || value === 'en';
+  if (key === 'ai-exam-survival:theme:v1') return value === 'light' || value === 'dark'; // Stage 29C: plain text, not JSON
   try {
     JSON.parse(value);
     return true;

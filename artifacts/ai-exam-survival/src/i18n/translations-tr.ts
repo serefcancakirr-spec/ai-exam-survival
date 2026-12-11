@@ -649,5 +649,8 @@ export const TR: Record<MessageKey, string> = {
   "backup.progressText": "Kayıtların yalnızca bu cihazda. Kaybolmasın diye ara sıra yedek dosyası al.",
   "backup.progressRestore": "Yedeği geri yüklemek için:",
   "backup.progressRestoreLink": "Hakkında ve Gizlilik sayfası",
+  // ---------- Stage 29C: dark mode ----------
+  "theme.toDark": "Karanlık moda geç",
+  "theme.toLight": "Açık moda geç",
   'quiz.footer': 'AI Exam Survival · Test Merkezi örnek alıştırmaları',
 };
