@@ -15,6 +15,7 @@ const STUDENT_KEYS = [
   'ai-exam-survival:study-coach:v1',
   'ai-exam-survival:focus:v1',
   'ai-exam-survival:exam-mode:v1',
+  'ai-exam-survival:mistakes:v1', // Stage 29A
 ];
 
 export type GuideStepId = 'welcome' | 'planner' | 'quiz' | 'cards' | 'calendar' | 'coach' | 'progress';
