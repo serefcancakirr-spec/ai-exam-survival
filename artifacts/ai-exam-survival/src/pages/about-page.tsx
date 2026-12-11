@@ -22,6 +22,8 @@ export const APP_STORAGE_KEYS = [
   'ai-exam-survival:language:v1',
   'ai-exam-survival:exam-mode:v1',
   GUIDE_KEY,
+  // Stage 29A: questions solved again in the wrong-answer notebook
+  'ai-exam-survival:mistakes:v1',
 ] as const;
 
 export const CONTACT_EMAIL = 'aiexamsurvival@gmail.com';

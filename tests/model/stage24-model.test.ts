@@ -65,8 +65,8 @@ test('closing saves only {version: 1, seen: true}; an unreadable value is never 
   assert.equal(broken.getItem(GUIDE_KEY), '{oops');
 });
 
-test('"Delete my data" also removes the guide note (10 keys)', () => {
-  assert.equal(APP_STORAGE_KEYS.length, 10);
+test('"Delete my data" also removes the guide note (11 keys since Stage 29A)', () => {
+  assert.equal(APP_STORAGE_KEYS.length, 11);
   assert.ok((APP_STORAGE_KEYS as readonly string[]).includes(GUIDE_KEY));
   const s = new Store({ [GUIDE_KEY]: '{"version":1,"seen":true}', other: 'x' });
   assert.equal(deleteAppData(s), true);

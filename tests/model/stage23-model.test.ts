@@ -61,7 +61,7 @@ test('the service worker and PWA code never touch saved data, and add no storage
     const code = read(rel).replace(/^\s*(\/\/|\/\*\*).*$/gm, '');
     assert.ok(!/localStorage|sessionStorage|indexedDB/.test(code), rel);
   }
-  assert.equal(APP_STORAGE_KEYS.length, 10); // Stage 24 added the guide note
+  assert.equal(APP_STORAGE_KEYS.length, 11); // Stage 24 added the guide note, Stage 29A the mistakes notebook
   const sw = read('pwa/service-worker.js');
   assert.match(sw, /startsWith\(PREFIX\)/, 'only its own caches are removed');
 });
