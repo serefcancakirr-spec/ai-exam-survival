@@ -26,7 +26,9 @@ export function makeBackup(storage: Reader, now: Date): Backup {
   return { app: BACKUP_APP, version: 1, createdAt: now.toISOString(), data };
 }
 
-export const hasData = (backup: Backup) => Object.keys(backup.data).length > 0;
+/** Only the language choice or the guide note is not worth a backup file. */
+export const hasData = (backup: Backup) =>
+  Object.keys(backup.data).some((key) => key !== LANGUAGE_KEY && key !== 'ai-exam-survival:guide:v1');
 
 /** "ai-exam-survival-yedek-2026-12-11.json" (the device's own date). */
 export function backupFileName(now: Date) {

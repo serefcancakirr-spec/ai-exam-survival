@@ -19,8 +19,8 @@ Reply in the language the teacher writes in (usually Turkish).
   `PORT=4180 BASE_PATH=/ pnpm run build` and `PORT=4180 BASE_PATH=/ pnpm run serve` (both variables are required).
 - Typecheck: `pnpm run typecheck` in `artifacts/ai-exam-survival`.
 - All tests (typecheck, build, logic tests, browser tests): `bash tests/run-tests.sh` from the repository root.
-  Expected today: logic 299/299; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
-  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter; stage29a-test 7/7: wrong-answer notebook).
+  Expected today: logic 304/304; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
+  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter; stage29a-test 7/7: wrong-answer notebook; stage29b-test 7/7: back up and restore).
   Every browser test except stage24 runs with `tests/browser/guide-seen.cjs` (the app reads the guide as seen, nothing is written, so it does not open over the page).
   Add new tests for each stage under `tests/model` (node:test, TypeScript) or `tests/browser` (Playwright, clock fixed to 5 Nov 2026, Europe/Istanbul).
 - Pages: Home, Study Planner, Quiz Center, Smart Flashcards, Exam Calendar (month view + preparation steps), AI Study Coach (rule-based, no live AI), Progress Tracker, About and Privacy (`/about`, Stage 17).
@@ -386,6 +386,16 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
 - Only the notebook writes `mistakes:v1`; keys of questions no longer in any saved attempt or exam are dropped. An unreadable value is shown
   as a note (`mistakes-cannot-save`) and never overwritten. The key is in `APP_STORAGE_KEYS` (delete) and the guide's student keys.
 
+## Back up and restore (Stage 29B; teacher chose 1B = About + a box on Progress Tracker, 2A = the backup replaces this device's data)
+- `src/backup/backup-model.ts` (pure, tested) and `src/backup/backup-ui.tsx`: `BackupPanel` on About ("Kayıtlarım · Yedekle ve geri yükle",
+  `about-backup`, above "delete all my data") and `BackupLink` at the bottom of Progress Tracker (`progress-backup`: download button + link to About).
+- Backup file `ai-exam-survival-yedek-YYYY-MM-DD.json` = `{app: "ai-exam-survival", version: 1, createdAt, data: {key: raw saved text}}` for every key in
+  `APP_STORAGE_KEYS` that exists (raw text, so shapes never change). Only the language choice or the guide note = "nothing to back up".
+  Made with a Blob download on the device; nothing is sent anywhere. Downloading writes nothing (Progress Tracker stays read-only).
+- Restore: choose a file → summary (date, tests, practice exams, decks, calendar exams, plan, settings) and the warning → "Evet, geri yükle" removes
+  this app's keys and writes the backup's (other sites' data untouched); if the browser refuses, everything is put back. A broken, foreign or
+  too large (5 MB) file is refused and nothing changes. "Devam et" reloads the page. No new storage key.
+
 ## Felsefe and Din Kültürü in Quiz Center (Stage 22B-2b)
 - New quiz subjects `Philosophy` (Felsefe, grades 10–11 only) and `Religion` (Din Kültürü ve Ahlak Bilgisi, grades 9–12),
   appended at the END of `QUIZ_SUBJECTS` (the answer letters of the older questions depend on the subject order). English
@@ -513,8 +523,8 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   28B (GoatCounter; teacher made the account `aiexamsurvival`; plan and samples approved): built and tested, backup tag
   `backup/before-stage-28b` (local only); merged into `main` (PR #39), deployed, tested on the tablet and approved by the teacher. Stage 28 is done.
 - Stage 29 (teacher chose ideas 2, 3, 4 on 11 Dec 2026, in that order): 29A wrong-answer notebook (plan 1A + blanks, samples approved): built and
-  tested, backup tag `backup/before-stage-29a` (local only); merged into `main` (PR #40), deployed, tested on the tablet and approved by the teacher. Then 29B back up / restore as a file,
-  29C dark mode (plan and samples first for each).
+  tested, backup tag `backup/before-stage-29a` (local only); merged into `main` (PR #40), deployed, tested on the tablet and approved by the teacher. 29B back up / restore as a file (plan 1B 2A,
+  samples approved): built and tested, backup tag `backup/before-stage-29b` (local only); waiting for the teacher's "Aç" for the PR. Then 29C dark mode (plan and samples first for each).
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
   saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).
