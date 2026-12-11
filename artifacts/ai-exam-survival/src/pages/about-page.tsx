@@ -1,13 +1,14 @@
 // Stage 17: About and Privacy page (/about). Texts are `about.*` keys in translations-en.ts / translations-tr.ts.
 // The only thing this page can change is deleting this app's saved data, and only after the student confirms.
 import { useState } from 'react';
-import { ArrowLeft, Info, Mail, ShieldCheck, Smartphone, Trash2 } from 'lucide-react';
+import { ArrowLeft, HardDriveDownload, Info, Mail, ShieldCheck, Smartphone, Trash2 } from 'lucide-react';
 import { Link } from 'wouter';
 import { Menti } from '@/components/menti';
 import { useI18n } from '@/i18n/i18n';
 import { InstallAppHelp } from '@/pwa/pwa-ui';
 import { GuideButton } from '@/guide/usage-guide';
 import { GUIDE_KEY } from '@/guide/guide-model';
+import { BackupPanel } from '@/backup/backup-ui';
 import type { MessageKey } from '@/i18n/translations-en';
 
 /** Every key this app saves in the browser (see CLAUDE.md "Saved data"). */
@@ -122,6 +123,13 @@ export default function AboutPage() {
         <div className="mt-5">
           <Panel eyebrow={t('pwa.installEyebrow')} title={t('pwa.installTitle')} testId="about-install" icon={<Smartphone size={18} />}>
             <InstallAppHelp />
+          </Panel>
+        </div>
+
+        {/* Stage 29B: back up and restore, next to "delete all my data" */}
+        <div className="mt-5" id="kayitlarim">
+          <Panel eyebrow={t('backup.eyebrow')} title={t('backup.title')} testId="about-backup" icon={<HardDriveDownload size={18} />}>
+            <BackupPanel />
           </Panel>
         </div>
 
