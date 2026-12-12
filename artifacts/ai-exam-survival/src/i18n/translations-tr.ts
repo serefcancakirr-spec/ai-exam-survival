@@ -652,5 +652,7 @@ export const TR: Record<MessageKey, string> = {
   // ---------- Stage 29C: dark mode ----------
   "theme.toDark": "Karanlık moda geç",
   "theme.toLight": "Açık moda geç",
+  'quiz.yksNote': '12. sınıf soruları, bu sayfanın aşağısındaki deneme sınavlarında bulunan özgün TYT, AYT ve YDT sorularıdır. Burada 4 seçeneklidir (sınavdaki 5 seçenekten yanlış bir seçenek çıkarıldı). ÖSYM tarafından hazırlanmış veya onaylanmış değildir.',
+  'quiz.yksSource': 'Kaynak: {source}',
   'quiz.footer': 'AI Exam Survival · Test Merkezi örnek alıştırmaları',
 };

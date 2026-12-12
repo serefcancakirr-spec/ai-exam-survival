@@ -380,7 +380,7 @@ const SEEDS: Seed[] = [
     'Ot üreticidir. Üreticiyle beslenen çekirge birincil tüketicidir; kurbağa ikincil, yılan üçüncül tüketicidir.'),
   q('biyoloji', 'Sınıflandırma', '', 'Canlıların sınıflandırılmasında kategorilerin en geniş kapsamlıdan en dar kapsamlıya doğru sıralanışı aşağıdakilerden hangisidir?',
     ['Âlem – şube – sınıf – takım – aile – cins – tür', 'Tür – cins – aile – takım – sınıf – şube – âlem', 'Âlem – sınıf – şube – aile – takım – cins – tür', 'Şube – âlem – sınıf – takım – aile – tür – cins', 'Âlem – şube – takım – sınıf – cins – aile – tür'],
-    'En geniş kategori âlem, en dar kategori türdür: âlem – şube – sınıf – takım – aile – cins – tür. B aynı sıranın tersidir.'),
+    'En geniş kategori âlem, en dar kategori türdür: âlem – şube – sınıf – takım – aile – cins – tür. “Tür – cins – aile – takım – sınıf – şube – âlem” aynı sıranın tersidir.'),
 ];
 
 // ---------- option order ----------

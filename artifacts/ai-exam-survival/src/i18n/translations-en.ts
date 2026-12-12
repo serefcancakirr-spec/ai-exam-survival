@@ -653,6 +653,8 @@ export const EN = {
   // ---------- Stage 29C: dark mode ----------
   "theme.toDark": "Switch to dark mode",
   "theme.toLight": "Switch to light mode",
+  'quiz.yksNote': 'Grade 12 questions are the original TYT, AYT and YDT questions of the practice exams further down this page. Here they have 4 options (one wrong option of the 5 in the exam is left out). They are not made or approved by ÖSYM.',
+  'quiz.yksSource': 'Source: {source}',
   'quiz.footer': 'AI Exam Survival · Quiz Center sample practice',
 } as const;
 
