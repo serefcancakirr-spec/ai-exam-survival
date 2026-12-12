@@ -106,14 +106,16 @@ async function finish(page, count = 5) {
     await context.close();
   });
 
-  await check('grade 12 and English: unchanged, no note and no outcome tag', async () => {
+  // Stage 30: grade 12 now has the YKS questions (with a source line) instead of the shared samples; still no MEB note or tag.
+  await check('grade 12 and English: no MEB note and no outcome tag; grade 12 = YKS questions, English 9/10 = samples', async () => {
     const { context, page } = await open(browser);
     for (const [grade, subject] of [['12', 'Mathematics'], ['12', 'Biology'], ['12', 'History'], ['12', 'Literature'], ['9', 'English'], ['10', 'English']]) {
       await choose(page, grade, subject);
       assert((await tid(page, 'quiz-meb-note').count()) === 0, `${grade} ${subject}: note shown`);
       await tid(page, 'button-start-quiz').click();
       const prompt = await promptText(page);
-      assert(OLD_PROMPTS.has(prompt), `${grade} ${subject}: not a sample question`);
+      if (grade === '12') assert((await tid(page, 'quiz-yks-source').count()) === 1, `${grade} ${subject}: not a YKS question`);
+      else assert(OLD_PROMPTS.has(prompt), `${grade} ${subject}: not a sample question`);
       assert((await tid(page, 'quiz-meb-outcome').count()) === 0, `${grade} ${subject}: tag shown`);
       await page.goto(BASE + '/quiz-center');
     }
@@ -169,7 +171,7 @@ async function finish(page, count = 5) {
   await check('choosing a grade 12 topic, then grade 9, goes back to “all topics” and the quiz still starts', async () => {
     const { context, page } = await open(browser);
     await choose(page, '12', 'Mathematics');
-    await page.selectOption('#quiz-topic', 'Algebra');
+    await page.selectOption('#quiz-topic', 'TYT · Temel Matematik');
     await page.selectOption('#quiz-grade', '9');
     assert((await tid(page, 'select-quiz-topic').inputValue()) === '__all_topics__', 'topic not reset');
     await tid(page, 'button-start-quiz').click();
