@@ -1,7 +1,8 @@
 // Stage 11: Turkish quiz questions, topics and starter flashcards (display only).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { QUESTION_SEEDS, QUIZ_QUESTION_BANK, QUIZ_SUBJECTS } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
+import { QUESTION_SEEDS, QUIZ_QUESTION_BANK, QUIZ_SUBJECTS, type QuizQuestion } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
+import { yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
 import { STARTER_DECKS } from '../../artifacts/ai-exam-survival/src/pages/flashcards-starter-decks';
 import { QUESTIONS_TR, TOPICS_TR } from '../../artifacts/ai-exam-survival/src/i18n/quiz-questions-tr';
 import { STARTER_CARDS_TR, STARTER_DECK_NAMES_TR } from '../../artifacts/ai-exam-survival/src/i18n/flashcards-starter-tr';
@@ -54,7 +55,9 @@ test('in Turkish every question of the bank is shown in Turkish and the correct 
   // Stage 15: grade 9 MEB questions are written in Turkish and have no English seed (tested in stage15-model).
   // Stage 27A: grade 8 LGS questions are written in Turkish; they are shown as they are.
   for (const question of QUIZ_QUESTION_BANK.filter((q) => q.grade === '8' && q.subject !== 'English')) assert.equal(localizeQuestion(question, 'tr').prompt, question.prompt);
-  for (const question of QUIZ_QUESTION_BANK.filter((q) => !mebOutcome(q) && q.grade !== '8')) {
+  // Stage 30: grade 12 questions are the Turkish TYT/AYT questions (and English YDT); they are shown as they are.
+  for (const question of QUIZ_QUESTION_BANK.filter((q) => yksSource(q))) assert.equal(localizeQuestion(question, 'tr'), question);
+  for (const question of QUIZ_QUESTION_BANK.filter((q) => !mebOutcome(q) && q.grade !== '8' && !yksSource(q))) {
     const shown = localizeQuestion(question, 'tr');
     if (question.subject === 'English') {
       assert.equal(shown, question, 'English question changed');
@@ -82,7 +85,10 @@ test('English mode and unknown questions are shown exactly as saved', () => {
 });
 
 test('a quiz result saved earlier (JSON in the browser) is shown in Turkish too, and the saved copy is not changed', () => {
-  const question = QUIZ_QUESTION_BANK.find((q) => q.subject === 'Physics' && !mebOutcome(q))!;
+  // Stage 30: the shared Physics samples are no longer in the bank (grade 12 uses YKS questions), but results saved before still hold them.
+  const seed = QUESTION_SEEDS.Physics[0];
+  const question = { id: '12-physics-1', grade: '12', subject: 'Physics', topic: seed.topic, difficulty: seed.difficulty, prompt: seed.prompt,
+    options: seed.options.map((text, k) => ({ id: 'ABCD'[k], text })), correctOptionId: seed.correctOptionId, explanation: seed.explanation } as QuizQuestion;
   const saved = JSON.stringify({ review: [{ question, selectedOptionId: 'A' }] });
   const parsed = JSON.parse(saved);
   const shown = localizeQuestion(parsed.review[0].question, 'tr');
@@ -92,7 +98,8 @@ test('a quiz result saved earlier (JSON in the browser) is shown in Turkish too,
 
 test('every quiz topic and starter-deck topic has a Turkish name; English mode keeps the name', () => {
   // Stage 27A: grade 8 LGS topics are already Turkish (like the MEB themes).
-  for (const q of QUIZ_QUESTION_BANK.filter((x) => !mebOutcome(x) && x.grade !== '8')) assert.ok(TOPICS_TR[q.topic], `topic ${q.topic}`);
+  // Stage 30: grade 12 YKS topics are already Turkish ("TYT · Paragraf", "YDT · Okuma").
+  for (const q of QUIZ_QUESTION_BANK.filter((x) => !mebOutcome(x) && x.grade !== '8' && !yksSource(x))) assert.ok(TOPICS_TR[q.topic], `topic ${q.topic}`);
   for (const d of STARTER_DECKS) assert.ok(TOPICS_TR[d.topic], `deck topic ${d.topic}`);
   assert.equal(topicName('Algebra', 'tr'), 'Cebir');
   assert.equal(topicName('Algebra', 'en'), 'Algebra');

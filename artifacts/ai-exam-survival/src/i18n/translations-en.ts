@@ -541,7 +541,7 @@ export const EN = {
   'about.contentEyebrow': "Questions and content",
   'about.contentTitle': "Where do the questions come from?",
   'about.content1': "Grade 8 questions were written for this app for the grade 8 topics of the LGS. Grade 9, 10 and 11 questions and the Philosophy (grades 10–11) and Religious Culture and Ethics (grades 9–12) questions were written for the learning outcomes of the MEB Türkiye Yüzyılı Maarif Modeli curriculum. The English A1–C1 questions were written for this app. They are not approved by MEB; if you find a mistake, please write to us.",
-  'about.content2': "Grade 11 and 12 questions and the English questions are practice examples.",
+  'about.content2': "Grade 12 questions are the original TYT, AYT and YDT-style questions of the practice exams; they are not made or approved by ÖSYM.",
   'about.content3': "The app does not use live AI. The AI Study Coach and Menti work with rules prepared in advance.",
   'about.privacyEyebrow': "Privacy",
   'about.privacyTitle': "What happens to your data?",

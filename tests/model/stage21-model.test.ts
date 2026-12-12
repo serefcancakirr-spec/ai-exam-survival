@@ -78,8 +78,9 @@ test('every grade gets all 250 level questions with stable ids; the correct answ
 });
 
 test('the older 20 English questions keep their ids and stay under "general"', () => {
-  // Stage 27A: grade 8 and its subjects are checked in stage27a-model.
-  for (const grade of QUIZ_GRADES.filter((g) => g !== '8')) {
+  // Stage 27A: grade 8 and its subjects are checked in stage27a-model. Stage 30: grade 12 has YDT instead (no "general").
+  assert.equal(getQuizQuestionPool('12', 'English', ALL_QUIZ_TOPICS, 'medium', GENERAL_LEVEL).length, 0);
+  for (const grade of QUIZ_GRADES.filter((g) => g !== '8' && g !== '12')) {
     QUESTION_SEEDS.English.forEach((seed, i) => {
       const q = QUIZ_QUESTION_BANK.find((x) => x.id === `${grade}-english-${i + 1}`)!;
       assert.equal(q.prompt, seed.prompt);

@@ -11,6 +11,7 @@ import {
   getQuizTopics,
 } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
 import { levelOfTopic } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-english';
+import { yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
 import { MEB10_SEEDS } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-meb10';
 import { MEB_SEEDS, mebOutcome, usesMeb } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-meb';
 import { localizeQuestion } from '../../artifacts/ai-exam-survival/src/i18n/content';
@@ -100,15 +101,12 @@ test('grade 10 bank: only MEB questions for these subjects, ids "10-<subject>-me
 });
 
 // Stage 19 gives grade 11 MEB questions too (tested in stage19-model); grade 12 keeps the shared samples.
-test('grade 12 and grade 10 English are unchanged', () => {
+test('grade 12 uses no MEB questions except Din Kültürü (Stage 30: TYT/AYT/YDT questions, stage30-model); grade 10 English unchanged', () => {
   // Stage 22B-2b: grade 12 Din Kültürü has MEB questions (stage22b2b-model).
   for (const subject of QUIZ_SUBJECTS.filter((s) => s !== 'Religion')) {
-    for (const grade of QUIZ_GRADES.filter((g) => g === '12')) {
-      // Stage 21A: the English level questions (A1–C1) are added after these and checked in stage21-model.
-      const bank = QUIZ_QUESTION_BANK.filter((q) => q.grade === grade && q.subject === subject && !levelOfTopic(q.topic));
-      assert.deepEqual(bank.map((q) => q.prompt), QUESTION_SEEDS[subject].map((s) => s.prompt), `${grade} ${subject}`);
-      assert.equal(usesMeb(grade, subject), false);
-    }
+    assert.equal(usesMeb('12', subject), false);
+    const bank = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12' && q.subject === subject && !levelOfTopic(q.topic));
+    assert.ok(bank.every((q) => yksSource(q)), `12 ${subject}: only YKS questions`);
   }
   assert.equal(usesMeb('10', 'English'), false);
 });
