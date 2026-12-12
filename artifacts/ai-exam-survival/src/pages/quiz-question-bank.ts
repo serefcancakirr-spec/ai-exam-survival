@@ -1,7 +1,8 @@
 import { MEB_SEEDS } from './quiz-bank-meb';
-import { ENGLISH_LEVEL_SEEDS, englishTopic, levelOfTopic, type EnglishLevel } from './quiz-bank-english';
+import { ENGLISH_LEVELS, ENGLISH_LEVEL_SEEDS, englishTopic, levelOfTopic, type EnglishLevel } from './quiz-bank-english';
 import { ENGLISH_PASSAGES } from './english-passages';
 import { LGS8_SEEDS } from './quiz-bank-lgs8';
+import { YKS12_BANK, YDT_LEVEL, isYdtTopic } from './quiz-bank-yks12';
 
 // Stage 27A: grade 8 (LGS-style questions only; no shared high-school samples).
 export const QUIZ_GRADES = ['8', '9', '10', '11', '12'] as const;
@@ -280,6 +281,8 @@ function seedsFor(grade: QuizGrade, subject: QuizSubject): { seeds: QuestionSeed
       })),
     };
   }
+  // Stage 30 (teacher's choice 1A): in grade 12 the TYT/AYT/YDT questions (YKS12_BANK) replace the shared samples.
+  if (grade === '12') return { idPart: '', seeds: [] };
   return { idPart: '', seeds: QUESTION_SEEDS[subject] };
 }
 
@@ -364,17 +367,25 @@ const SHARED_AND_MEB_BANK: QuizQuestion[] = QUIZ_SUBJECTS.flatMap(
     }),
 );
 
-export const QUIZ_QUESTION_BANK: QuizQuestion[] = [...SHARED_AND_MEB_BANK, ...ENGLISH_LEVEL_BANK, ...ENGLISH_PASSAGE_BANK];
+export const QUIZ_QUESTION_BANK: QuizQuestion[] = [...SHARED_AND_MEB_BANK, ...ENGLISH_LEVEL_BANK, ...ENGLISH_PASSAGE_BANK, ...YKS12_BANK];
 
 export const ALL_QUIZ_TOPICS = '__all_topics__';
-/** English level filter in Quiz Center: a CEFR level, or the older general (advanced) English questions. */
-export type QuizLevel = EnglishLevel | 'general';
+/** English level filter in Quiz Center: a CEFR level, the older general (advanced) English questions, or YDT (grade 12, Stage 30). */
+export type QuizLevel = EnglishLevel | 'general' | typeof YDT_LEVEL;
 export const GENERAL_LEVEL = 'general';
+export { YDT_LEVEL };
 
 function matchesLevel(topic: string, level: QuizLevel | undefined) {
   if (!level) return true;
+  if (level === YDT_LEVEL) return isYdtTopic(topic);
   const topicLevel = levelOfTopic(topic);
-  return level === GENERAL_LEVEL ? topicLevel === null : topicLevel === level;
+  return level === GENERAL_LEVEL ? topicLevel === null && !isYdtTopic(topic) : topicLevel === level;
+}
+
+/** English levels that have questions in this grade (YDT only in grade 12; the general samples not in grades 8 and 12). */
+export function getQuizLevels(grade: QuizGrade): QuizLevel[] {
+  const all: QuizLevel[] = [...ENGLISH_LEVELS, GENERAL_LEVEL, YDT_LEVEL];
+  return all.filter((level) => QUIZ_QUESTION_BANK.some((item) => item.grade === grade && item.subject === 'English' && matchesLevel(item.topic, level)));
 }
 /** Subjects with questions for this grade (Felsefe only in grades 10–11). */
 export function getQuizSubjects(grade: QuizGrade): QuizSubject[] {

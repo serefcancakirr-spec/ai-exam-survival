@@ -43,7 +43,8 @@ test('two new subjects, added after the older ones so the older questions keep t
 
 test('Felsefe only in grades 10 and 11, Din Kültürü in grades 8–12 (MEB programs; grade 8 = LGS questions)', () => {
   // Stage 27A: grade 8 first (no Felsefe; Din Kültürü from the LGS questions)
-  assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Philosophy')), [false, false, true, true, false]);
+  // Stage 30: grade 12 also has Felsefe now, from the TYT and AYT philosophy-group questions (stage30-model).
+  assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Philosophy')), [false, false, true, true, true]);
   assert.deepEqual(QUIZ_GRADES.map((g) => getQuizSubjects(g).includes('Religion')), [true, true, true, true, true]);
   for (const grade of QUIZ_GRADES.filter((g) => g !== '8')) {
     for (const subject of QUIZ_SUBJECTS.slice(0, 8)) assert.ok(getQuizSubjects(grade).includes(subject), `${grade} ${subject}`);
@@ -108,7 +109,8 @@ test('questions follow the MEB writing guide basics; explanations never name an 
 
 test('bank: ids "<grade>-philosophy-meb-<n>" / "<grade>-religion-meb-<n>", MEB tag, answers spread over A–D', () => {
   for (const { grade, subject, seeds } of allSeeds()) {
-    const bank = QUIZ_QUESTION_BANK.filter((q) => q.grade === grade && q.subject === subject);
+    // Stage 30: grade 12 Felsefe and Din Kültürü also have YKS questions (ids "12-…-yks-…", stage30-model).
+    const bank = QUIZ_QUESTION_BANK.filter((q) => q.grade === grade && q.subject === subject && !q.id.includes('-yks-'));
     assert.equal(bank.length, seeds.length, `${grade} ${subject}`);
     if (!seeds.length) {
       assert.equal(usesMeb(grade, subject), false);
@@ -129,9 +131,10 @@ test('bank: ids "<grade>-philosophy-meb-<n>" / "<grade>-religion-meb-<n>", MEB t
   assert.deepEqual(getQuizTopics('9', 'Religion'), ['Allah-İnsan İlişkisi', 'İslam’da İnanç Esasları', 'İslam’da İbadetler', 'İslam’da Ahlak İlkeleri', 'Kur’an’a Göre Hz. Muhammed']);
   assert.equal(getQuizTopics('10', 'Philosophy').length, 9);
   assert.equal(getQuizTopics('11', 'Philosophy').length, 6);
-  assert.equal(getQuizTopics('12', 'Religion').length, 5);
+  // Stage 30: plus the two YKS topics "TYT · Din Kültürü ve Ahlak Bilgisi" and "AYT · Din Kültürü ve Ahlak Bilgisi".
+  assert.equal(getQuizTopics('12', 'Religion').length, 7);
 });
 
-test('grade 12: only Din Kültürü uses MEB questions; the other grade 12 subjects keep the shared samples', () => {
+test('grade 12: only Din Kültürü uses MEB questions (the other grade 12 subjects use the YKS questions since Stage 30)', () => {
   for (const subject of QUIZ_SUBJECTS) assert.equal(usesMeb('12', subject), subject === 'Religion', subject);
 });

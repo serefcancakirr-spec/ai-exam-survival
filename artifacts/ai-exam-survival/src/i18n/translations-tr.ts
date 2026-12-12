@@ -540,7 +540,7 @@ export const TR: Record<MessageKey, string> = {
   'about.contentEyebrow': "Sorular ve içerik",
   'about.contentTitle': "Sorular nereden geliyor?",
   'about.content1': "8. sınıf soruları LGS kapsamındaki 8. sınıf konularına göre uygulama için yazıldı. 9, 10 ve 11. sınıf soruları ile Felsefe (10–11) ve Din Kültürü ve Ahlak Bilgisi (9–12) soruları, MEB Türkiye Yüzyılı Maarif Modeli öğretim programlarındaki öğrenme çıktılarına göre hazırlandı. İngilizce A1–C1 soruları uygulama için yazıldı. Bu sorular MEB tarafından onaylanmış değildir; bir hata görürsen bize yazabilirsin.",
-  'about.content2': "11. ve 12. sınıf soruları ile İngilizce dersinin soruları örnek alıştırmalardır.",
+  'about.content2': "12. sınıf soruları, deneme sınavları için yazılmış özgün TYT, AYT ve YDT tarzı sorulardır; ÖSYM tarafından hazırlanmış veya onaylanmış değildir.",
   'about.content3': "Uygulamada canlı yapay zekâ kullanılmaz. AI Çalışma Koçu ve Menti önceden hazırlanmış kurallarla çalışır.",
   'about.privacyEyebrow': "Gizlilik",
   'about.privacyTitle': "Verilerine ne oluyor?",
@@ -652,5 +652,7 @@ export const TR: Record<MessageKey, string> = {
   // ---------- Stage 29C: dark mode ----------
   "theme.toDark": "Karanlık moda geç",
   "theme.toLight": "Açık moda geç",
+  'quiz.yksNote': '12. sınıf soruları, bu sayfanın aşağısındaki deneme sınavlarında bulunan özgün TYT, AYT ve YDT sorularıdır. Burada 4 seçeneklidir (sınavdaki 5 seçenekten yanlış bir seçenek çıkarıldı). ÖSYM tarafından hazırlanmış veya onaylanmış değildir.',
+  'quiz.yksSource': 'Kaynak: {source}',
   'quiz.footer': 'AI Exam Survival · Test Merkezi örnek alıştırmaları',
 };

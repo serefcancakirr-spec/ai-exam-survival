@@ -30,7 +30,10 @@ test('grade 8 is a grade everywhere; the older subjects keep their order (answer
 test('grade 8 subjects are exactly the LGS subjects; no high-school subject or shared sample shows for grade 8', () => {
   assert.deepEqual(getQuizSubjects('8'), ['English', 'Mathematics', 'Religion', 'Turkish', 'Science', 'Revolution History']);
   for (const s of ['Turkish', 'Science', 'Revolution History']) {
-    for (const grade of ['9', '10', '11', '12'] as const) assert.ok(!getQuizSubjects(grade).includes(s as never), `${s} in grade ${grade}`);
+    for (const grade of ['9', '10', '11', '12'] as const) {
+      if (grade === '12' && s === 'Turkish') continue; // Stage 30: grade 12 Türkçe = the TYT Türkçe questions (stage30-model)
+      assert.ok(!getQuizSubjects(grade).includes(s as never), `${s} in grade ${grade}`);
+    }
   }
 });
 

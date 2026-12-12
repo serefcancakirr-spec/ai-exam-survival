@@ -1,0 +1,196 @@
+// Stage 30: grade 12 in Quiz Center from the practice-exam questions (TYT, AYT, YDT). Teacher chose 1A (they replace the
+// old shared samples in grade 12; Din Kültürü keeps its 20 Maarif questions too), 2A (4 options like the rest of Quiz Center:
+// one wrong option is left out, never one the explanation talks about) and YDT as a level in the English level picker.
+// No new questions and no saved-data change: ids name the exam question, so the source is found from a saved result too.
+import type { TytQuestion, TytSubject } from './tyt-bank';
+import { TYT_QUESTIONS, numericValue } from './tyt-bank';
+import { AYT_QUESTIONS } from './ayt-bank';
+import { AYT_SOZEL_QUESTIONS } from './ayt-sozel-bank';
+import { YDT_QUESTIONS } from './ydt-bank';
+import type { QuizDifficulty, QuizOptionId, QuizQuestion, QuizSubject } from './quiz-question-bank';
+
+/** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
+export const YDT_LEVEL = 'YDT';
+export const YDT_TOPIC_PREFIX = 'YDT · ';
+export const isYdtTopic = (topic: string) => topic.startsWith(YDT_TOPIC_PREFIX);
+
+const SUBJECT: Record<Exclude<TytSubject, `lgs${string}`>, QuizSubject> = {
+  turkce: 'Turkish',
+  tarih: 'History',
+  cografya: 'Geography',
+  felsefe: 'Philosophy',
+  din: 'Religion',
+  matematik: 'Mathematics',
+  fizik: 'Physics',
+  kimya: 'Chemistry',
+  biyoloji: 'Biology',
+  aytmatematik: 'Mathematics',
+  aytfizik: 'Physics',
+  aytkimya: 'Chemistry',
+  aytbiyoloji: 'Biology',
+  aytedebiyat: 'Literature',
+  ayttarih1: 'History',
+  aytcografya1: 'Geography',
+  ayttarih2: 'History',
+  aytcografya2: 'Geography',
+  aytfelsefe: 'Philosophy',
+  aytmantik: 'Philosophy',
+  aytpsikoloji: 'Philosophy',
+  aytsosyoloji: 'Philosophy',
+  aytdin: 'Religion',
+  ydt: 'English',
+};
+
+/** Where a question comes from, shown under it ("TYT · Temel Matematik"). Turkish in both languages, like the questions. */
+const SOURCE_NAME: Record<keyof typeof SUBJECT, string> = {
+  turkce: 'TYT · Türkçe',
+  tarih: 'TYT · Tarih',
+  cografya: 'TYT · Coğrafya',
+  felsefe: 'TYT · Felsefe',
+  din: 'TYT · Din Kültürü ve Ahlak Bilgisi',
+  matematik: 'TYT · Temel Matematik',
+  fizik: 'TYT · Fizik',
+  kimya: 'TYT · Kimya',
+  biyoloji: 'TYT · Biyoloji',
+  aytmatematik: 'AYT · Matematik',
+  aytfizik: 'AYT · Fizik',
+  aytkimya: 'AYT · Kimya',
+  aytbiyoloji: 'AYT · Biyoloji',
+  aytedebiyat: 'AYT · Türk Dili ve Edebiyatı',
+  ayttarih1: 'AYT · Tarih-1',
+  aytcografya1: 'AYT · Coğrafya-1',
+  ayttarih2: 'AYT · Tarih-2',
+  aytcografya2: 'AYT · Coğrafya-2',
+  aytfelsefe: 'AYT · Felsefe',
+  aytmantik: 'AYT · Mantık',
+  aytpsikoloji: 'AYT · Psikoloji',
+  aytsosyoloji: 'AYT · Sosyoloji',
+  aytdin: 'AYT · Din Kültürü ve Ahlak Bilgisi',
+  ydt: 'YDT · İngilizce',
+};
+
+const LETTERS: QuizOptionId[] = ['A', 'B', 'C', 'D'];
+const DIFFICULTY: QuizDifficulty[] = ['easy', 'medium', 'hard'];
+
+const fold = (text: string) => text.toLocaleLowerCase('tr').replace(/[“”"‘’']/g, '').replace(/\s+/g, ' ').trim();
+/** True when the explanation talks about this option (its whole text, not as part of a longer word or number). */
+export function mentions(explanation: string, option: string) {
+  const text = fold(option);
+  const body = fold(explanation);
+  if (!text) return false;
+  let from = body.indexOf(text);
+  while (from >= 0) {
+    const before = body[from - 1] ?? ' ';
+    const after = body[from + text.length] ?? ' ';
+    if (!/[\p{L}\p{N}]/u.test(before) && !/[\p{L}\p{N}]/u.test(after)) return true;
+    from = body.indexOf(text, from + 1);
+  }
+  return false;
+}
+
+/**
+ * The 4 options shown in Quiz Center: the exam's 5 without one wrong option. The left-out option is the last wrong one the
+ * explanation does not talk about (when the explanation explains every option, the last wrong one: it stays true).
+ * Number answers (and I–V) keep their increasing order like ÖSYM; other answers are moved over A–D by `index`, as in the
+ * rest of Quiz Center, so the right letter cannot be guessed.
+ */
+export function fourOptions(question: Pick<TytQuestion, 'options' | 'answer' | 'explanation'>, index = 0) {
+  const correct = question.options['ABCDE'.indexOf(question.answer)];
+  const wrong = question.options.filter((text) => text !== correct);
+  const free = wrong.filter((text) => !mentions(question.explanation, text));
+  const dropped = free.length ? free[free.length - 1] : wrong[wrong.length - 1];
+  let options = question.options.filter((text) => text !== dropped);
+  if (!question.options.every((text) => numericValue(text) !== null)) {
+    const rest = wrong.filter((text) => text !== dropped);
+    rest.splice(index % 4, 0, correct);
+    options = rest;
+  }
+  return { options, answer: LETTERS[options.indexOf(correct)], dropped, mentioned: free.length === 0 };
+}
+
+const slug = (subject: QuizSubject) => subject.toLowerCase().replaceAll(' ', '-');
+
+/** The exam id inside a grade 12 quiz id ("12-mathematics-yks-tyt-matematik-3" → "tyt-matematik-3"), or null. */
+export function examIdOf(quizId: string) {
+  const m = /^12-[a-z-]+?-yks-((?:tyt|ayt|ydt)-.+)$/.exec(quizId);
+  return m ? m[1] : null;
+}
+
+const SOURCE_BY_EXAM_ID = new Map<string, string>();
+const PASSAGE_BY_EXAM_ID = new Map<string, string>();
+
+/**
+ * The Quiz Center topic: the exam test the question comes from ("TYT · Temel Matematik", "AYT · Tarih-2"), so every topic has
+ * at least 5 questions (the exam topics have 1–3). TYT Türkçe is split in three; the AYT philosophy group is one topic;
+ * YDT questions by question type ("YDT · Okuma"). The exam's own topic is shown in the source line under the question.
+ */
+export function quizTopic(question: Pick<TytQuestion, 'subject' | 'topic'>) {
+  const key = question.subject as keyof typeof SUBJECT;
+  if (key === 'ydt') return `${YDT_TOPIC_PREFIX}${question.topic}`;
+  if (key === 'turkce') {
+    if (/^(Sözcükte|Cümlede) anlam/.test(question.topic)) return 'TYT · Sözcük ve cümlede anlam';
+    if (/^Paragraf/.test(question.topic)) return 'TYT · Paragraf';
+    return 'TYT · Dil bilgisi';
+  }
+  if (/^ayt(felsefe|mantik|psikoloji|sosyoloji)$/.test(key)) return 'AYT · Felsefe grubu';
+  return SOURCE_NAME[key];
+}
+
+function convert(list: TytQuestion[]): QuizQuestion[] {
+  // difficulty by position inside each exam subject (ÖSYM booklets go from easier to harder): first third easy, …
+  const groups = new Map<string, TytQuestion[]>();
+  for (const question of list) {
+    const key = `${question.id.slice(0, 3)}|${question.subject}`;
+    groups.set(key, [...(groups.get(key) ?? []), question]);
+  }
+  return list.map((question) => {
+    const group = groups.get(`${question.id.slice(0, 3)}|${question.subject}`) as TytQuestion[];
+    const difficulty = DIFFICULTY[Math.min(2, Math.floor((group.indexOf(question) * 3) / group.length))];
+    const key = question.subject as keyof typeof SUBJECT;
+    const subject = SUBJECT[key];
+    const { options, answer } = fourOptions(question, group.indexOf(question));
+    if (question.passage) PASSAGE_BY_EXAM_ID.set(question.id, question.passage);
+    SOURCE_BY_EXAM_ID.set(question.id, `${SOURCE_NAME[key]} · ${question.topic}`);
+    return {
+      id: `12-${slug(subject)}-yks-${question.id}`,
+      grade: '12',
+      subject,
+      topic: quizTopic(question),
+      difficulty,
+      prompt: question.passage ? `${question.passage}\n\n${question.prompt}` : question.prompt,
+      options: options.map((text, i) => ({ id: LETTERS[i], text })),
+      correctOptionId: answer,
+      explanation: question.explanation,
+    };
+  });
+}
+
+/** All grade 12 YKS questions for Quiz Center: TYT 120, AYT 160, YDT 240 (the three active sets). */
+export const YKS12_BANK: QuizQuestion[] = [
+  ...convert(TYT_QUESTIONS),
+  ...convert(AYT_QUESTIONS),
+  ...convert(AYT_SOZEL_QUESTIONS),
+  ...convert(YDT_QUESTIONS),
+];
+
+/** "TYT · Temel Matematik · Problemler" for a grade 12 YKS question (also for saved results), otherwise null. */
+export function yksSource(question: { id: string }) {
+  const id = examIdOf(question.id);
+  return id ? (SOURCE_BY_EXAM_ID.get(id) ?? null) : null;
+}
+
+/** True when this grade and subject shows the YKS note in Quiz Center. */
+export function usesYks(grade: string, subject: string) {
+  return grade === '12' && YKS12_BANK.some((question) => question.subject === subject);
+}
+
+/**
+ * A grade 12 question's text split for display: the exam's reading text (shown as normal text) and the question itself.
+ * Saved results keep the joined prompt, so the split is found again from the id; anything else is just the prompt.
+ */
+export function splitYksPrompt(question: { id: string; prompt: string }) {
+  const id = examIdOf(question.id);
+  const passage = id ? PASSAGE_BY_EXAM_ID.get(id) : undefined;
+  if (passage && question.prompt.startsWith(`${passage}\n\n`)) return { passage, prompt: question.prompt.slice(passage.length + 2) };
+  return { passage: null, prompt: question.prompt };
+}

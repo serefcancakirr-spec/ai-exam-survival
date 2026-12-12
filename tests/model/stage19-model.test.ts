@@ -107,9 +107,9 @@ test('grade 11 bank: only MEB questions for these subjects, ids "11-<subject>-me
   assert.deepEqual(getQuizTopics('11', 'Biology'), ['Tepki', 'Homeostazi']);
 });
 
-test('grade 11 English and all of grade 12 are unchanged (shared sample questions)', () => {
+test('grade 11 English is unchanged (shared sample questions); grade 12 uses YKS questions since Stage 30 (stage30-model)', () => {
   for (const subject of QUIZ_SUBJECTS) {
-    for (const grade of ['11', '12']) {
+    for (const grade of ['11']) {
       if (grade === '11' && subject !== 'English') continue;
       if (subject === 'Religion') continue; // Stage 22B-2b: MEB questions in every grade (stage22b2b-model)
       // Stage 21A: the English level questions (A1–C1) are added after these and checked in stage21-model.

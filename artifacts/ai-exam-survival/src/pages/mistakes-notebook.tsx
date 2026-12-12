@@ -6,6 +6,7 @@ import { BookMarked, CheckCircle2, ChevronLeft, ChevronRight, RotateCcw } from '
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 import { localizeQuestion, topicName } from '@/i18n/content';
+import { splitYksPrompt } from './quiz-bank-yks12';
 import { PassageBlock } from './english-passage-view';
 import { TYT_LETTERS } from './tyt-bank';
 import { EXAM_STORAGE_KEY, readExamData, type ExamResult } from './exam-mode-model';
@@ -56,9 +57,10 @@ function useShown() {
   return (entry: MistakeEntry): Shown => {
     if (entry.source === 'quiz') {
       const q = localizeQuestion(entry.question, lang);
+      const split = splitYksPrompt(q); // Stage 30: grade 12 YKS questions show their reading text like the exams
       return {
-        prompt: q.prompt,
-        passage: '',
+        prompt: split.prompt,
+        passage: split.passage ?? '',
         options: q.options.map((o) => ({ letter: o.id, text: o.text })),
         answer: q.correctOptionId,
         explanation: q.explanation,
@@ -260,11 +262,8 @@ function RoundQuestion({
         </span>
       </div>
       <p className="mt-2 text-[12px] text-[#586871]">{q.topic}</p>
-      {entry.source === 'quiz' ? (
-        <PassageBlock question={entry.question} mode="quiz" />
-      ) : (
-        q.passage && <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.75] text-[#1a3e3f]">{q.passage}</p>
-      )}
+      {entry.source === 'quiz' && <PassageBlock question={entry.question} mode="quiz" />}
+      {q.passage && <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.75] text-[#1a3e3f]">{q.passage}</p>}
       <p className="mt-4 whitespace-pre-line text-[16px] font-bold leading-[1.65] text-[#235355]" data-content="quiz">{q.prompt}</p>
       <div className="mt-4 grid gap-2.5">
         {q.options.map((o) => {
@@ -349,9 +348,8 @@ function RoundResult({
                   {ok ? t('mistakes.correctNow') : t('mistakes.stillWrong')}
                 </span>
               </div>
-              {entry.source === 'quiz' ? (
-                <PassageBlock question={entry.question} mode="review" />
-              ) : (
+              {entry.source === 'quiz' && <PassageBlock question={entry.question} mode="review" />}
+              {(
                 q.passage && (
                   <details className="mt-2">
                     <summary className="cursor-pointer text-[12px] font-bold text-[#26726d]">{t('exam.showPassage')}</summary>

@@ -19,6 +19,7 @@ import {
   getQuizQuestionPool,
   getQuizSubjects,
   getQuizTopics,
+  getQuizLevels,
   QUIZ_GRADES,
   QUIZ_QUESTION_COUNTS,
   QUIZ_SUBJECTS,
@@ -36,8 +37,10 @@ import { quizMood } from '@/components/menti-moods';
 import { localizeQuestion, topicName } from '@/i18n/content';
 import { mebOutcome, usesMeb } from './quiz-bank-meb';
 import { usesLgs } from './quiz-bank-lgs8';
-import { ENGLISH_LEVELS, SUGGESTED_LEVEL, englishFocus } from './quiz-bank-english';
+import { usesYks, yksSource } from './quiz-bank-yks12';
+import { SUGGESTED_LEVEL, englishFocus } from './quiz-bank-english';
 import { PassageBlock } from './english-passage-view';
+import { QuizPrompt } from './quiz-prompt';
 import { ExamMode } from './exam-mode';
 import { MistakeNotebook } from './mistakes-notebook';
 import { useI18n } from '@/i18n/i18n';
@@ -416,7 +419,7 @@ function QuizSetupCard({
         <fieldset className="mt-5" data-testid="quiz-level-picker">
           <legend className="text-[11px] font-bold text-[#4d5c63]">{t('quiz.level')}</legend>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {[...ENGLISH_LEVELS, GENERAL_LEVEL].map((option) => {
+            {getQuizLevels(setup.grade).map((option) => {
               const selected = setup.level === option;
               return (
                 <button
@@ -494,6 +497,14 @@ function QuizSetupCard({
           data-testid="quiz-meb-note"
         >
           {t('quiz.mebNote', { grade: setup.grade })}
+        </p>
+      )}
+      {usesYks(setup.grade, setup.subject) && (
+        <p
+          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#2f6e4f]"
+          data-testid="quiz-yks-note"
+        >
+          {t('quiz.yksNote')}
         </p>
       )}
       {usesLgs(setup.grade) && (
@@ -603,9 +614,11 @@ function QuizQuestionCard({
       </div>
 
       <PassageBlock question={question} mode="quiz" />
-      <p className="mt-6 whitespace-pre-line text-[16px] font-bold leading-[1.65] text-[#235355] sm:text-[18px]" data-content="quiz">
-        {question.prompt}
-      </p>
+      <QuizPrompt
+        question={question}
+        passageClassName="mt-6 text-[15px] leading-[1.75]"
+        className="mt-6 whitespace-pre-line text-[16px] font-bold leading-[1.65] text-[#235355] sm:text-[18px]"
+      />
       <OutcomeTag question={question} />
 
       <div className="mt-5 grid gap-2.5">
@@ -687,6 +700,14 @@ function OutcomeTag({ question }: { question: QuizQuestion }) {
   const { t } = useI18n();
   const code = mebOutcome(question);
   const english = englishFocus(question);
+  const source = yksSource(question);
+  if (source) {
+    return (
+      <p className="mt-2 text-[11px] font-bold text-[#26716c]" data-testid="quiz-yks-source">
+        {t('quiz.yksSource', { source })}
+      </p>
+    );
+  }
   if (english) {
     return (
       <p className="mt-2 text-[11px] font-bold text-[#26716c]" data-testid="quiz-english-focus">
@@ -730,9 +751,11 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
               </span>
             </div>
             <PassageBlock question={question} mode="review" />
-            <p className="mt-3 whitespace-pre-line text-[13px] font-bold leading-relaxed text-[#235355]" data-content="quiz">
-              {question.prompt}
-            </p>
+            <QuizPrompt
+              question={question}
+              passageClassName="mt-3 text-[13px] leading-relaxed"
+              className="mt-3 whitespace-pre-line text-[13px] font-bold leading-relaxed text-[#235355]"
+            />
             <OutcomeTag question={question} />
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {question.options.map((option) => {

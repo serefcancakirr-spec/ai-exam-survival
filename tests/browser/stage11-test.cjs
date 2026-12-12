@@ -51,14 +51,32 @@ const tid = (page, id) => page.locator(`[data-testid="${id}"]`);
 const read = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
 const promptText = (page) => page.locator('[data-content="quiz"]').first().innerText();
 
-// Stages 15–19: grades 9–11 now have MEB questions (Turkish only), so these checks use grade 12.
+// Stages 15–19: grades 9–11 have MEB questions (Turkish only); Stage 30: grade 12 has the YKS questions (Turkish only).
+// The shared samples are no longer offered for a new quiz, but results saved with them are still shown and translated,
+// so most checks below open such a saved result. startQuiz is still used for the screen-width checks (grade 12 YKS questions).
 async function startQuiz(page, subject) {
   await page.selectOption('#quiz-grade', '12');
   await page.selectOption('#quiz-subject', subject);
-  // Stage 21A: the older shared English samples are the level "Genel (ileri)"; A1–C1 are tested in stage21-test.
-  if (subject === 'English') await tid(page, 'button-quiz-level-general').click();
   await tid(page, 'button-start-quiz').click();
   await page.waitForTimeout(100);
+}
+// A grade 12 result saved before Stage 30 with the first 5 shared samples of a subject (the student picked A every time).
+function savedAttempt(subject) {
+  const review = QUESTION_SEEDS[subject].slice(0, 5).map((s, n) => ({
+    question: { id: `12-${subject.toLowerCase()}-${n + 1}`, grade: '12', subject, topic: s.topic, difficulty: s.difficulty, prompt: s.prompt,
+      explanation: s.explanation, correctOptionId: s.correctOptionId, options: s.options.map((text, i) => ({ id: 'ABCD'[i], text })) },
+    selectedOptionId: 'A',
+  }));
+  const score = review.filter((r) => r.question.correctOptionId === 'A').length;
+  return [{ id: `old-${subject}`, grade: '12', subject, topic: '__all_topics__', difficulty: 'medium', questionCount: 5, score,
+    percentage: score * 20, completedAt: '2026-11-01T14:00:00+03:00', review }];
+}
+async function openSaved(browser, subject, lang = 'tr') {
+  const raw = JSON.stringify(savedAttempt(subject));
+  const opened = await open(browser, { items: [[QUIZ_KEY, raw]], lang, path: '/quiz-center' });
+  await tid(opened.page, `button-review-attempt-old-${subject}`).click();
+  await opened.page.waitForTimeout(100);
+  return { ...opened, raw };
 }
 async function answerAll(page, pick) {
   const count = 5;
@@ -74,88 +92,78 @@ async function answerAll(page, pick) {
   const browser = await chromium.launch();
 
   for (const subject of ['Mathematics', 'Biology', 'Chemistry', 'Physics', 'History', 'Geography', 'Literature']) {
-    await check(`[tr] Quiz Center ${subject}: questions and options are in Turkish; switching to EN shows English`, async () => {
-      const { context, page } = await open(browser, { path: '/quiz-center' });
-      await startQuiz(page, subject);
-      const tr = await promptText(page);
-      assert(TR_PROMPTS.has(tr.trim()), `not a Turkish question: ${tr}`);
-      const options = await page.locator('[data-testid^="button-quiz-answer-"] [data-content="quiz"]').allInnerTexts();
-      const entry = Object.values(QUESTIONS_TR).flat().find((q) => q[0] === tr.trim());
-      assert(options.every((o) => entry[1].includes(o.trim())), `options not Turkish: ${options.join(' / ')}`);
+    await check(`[tr] Quiz Center ${subject}: a saved result with the shared samples is shown in Turkish; switching to EN shows English`, async () => {
+      const { context, page, raw } = await openSaved(browser, subject);
+      const reviews = page.locator('[data-testid="quiz-review-question"]');
+      assert((await reviews.count()) === 5, 'review count');
+      for (let i = 0; i < 5; i += 1) {
+        const s = QUESTION_SEEDS[subject][i];
+        const text = await reviews.nth(i).innerText();
+        assert(text.includes(trOf(subject, s.prompt)[0]), `review ${i + 1} not Turkish: ${text.slice(0, 80)}`);
+      }
       await tid(page, 'button-lang-en').click();
-      const en = await promptText(page);
-      assert(EN_PROMPTS.has(en.trim()), `not English after EN: ${en}`);
+      const en = await reviews.first().innerText();
+      assert(en.includes(QUESTION_SEEDS[subject][0].prompt), `not English after EN: ${en.slice(0, 80)}`);
       await tid(page, 'button-lang-tr').click();
-      assert((await promptText(page)).trim() === tr.trim(), 'not Turkish again after TR');
+      assert((await reviews.first().innerText()).includes(trOf(subject, QUESTION_SEEDS[subject][0].prompt)[0]), 'not Turkish again after TR');
+      assert((await read(page, QUIZ_KEY)) && (await page.evaluate((k) => localStorage.getItem(k), QUIZ_KEY)) === raw, 'saved data changed');
       await context.close();
     });
   }
 
-  await check('[tr] English subject: questions stay in English', async () => {
+  await check('[tr] English subject: questions stay in English (grade 11, level "Genel (ileri)")', async () => {
     const { context, page } = await open(browser, { path: '/quiz-center' });
-    await startQuiz(page, 'English');
+    await page.selectOption('#quiz-grade', '11');
+    await page.selectOption('#quiz-subject', 'English');
+    await tid(page, 'button-quiz-level-general').click();
+    await tid(page, 'button-start-quiz').click();
+    await page.waitForTimeout(100);
     assert(EN_PROMPTS.has((await promptText(page)).trim()), 'English question changed');
     await context.close();
   });
 
   await check('[tr] topic list is Turkish, but the chosen topic is saved in English', async () => {
     const { context, page } = await open(browser, { path: '/quiz-center' });
-    await page.selectOption('#quiz-grade', '12');
-    await page.selectOption('#quiz-subject', 'Mathematics');
-    const labels = await tid(page, 'select-quiz-topic').locator('option').allInnerTexts();
-    const values = await tid(page, 'select-quiz-topic').locator('option').evaluateAll((o) => o.map((x) => x.value));
-    assert(labels.includes('Cebir') && labels.includes('İstatistik ve Olasılık'), `labels: ${labels.join(', ')}`);
-    assert(values.includes('Algebra') && values.includes('Statistics & Probability'), `values: ${values.join(', ')}`);
-    await page.selectOption('#quiz-topic', 'Algebra');
+    await page.selectOption('#quiz-grade', '11');
+    await page.selectOption('#quiz-subject', 'English');
+    await tid(page, 'button-quiz-level-b1').click();
+    const options = await tid(page, 'select-quiz-topic').locator('option').evaluateAll((o) => o.map((x) => [x.value, x.textContent.trim()]));
+    const grammar = options.find(([value]) => value === 'B1 · Grammar');
+    assert(grammar && grammar[1] !== grammar[0] && !grammar[1].includes('Grammar'), `topic options: ${JSON.stringify(options)}`);
+    await page.selectOption('#quiz-topic', 'B1 · Grammar');
     await tid(page, 'button-start-quiz').click();
     await answerAll(page, () => page.locator('[data-testid^="button-quiz-answer-"]').first().click());
     const saved = (await read(page, QUIZ_KEY))[0];
-    assert(saved.topic === 'Algebra', `saved topic ${saved.topic}`);
+    assert(saved.topic === 'B1 · Grammar', `saved topic ${saved.topic}`);
     await context.close();
   });
 
-  await check('[tr] results: review is in Turkish with the right correct answer; saved results stay English', async () => {
-    const { context, page } = await open(browser, { path: '/quiz-center' });
-    await startQuiz(page, 'Chemistry');
-    await answerAll(page, () => page.locator('[data-testid^="button-quiz-answer-"]').first().click());
+  await check('[tr] saved result review: Turkish, with the right correct answer and Turkish topic; saved result stays English', async () => {
+    const { context, page } = await openSaved(browser, 'Chemistry');
     const saved = (await read(page, QUIZ_KEY))[0];
     for (const item of saved.review) assert(EN_PROMPTS.has(item.question.prompt), `saved prompt is not English: ${item.question.prompt}`);
     const reviews = page.locator('[data-testid="quiz-review-question"]');
-    assert((await reviews.count()) === saved.review.length, 'review count');
     for (let i = 0; i < saved.review.length; i += 1) {
       const q = saved.review[i].question;
       const tr = trOf('Chemistry', q.prompt);
       const text = await reviews.nth(i).innerText();
       assert(text.includes(tr[0]) && text.includes(tr[2]), `review ${i + 1} not Turkish`);
-      const seed = QUESTION_SEEDS.Chemistry.find((s) => s.prompt === q.prompt);
-      const english = q.options.find((o) => o.id === q.correctOptionId).text;
-      const turkish = tr[1][seed.options.indexOf(english)];
+      const turkish = tr[1]['ABCD'.indexOf(q.correctOptionId)];
       assert(text.includes(`${q.correctOptionId}. ${turkish}`), `review ${i + 1}: correct answer "${q.correctOptionId}. ${turkish}" missing`);
       assert(text.includes(TOPICS_TR[q.topic].toLocaleUpperCase('tr')) || text.includes(TOPICS_TR[q.topic]), `review ${i + 1}: topic not Turkish`);
     }
     await context.close();
   });
 
-  await check('[tr] answering with the Turkish options gives the same score as the English answers', async () => {
-    const { context, page } = await open(browser, { path: '/quiz-center' });
-    await startQuiz(page, 'Physics');
-    await answerAll(page, () => page.locator('[data-testid^="button-quiz-answer-"]').nth(1).click());
-    const first = (await read(page, QUIZ_KEY))[0];
-    await tid(page, 'button-retry-quiz').click();
-    // pick the right answers by their Turkish text
-    for (let i = 0; i < first.review.length; i += 1) {
-      const q = first.review[i].question;
-      const tr = trOf('Physics', q.prompt);
-      const seed = QUESTION_SEEDS.Physics.find((s) => s.prompt === q.prompt);
-      const right = tr[1]['ABCD'.indexOf(seed.correctOptionId)];
-      const exact = new RegExp(`^${right.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
-      await page.locator('[data-testid^="button-quiz-answer-"]').filter({ has: page.locator('[data-content="quiz"]', { hasText: exact }) }).click();
-      if (i < first.review.length - 1) await tid(page, 'button-quiz-next').click();
+  await check('[en] saved result review shows the English question and the English correct answer', async () => {
+    const { context, page } = await openSaved(browser, 'Physics', 'en');
+    const reviews = page.locator('[data-testid="quiz-review-question"]');
+    for (let i = 0; i < 5; i += 1) {
+      const s = QUESTION_SEEDS.Physics[i];
+      const text = await reviews.nth(i).innerText();
+      const right = s.options['ABCD'.indexOf(s.correctOptionId)];
+      assert(text.includes(s.prompt) && text.includes(`${s.correctOptionId}. ${right}`), `review ${i + 1}: ${text.slice(0, 80)}`);
     }
-    await tid(page, 'button-submit-quiz').click();
-    await page.waitForTimeout(150);
-    const second = (await read(page, QUIZ_KEY))[0];
-    assert(second.percentage === 100, `score ${second.percentage}%`);
     await context.close();
   });
 

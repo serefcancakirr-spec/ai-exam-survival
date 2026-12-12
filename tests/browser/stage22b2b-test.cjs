@@ -64,9 +64,9 @@ async function finish(page, count = 5) {
 (async () => {
   const browser = await chromium.launch();
 
-  await check('[tr] subject list per grade: Din Kültürü in 9–12, Felsefe only in 10 and 11', async () => {
+  await check('[tr] subject list per grade: Din Kültürü in 9–12, Felsefe in 10–12 (grade 12 = YKS questions, Stage 30)', async () => {
     const { context, page } = await open(browser);
-    for (const [grade, felsefe] of [['9', false], ['10', true], ['11', true], ['12', false]]) {
+    for (const [grade, felsefe] of [['9', false], ['10', true], ['11', true], ['12', true]]) {
       await page.selectOption('#quiz-grade', grade);
       const options = await subjectOptions(page);
       const values = options.map((o) => o[0]);
