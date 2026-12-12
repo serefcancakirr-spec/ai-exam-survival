@@ -559,7 +559,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   samples approved): built and tested, backup tag `backup/before-stage-29b` (local only); merged into `main` (PR #41), deployed, tested on the tablet and approved by the teacher. 29C dark mode (plan 1A; samples A "Gece turkuazı"
   and B "Yumuşak gri" shown, teacher chose A): built and tested, backup tag `backup/before-stage-29c` (local only); merged into `main` (PR #42), deployed, tested on the tablet and approved by the teacher. Stage 29 (ideas 2, 3, 4) is done.
 - Stage 30 (grade 12 in Quiz Center from the TYT/AYT/YDT questions; idea 1; plan 1A 2A + YDT level, samples approved): built and tested,
-  backup tag `backup/before-stage-30` (local only).
+  backup tag `backup/before-stage-30` (local only); merged into `main` (PR #44), deployed, tested on the tablet and approved by the teacher.
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
   saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).
