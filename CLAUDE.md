@@ -20,7 +20,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Typecheck: `pnpm run typecheck` in `artifacts/ai-exam-survival`.
 - All tests (typecheck, build, logic tests, browser tests): `bash tests/run-tests.sh` from the repository root.
   Expected today: logic 318/318; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
-  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter; stage29a-test 7/7: wrong-answer notebook; stage29b-test 7/7: back up and restore; stage29c-test 11/11: dark mode; stage30-test 9/9: grade 12 YKS questions in Quiz Center).
+  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter; stage29a-test 7/7: wrong-answer notebook; stage29b-test 7/7: back up and restore; stage29c-test 11/11: dark mode; stage30-test 9/9: grade 12 YKS questions in Quiz Center; stage31a-test 6/6: grade 8 unit decks).
   Every browser test except stage24 runs with `tests/browser/guide-seen.cjs` (the app reads the guide as seen, nothing is written, so it does not open over the page).
   Add new tests for each stage under `tests/model` (node:test, TypeScript) or `tests/browser` (Playwright, clock fixed to 5 Nov 2026, Europe/Istanbul).
 - Pages: Home, Study Planner, Quiz Center, Smart Flashcards, Exam Calendar (month view + preparation steps), AI Study Coach (rule-based, no live AI), Progress Tracker, About and Privacy (`/about`, Stage 17).
@@ -351,9 +351,23 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   Matematik 39 + "çizgi grafiği") the rest come from the grade 8 outcomes (`fromContent`, "kazanımlardan").
 - Official lists and grade 8 program texts in `tests/data/meb8-2018-lists.json`; `stage27c-model` checks every word and concept against them.
 - Smart Flashcards box: grade button `button-grade-decks-8` first (`BOX_GRADES`; follows the filter), then English units
-  `button-add-grade8-english-<n>` and subjects `button-add-grade8-<turkish|mathematics|science|revolution-history|religion>`.
+  `button-add-grade8-english-<n>` and subjects `button-add-grade8-<turkish|mathematics|science|revolution-history|religion>` (Stage 31A replaced
+  these five subject buttons with unit decks, see below; saved subject decks stay).
   Added only on tap; ids `english-grade-8-u<n>`, `<subject>-grade-8`; grade 8; names "8. sınıf İngilizce – Arkadaşlık",
   "8. sınıf Fen Bilimleri – anahtar kavramlar" / "Science 8 – key concepts". No new storage key. Never "MEB onaylı".
+
+## Grade 8 unit decks (Stage 31A; teacher chose 1C = 40 cards per deck, 2A = unit buttons replace the subject buttons, 4A = decks first)
+- `src/pages/flashcards-grade8-units.ts` (helpers) + data files `flashcards-grade8-units-<turkish|math|science|history|religion>.ts`: 41 decks × 40 cards
+  (1,640): Türkçe 10 LGS topics (Sözcükte Anlam … Noktalama İşaretleri; "Paragraf ve Metin" also holds the story and text-type concepts),
+  Matematik 12 sub-learning areas (Çarpanlar ve Katlar … Geometrik Cisimler), Fen 7, İnkılap 7, Din 5 program units (2018; Türkçe 2019).
+  Card `[front, back, P?]`: P = the front is found in the program text (`tests/data/meb8-2018-lists.json`); the rest are written for the app
+  ("ünitenin konusundan" / "konunun içeriğinden"). Every Stage 27C concept is a card in its subject's unit decks. `short` = shorter title for
+  deck names over 60 characters (e.g. "8. sınıf İnkılap Tarihi – Millî Uyanış").
+- Smart Flashcards grade 8 box: subject chips `button-grade8-subject-<slug>` (not saved, Türkçe first), unit buttons
+  `button-add-grade8-<slug>-<n>` in `grade8-unit-decks` (✓ when added). Id `<slug>-grade-8-u<n>`, grade 8, subject as saved, name
+  "8. sınıf Fen Bilimleri – Basınç" / "Science 8 – Pressure", topic "MEB · <unit title>". Added only on tap; no new storage key.
+  The Stage 27C one-deck-per-subject decks (`<slug>-grade-8`) stay readable; their buttons are gone. Never "MEB onaylı".
+- Next (31B, plan approved: 10 questions per unit, samples first): Quiz Center grade 8 per unit.
 
 ## Countdown and streak on the home page (Stage 28A; teacher chose 1A = LGS and YKS both, 2A = home page only)
 - `src/pages/home-today-model.ts` (pure, tested) and `src/pages/home-today.tsx` (`HomeToday`, in `App.tsx` right under the home hero):
@@ -560,6 +574,8 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   and B "Yumuşak gri" shown, teacher chose A): built and tested, backup tag `backup/before-stage-29c` (local only); merged into `main` (PR #42), deployed, tested on the tablet and approved by the teacher. Stage 29 (ideas 2, 3, 4) is done.
 - Stage 30 (grade 12 in Quiz Center from the TYT/AYT/YDT questions; idea 1; plan 1A 2A + YDT level, samples approved): built and tested,
   backup tag `backup/before-stage-30` (local only); merged into `main` (PR #44), deployed, tested on the tablet and approved by the teacher.
+- Stage 31 (teacher: grade 8 should be unit based, both decks and questions; plan 1C 2A 3A 4A): 31A grade 8 unit decks (sample deck
+  "Fen Bilimleri – Basınç" approved): built and tested, backup tag `backup/before-stage-31a` (local only). Then 31B: Quiz Center grade 8 per unit.
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
   saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).
