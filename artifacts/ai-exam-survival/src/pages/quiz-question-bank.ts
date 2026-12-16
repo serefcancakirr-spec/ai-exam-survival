@@ -2,6 +2,7 @@ import { MEB_SEEDS } from './quiz-bank-meb';
 import { ENGLISH_LEVELS, ENGLISH_LEVEL_SEEDS, englishTopic, levelOfTopic, type EnglishLevel } from './quiz-bank-english';
 import { ENGLISH_PASSAGES } from './english-passages';
 import { LGS8_SEEDS } from './quiz-bank-lgs8';
+import { LGS8_UNIT_SEEDS } from './quiz-bank-lgs8-units';
 import { YKS12_BANK, YDT_LEVEL, isYdtTopic } from './quiz-bank-yks12';
 
 // Stage 27A: grade 8 (LGS-style questions only; no shared high-school samples).
@@ -255,9 +256,10 @@ const OPTION_IDS: QuizOptionId[] = ['A', 'B', 'C', 'D'];
 function seedsFor(grade: QuizGrade, subject: QuizSubject): { seeds: QuestionSeed[]; idPart: string } {
   if (grade === '8') {
     // Stage 27A: grade 8 has only its own LGS-style questions (ids "8-<subject>-lgs-<n>").
+    // Stage 31B: the unit questions follow them (10 per unit), so the older ids stay the same.
     return {
       idPart: '-lgs',
-      seeds: (LGS8_SEEDS[subject] ?? []).map((seed) => ({
+      seeds: [...(LGS8_SEEDS[subject] ?? []), ...(LGS8_UNIT_SEEDS[subject] ?? [])].map((seed) => ({
         topic: seed.topic,
         difficulty: seed.difficulty,
         prompt: seed.prompt,
