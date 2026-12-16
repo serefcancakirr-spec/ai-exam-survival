@@ -1,4 +1,5 @@
 // Browser tests for Stage 27C: grade 8 decks (10 English unit decks, 5 LGS subject decks, 40 cards each) in Smart Flashcards.
+// Stage 31A replaced the five subject buttons with subject chips and unit decks (stage31a-test checks those decks).
 // Clock fixed at 5 Nov 2026, Istanbul. Usage: node stage27c-test.cjs <baseUrl>
 const { chromium } = require('playwright');
 
@@ -47,13 +48,13 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
     assert(grades.join(',') === '8. sınıf,9. sınıf,10. sınıf,11. sınıf,12. sınıf', grades.join(','));
     await tid(page, 'button-grade-decks-8').click();
     const box = await tid(page, 'grade-decks').innerText();
-    assert(box.includes('İngilizce: ünite desteleri') && box.includes('LGS dersleri: anahtar kavramlar') && box.includes('40 kartlık'), box);
+    assert(box.includes('İngilizce: ünite desteleri') && box.includes('LGS dersleri: ünite desteleri') && box.includes('40 kartlık'), box);
     assert(!box.includes('25 kelimelik') && !box.includes('Matematik ve fen'), 'grades 9–12 rows hidden');
     assert((await page.locator('[data-testid^="button-add-grade-deck-"]').count()) === 0, 'no grade 9–12 buttons');
     const units = await page.locator('[data-testid^="button-add-grade8-english-"]').allInnerTexts();
     assert(units.length === 10 && units[0] === '+ Ünite 1 · Arkadaşlık' && units[9] === '+ Ünite 10 · Doğa Olayları', units.join(','));
-    const subjects = await page.locator(SUBJECTS.map((x) => `[data-testid="button-add-grade8-${x}"]`).join(', ')).allInnerTexts();
-    assert(subjects.join(',') === '+ Türkçe,+ Matematik,+ Fen Bilimleri,+ İnkılap Tarihi,+ Din Kültürü', subjects.join(','));
+    const subjects = await page.locator(SUBJECTS.map((x) => `[data-testid="button-grade8-subject-${x}"]`).join(', ')).allInnerTexts();
+    assert(subjects.join(',') === 'Türkçe,Matematik,Fen Bilimleri,İnkılap Tarihi,Din Kültürü', subjects.join(','));
     const s = await saved(page);
     assert(!s || !s.decks.some((d) => /-grade-8/.test(d.id)), 'nothing added on a visit');
     await tid(page, 'button-grade-decks-9').click();
@@ -61,29 +62,20 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
     await context.close();
   });
 
-  await check('[tr] Fen Bilimleri: 40 cards under grade 8 in the same saved shape; the back gives the definition and the MEB unit', async () => {
+  await check('[tr] Stage 31A: the subject chips switch the unit list (Fen 7 units, Matematik 12 topics); nothing is added', async () => {
     const { context, page } = await open(browser);
     await tid(page, 'select-filter-grade').selectOption('8');
     await page.waitForTimeout(100);
-    await tid(page, 'button-add-grade8-science').click();
-    await page.waitForTimeout(300);
+    assert((await tid(page, 'button-grade8-subject-turkish').getAttribute('aria-pressed')) === 'true', 'Türkçe first');
+    await tid(page, 'button-grade8-subject-science').click();
+    let units = await tid(page, 'grade8-unit-decks').locator('button').allInnerTexts();
+    assert(units.length === 7 && units[2] === '+ Ünite 3 · Basınç', units.join(','));
+    await tid(page, 'button-grade8-subject-mathematics').click();
+    units = await tid(page, 'grade8-unit-decks').locator('button').allInnerTexts();
+    assert(units.length === 12 && units[0] === '+ Konu 1 · Çarpanlar ve Katlar', units.join(','));
+    assert((await tid(page, 'button-grade8-subject-mathematics').getAttribute('aria-pressed')) === 'true', 'pressed');
     const s = await saved(page);
-    const deck = s.decks.find((d) => d.id === 'science-grade-8');
-    assert(deck && deck.name === '8. sınıf Fen Bilimleri – anahtar kavramlar' && deck.grade === '8' && deck.subject === 'Science' && deck.starter === false && deck.topic === 'MEB · Anahtar kavramlar', JSON.stringify(deck));
-    assert(Object.keys(deck).sort().join(',') === 'createdAt,grade,id,name,starter,subject,topic', 'deck shape');
-    const cards = s.cards.filter((c) => c.deckId === deck.id);
-    assert(cards.length === 40 && Object.keys(cards[0]).sort().join(',') === 'answer,deckId,explanation,front,id', 'cards');
-    assert((await tid(page, 'flashcards-notice-success').innerText()).includes('40 kartla eklendi'), 'notice');
-    await tid(page, 'button-flashcard-flip').click();
-    await page.waitForTimeout(200);
-    const back = await tid(page, 'flashcard-back').innerText();
-    assert(back.includes('yörünge düzlemine göre') && back.includes('MEB Fen Bilimleri öğretim programı · 8. sınıf · 1. ünite: Mevsimler ve İklim (programın kavram listesinden).'), back);
-    assert((await tid(page, 'button-add-grade8-science').innerText()) === '✓ Fen Bilimleri', 'marked');
-    await page.reload();
-    await page.waitForTimeout(300);
-    await tid(page, 'button-grade-decks-8').click();
-    assert(await tid(page, 'button-add-grade8-science').isDisabled(), 'still added after refresh');
-    assert(!(await tid(page, 'button-add-grade8-mathematics').isDisabled()), 'other subjects still open');
+    assert(!s || !s.decks.some((d) => /-grade-8/.test(d.id)), 'nothing added');
     await context.close();
   });
 
@@ -109,16 +101,18 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
     const { context, page } = await open(browser, { lang: 'en' });
     await tid(page, 'button-grade-decks-8').click();
     assert((await tid(page, 'button-grade-decks-8').innerText()) === 'Grade 8', 'grade label');
-    assert((await tid(page, 'grade-decks').innerText()).includes('LGS subjects: key concepts'), 'title');
+    assert((await tid(page, 'grade-decks').innerText()).includes('LGS subjects: unit decks'), 'title');
     assert((await tid(page, 'button-add-grade8-english-10').innerText()) === '+ Unit 10 · Natural Forces', 'unit label');
-    assert((await tid(page, 'button-add-grade8-revolution-history').innerText()) === '+ Revolution History', 'subject label');
-    await tid(page, 'button-add-grade8-revolution-history').click();
+    assert((await tid(page, 'button-grade8-subject-revolution-history').innerText()) === 'Revolution History', 'subject label');
+    await tid(page, 'button-grade8-subject-revolution-history').click();
+    assert((await tid(page, 'button-add-grade8-revolution-history-3').innerText()) === '+ Unit 3 · A National Epic: Independence or Death!', 'unit label');
+    await tid(page, 'button-add-grade8-revolution-history-3').click();
     await page.waitForTimeout(300);
     const s = await saved(page);
-    const deck = s.decks.find((d) => d.id === 'revolution-history-grade-8');
-    assert(deck && deck.grade === '8' && deck.subject === 'Revolution History' && deck.name === 'Revolution History 8 – key concepts' && deck.topic === 'MEB · Key concepts', JSON.stringify(deck));
+    const deck = s.decks.find((d) => d.id === 'revolution-history-grade-8-u3');
+    assert(deck && deck.grade === '8' && deck.subject === 'Revolution History' && deck.name === 'Revolution History 8 – Independence or Death!' && deck.topic === 'MEB · A National Epic: Independence or Death!', JSON.stringify(deck));
     const card = s.cards.find((c) => c.deckId === deck.id && c.front === 'Tekalif-i Millîye');
-    assert(card && card.explanation === 'MEB History of the Turkish Revolution and Kemalism curriculum · Grade 8 · Unit 3: Millî Bir Destan: Ya İstiklal Ya Ölüm! (program concept list).', JSON.stringify(card));
+    assert(card && card.explanation === 'MEB History of the Turkish Revolution and Kemalism curriculum (2018) · Grade 8 · Unit 3: A National Epic: Independence or Death! (from the program).', JSON.stringify(card));
     assert((await tid(page, 'flashcards-notice-success').innerText()).includes('was added with 40 cards'), 'notice');
     await context.close();
   });

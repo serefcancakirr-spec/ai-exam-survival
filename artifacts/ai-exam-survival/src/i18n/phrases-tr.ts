@@ -152,6 +152,9 @@ const FLASHCARDS: Record<string, string> = {
     '8. sınıf (LGS): 8. sınıfın hâlâ izlediği MEB programlarından her İngilizce ünitesi ve her LGS dersi için 40 kartlık bir deste. Deste yalnızca dokununca eklenir.',
   'English: unit decks': 'İngilizce: ünite desteleri',
   'LGS subjects: key concepts': 'LGS dersleri: anahtar kavramlar',
+  'LGS subjects: unit decks': 'LGS dersleri: ünite desteleri',
+  'Grade 8 (LGS): 40 cards for each English unit and for each unit of the LGS subjects, from the MEB programs that grade 8 still follows. A deck is added only when you tap it.':
+    '8. sınıf (LGS): 8. sınıfın hâlâ izlediği MEB programlarından her İngilizce ünitesi ve LGS derslerinin her ünitesi için 40 kartlık bir deste. Deste yalnızca dokununca eklenir.',
   "Other subjects: 25 key concepts from the units of the grade's MEB curriculum, each with a short definition. Grade 12 History uses the İnkılap Tarihi curriculum; Philosophy is in grades 10 and 11.":
     'Diğer dersler: o sınıfın MEB programındaki ünitelerden 25 anahtar kavram, her biri kısa bir tanımla. 12. sınıf Tarih destesi İnkılap Tarihi programından; Felsefe 10 ve 11. sınıfta.',
   "English: one deck of 25 words for each theme of the MEB English curriculum, from the theme's target vocabulary. A deck is added only when you tap it.":
