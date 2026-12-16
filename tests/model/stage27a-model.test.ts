@@ -38,7 +38,9 @@ test('grade 8 subjects are exactly the LGS subjects; no high-school subject or s
 });
 
 test('90 LGS questions in the real distribution, ids 8-<subject>-lgs-<n>, English under level A2', () => {
-  const lgs = g8.filter((item) => item.id.includes('-lgs-'));
+  // Stage 31B added unit questions after these (same id pattern, higher numbers): count only the Stage 27A ones here.
+  const first = new Set(Object.values(LGS8_SEEDS).flat().map((s) => s!.prompt));
+  const lgs = g8.filter((item) => item.id.includes('-lgs-') && first.has(item.prompt));
   const count = (subject: string) => lgs.filter((item) => item.subject === subject).length;
   assert.equal(lgs.length, 90);
   assert.deepEqual([count('Turkish'), count('Mathematics'), count('Science'), count('Revolution History'), count('Religion'), count('English')], [20, 20, 20, 10, 10, 10]);
