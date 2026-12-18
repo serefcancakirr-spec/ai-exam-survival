@@ -3,6 +3,7 @@ import { ENGLISH_LEVELS, ENGLISH_LEVEL_SEEDS, englishTopic, levelOfTopic, type E
 import { ENGLISH_PASSAGES } from './english-passages';
 import { LGS8_SEEDS } from './quiz-bank-lgs8';
 import { LGS8_UNIT_SEEDS } from './quiz-bank-lgs8-units';
+import { LGS8_ENGLISH_UNITS, lgsEnglishUnitTopic } from './quiz-bank-lgs8-units-english';
 import { YKS12_BANK, YDT_LEVEL, isYdtTopic } from './quiz-bank-yks12';
 
 // Stage 27A: grade 8 (LGS-style questions only; no shared high-school samples).
@@ -257,9 +258,13 @@ function seedsFor(grade: QuizGrade, subject: QuizSubject): { seeds: QuestionSeed
   if (grade === '8') {
     // Stage 27A: grade 8 has only its own LGS-style questions (ids "8-<subject>-lgs-<n>").
     // Stage 31B: the unit questions follow them (10 per unit), so the older ids stay the same.
+    // Stage 31B-3: the 10 older English questions (one per unit, in unit order) show under their unit topic here only;
+    // LGS8_SEEDS and the LGS exam keep the topic "A2 · LGS".
+    const older = (LGS8_SEEDS[subject] ?? []).map((seed, i) =>
+      subject === 'English' ? { ...seed, topic: lgsEnglishUnitTopic(LGS8_ENGLISH_UNITS[i]) } : seed);
     return {
       idPart: '-lgs',
-      seeds: [...(LGS8_SEEDS[subject] ?? []), ...(LGS8_UNIT_SEEDS[subject] ?? [])].map((seed) => ({
+      seeds: [...older, ...(LGS8_UNIT_SEEDS[subject] ?? [])].map((seed) => ({
         topic: seed.topic,
         difficulty: seed.difficulty,
         prompt: seed.prompt,

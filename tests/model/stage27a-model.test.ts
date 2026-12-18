@@ -46,8 +46,12 @@ test('90 LGS questions in the real distribution, ids 8-<subject>-lgs-<n>, Englis
   assert.deepEqual([count('Turkish'), count('Mathematics'), count('Science'), count('Revolution History'), count('Religion'), count('English')], [20, 20, 20, 10, 10, 10]);
   for (const item of lgs) assert.match(item.id, /^8-(turkish|mathematics|science|revolution-history|religion|english)-lgs-\d+$/);
   assert.equal(new Set(lgs.map((item) => item.id)).size, 90);
-  assert.ok(lgs.filter((item) => item.subject === 'English').every((item) => item.topic === LGS_ENGLISH_TOPIC));
-  assert.ok(getQuizTopics('8', 'English', 'A2').includes(LGS_ENGLISH_TOPIC));
+  // Stage 31B-3: in Quiz Center the English ones show under their unit ("A2 · LGS · Friendship" …), still under level A2;
+  // the source (and the LGS exam) keeps "A2 · LGS".
+  assert.ok(LGS8_SEEDS.English!.every((seed) => seed.topic === LGS_ENGLISH_TOPIC));
+  const englishTopics = lgs.filter((item) => item.subject === 'English').map((item) => item.topic);
+  assert.ok(englishTopics.every((topic) => topic.startsWith(`${LGS_ENGLISH_TOPIC} · `)), englishTopics.join(', '));
+  for (const topic of englishTopics) assert.ok(getQuizTopics('8', 'English', 'A2').includes(topic), topic);
   // grade 8 English also gets the A1–C1 level questions and texts (like every grade), but not the older advanced samples
   assert.ok(g8.some((item) => item.id.startsWith('8-english-b1-')));
   assert.equal(getQuizTopics('8', 'English', 'general').length, 0);

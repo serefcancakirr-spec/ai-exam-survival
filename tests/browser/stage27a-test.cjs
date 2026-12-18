@@ -75,14 +75,14 @@ async function open(browser, { lang = 'tr', at = '/', viewport = { width: 800, h
     await context.close();
   });
 
-  await check('[tr] grade 8 English: A2 suggested, the "A2 · LGS" topic is there and dialogues keep their line breaks', async () => {
+  await check('[tr] grade 8 English: A2 suggested, the LGS unit topics are there (Stage 31B-3) and dialogues keep their line breaks', async () => {
     const { context, page } = await open(browser, { at: '/quiz-center' });
     await page.selectOption('#quiz-grade', '8');
     await page.selectOption('#quiz-subject', 'English');
     assert((await tid(page, 'button-quiz-level-a2').getAttribute('aria-pressed')) === 'true', 'A2 suggested');
     const topics = await optionValues(page, 'select-quiz-topic');
-    assert(topics.includes('A2 · LGS'), topics.join(', '));
-    await page.selectOption('#quiz-topic', 'A2 · LGS');
+    assert(topics.includes('A2 · LGS · Friendship'), topics.join(', '));
+    await page.selectOption('#quiz-topic', 'A2 · LGS · Friendship');
     await tid(page, 'button-start-quiz').click();
     let found = false;
     for (let i = 0; i < 5 && !found; i += 1) {
