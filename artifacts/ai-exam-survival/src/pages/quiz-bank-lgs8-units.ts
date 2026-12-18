@@ -9,6 +9,7 @@
 // In each question below the FIRST option is the correct one; the bank moves it to a different letter.
 import type { QuizSubject } from './quiz-question-bank';
 import type { Lgs8Seed } from './quiz-bank-lgs8';
+import { TURKISH_UNITS, HISTORY_UNITS, RELIGION_UNITS } from './quiz-bank-lgs8-units-verbal';
 
 type D = Lgs8Seed['difficulty'];
 const q = (topic: string, difficulty: D, prompt: string, options: [string, string, string, string], explanation: string): Lgs8Seed => ({
@@ -665,4 +666,7 @@ const SCIENCE: Lgs8Seed[] = [
 export const LGS8_UNIT_SEEDS: Partial<Record<QuizSubject, Lgs8Seed[]>> = {
   Mathematics: MATHEMATICS,
   Science: SCIENCE,
+  Turkish: TURKISH_UNITS,
+  'Revolution History': HISTORY_UNITS,
+  Religion: RELIGION_UNITS,
 };
