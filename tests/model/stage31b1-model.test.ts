@@ -85,8 +85,9 @@ const similarity = (a: Set<string>, b: Set<string>) => {
   return shared / Math.min(a.size, b.size);
 };
 
-test('no repeated or look-alike question: new prompts differ from Quiz Center, LGS set 1 and each other', () => {
-  const fresh = Object.values(LGS8_UNIT_SEEDS).flat().map((s) => s!.prompt);
+test('no repeated or look-alike question: new Matematik and Fen prompts differ from Quiz Center, LGS set 1 and each other', () => {
+  // Matematik and Fen only (31B-2 checks the verbal subjects with their options, because their short question stems repeat).
+  const fresh = [...LGS8_UNIT_SEEDS.Mathematics!, ...LGS8_UNIT_SEEDS.Science!].map((s) => s.prompt);
   const others = [...Object.values(LGS8_SEEDS).flat().map((s) => s!.prompt), ...LGS_SET_1.map((s) => `${s.passage} ${s.prompt}`)];
   assert.equal(new Set(fresh).size, fresh.length, 'duplicate new prompt');
   for (const prompt of fresh) assert.ok(!others.includes(prompt), prompt.slice(0, 50));
