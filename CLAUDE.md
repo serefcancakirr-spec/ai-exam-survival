@@ -592,8 +592,8 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
 - Stage 31 (teacher: grade 8 should be unit based, both decks and questions; plan 1C 2A 3A 4A): 31A grade 8 unit decks (sample deck
   "Fen Bilimleri – Basınç" approved): built and tested, backup tag `backup/before-stage-31a` (local only); merged into `main` (PR #46), deployed, tested on the tablet and approved by the teacher.
   31B (plan 1A 2A, samples approved): 31B-1 Matematik + Fen built and tested, backup tag `backup/before-stage-31b1` (local only); merged into `main` (PR #47), deployed, tested on the tablet and approved by the teacher.
-  31B-2 Türkçe + İnkılap + Din (1A, samples approved): built and tested, backup tag `backup/before-stage-31b2` (local only); merged into `main` (PR #48), deployed.
-  31B-3 English per unit (1A, samples approved): built and tested, backup tag `backup/before-stage-31b3` (local only).
+  31B-2 Türkçe + İnkılap + Din (1A, samples approved): built and tested, backup tag `backup/before-stage-31b2` (local only); merged into `main` (PR #48), deployed, tested on the tablet and approved.
+  31B-3 English per unit (1A, samples approved): built and tested, backup tag `backup/before-stage-31b3` (local only); merged into `main` (PR #49), deployed, tested on the tablet and approved by the teacher. Stage 31 is done.
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
   saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).
