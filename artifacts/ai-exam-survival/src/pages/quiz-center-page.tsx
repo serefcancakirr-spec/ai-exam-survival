@@ -43,6 +43,8 @@ import { PassageBlock } from './english-passage-view';
 import { QuizPrompt } from './quiz-prompt';
 import { ExamMode } from './exam-mode';
 import { MistakeNotebook } from './mistakes-notebook';
+import { UnitReport } from './unit-report';
+import { hasUnitReport } from './unit-report-model';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 
@@ -1204,6 +1206,16 @@ export default function FunctionalQuizCenterPage() {
     setNotice(nextNotice);
   }
 
+  // Stage 32: "Bu üniteyi çalış" in the unit report chooses that unit (English units are under level A2) and shows the setup.
+  function studyUnit(topic: string) {
+    changeSetup(setup.subject === 'English' ? { level: 'A2', topic } : { topic });
+    window.setTimeout(() => {
+      const select = document.getElementById('quiz-topic');
+      select?.scrollIntoView({ block: 'center' });
+      select?.focus({ preventScroll: true });
+    }, 0);
+  }
+
   function startQuiz() {
     const pool = getQuizQuestionPool(
       setup.grade,
@@ -1410,6 +1422,11 @@ export default function FunctionalQuizCenterPage() {
                 onStart={startQuiz}
                 notice={notice}
               />
+            )}
+
+            {/* Stage 32: grade 8 unit report, shown with the quiz setup (read only) */}
+            {!examActive && !notebookActive && !activeQuestions && !latestAttempt && hasUnitReport(setup.grade, setup.subject) && (
+              <UnitReport subject={setup.subject} attempts={attempts} onStudy={studyUnit} />
             )}
 
             {/* Stage 29A: wrong-answer notebook, shown with the quiz setup (not during a quiz or an exam) */}
