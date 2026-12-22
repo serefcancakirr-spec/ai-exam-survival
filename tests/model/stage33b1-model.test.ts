@@ -136,5 +136,5 @@ test('never "MEB onaylı" or "ÖSYM"; the card shows grade 9 only for subjects w
   for (const subject of ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Literature', 'Religion', 'English'] as QuizSubject[]) {
     assert.ok(maarifThemes('9', subject).length > 0, subject);
   }
-  assert.deepEqual(maarifThemes('10', 'Mathematics'), [], 'grades 10 and 11 come in 33B-2 and 33B-3');
+  assert.deepEqual(maarifThemes('11', 'Mathematics'), [], 'grade 11 comes in 33B-3');
 });

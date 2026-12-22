@@ -3,6 +3,7 @@
 // The theme of a question is found from its outcome code (the same themes as the Quiz Center MEB questions).
 // Also the "Ortak yazılı provası": 7 questions, 40 minutes, 100 points, like the ODSGM exams. Nothing here is saved.
 import { MEB9_THEMES } from './quiz-bank-meb9';
+import { MEB10_THEMES } from './quiz-bank-meb10';
 import { FEL_DKAB_THEMES } from './quiz-bank-felsefe-din';
 import { ENGLISH_GRADE_THEMES } from './flashcards-grade-english';
 import type { QuizSubject } from './quiz-question-bank';
@@ -16,6 +17,16 @@ import { GEOGRAPHY9_OPEN } from './exam-prep-grade9-geography';
 import { LITERATURE9_OPEN } from './exam-prep-grade9-literature';
 import { RELIGION9_OPEN } from './exam-prep-grade9-religion';
 import { ENGLISH9_OPEN } from './exam-prep-grade9-english';
+import { MATH10_OPEN } from './exam-prep-grade10-math';
+import { PHYSICS10_OPEN } from './exam-prep-grade10-physics';
+import { CHEMISTRY10_OPEN } from './exam-prep-grade10-chemistry';
+import { BIOLOGY10_OPEN } from './exam-prep-grade10-biology';
+import { HISTORY10_OPEN } from './exam-prep-grade10-history';
+import { GEOGRAPHY10_OPEN } from './exam-prep-grade10-geography';
+import { LITERATURE10_OPEN } from './exam-prep-grade10-literature';
+import { PHILOSOPHY10_OPEN } from './exam-prep-grade10-philosophy';
+import { RELIGION10_OPEN } from './exam-prep-grade10-religion';
+import { ENGLISH10_OPEN } from './exam-prep-grade10-english';
 
 export type MaarifSeed = {
   /** Learning outcome code, e.g. "MAT.9.1.3" (TDE: the skill code, e.g. "TDE2.2"; English: empty). */
@@ -29,7 +40,7 @@ export type MaarifSeed = {
 };
 
 export type MaarifGrade = '9' | '10' | '11';
-export const MAARIF_PREP_GRADES: readonly MaarifGrade[] = ['9'];
+export const MAARIF_PREP_GRADES: readonly MaarifGrade[] = ['9', '10'];
 
 const SEEDS: Record<MaarifGrade, [QuizSubject, string, MaarifSeed[]][]> = {
   '9': [
@@ -43,14 +54,26 @@ const SEEDS: Record<MaarifGrade, [QuizSubject, string, MaarifSeed[]][]> = {
     ['Religion', 'religion', RELIGION9_OPEN],
     ['English', 'english', ENGLISH9_OPEN],
   ],
-  '10': [],
+  '10': [
+    ['Literature', 'literature', LITERATURE10_OPEN],
+    ['Mathematics', 'mathematics', MATH10_OPEN],
+    ['Physics', 'physics', PHYSICS10_OPEN],
+    ['Chemistry', 'chemistry', CHEMISTRY10_OPEN],
+    ['Biology', 'biology', BIOLOGY10_OPEN],
+    ['History', 'history', HISTORY10_OPEN],
+    ['Geography', 'geography', GEOGRAPHY10_OPEN],
+    ['Philosophy', 'philosophy', PHILOSOPHY10_OPEN],
+    ['Religion', 'religion', RELIGION10_OPEN],
+    ['English', 'english', ENGLISH10_OPEN],
+  ],
   '11': [],
 };
 
-/** The Quiz Center theme of an outcome code such as "MAT.9.1.3" or "DKAB.9.2.4". */
+/** The Quiz Center theme of an outcome code such as "MAT.9.1.3", "FİZ.10.2.4" or "DKAB.9.2.4". */
 export function themeOfOutcome(code: string): string | undefined {
   const [prefix, grade, unit] = code.split('.');
-  return MEB9_THEMES[prefix]?.[`${grade}.${unit}`] ?? FEL_DKAB_THEMES[prefix]?.[`${grade}.${unit}`];
+  const key = `${grade}.${unit}`;
+  return MEB9_THEMES[prefix]?.[key] ?? MEB10_THEMES[prefix]?.[key] ?? FEL_DKAB_THEMES[prefix]?.[key];
 }
 
 export const OPEN_QUESTIONS_MAARIF: OpenQuestion[] = (Object.keys(SEEDS) as MaarifGrade[]).flatMap((grade) =>
