@@ -1,7 +1,9 @@
 // Stage 33A: open-ended "yazılı" practice questions for grade 8 (written for the app, in the style of MEB's ülke geneli ortak yazılı
 // booklets: a short context, an open-ended or short-answer question with its points, a model answer and a scoring key).
 // The student checks their own answer against the key; nothing is saved. Topics = the grade 8 Quiz Center units.
-import { getQuizQuestionPool, type QuizQuestion, type QuizSubject } from './quiz-question-bank';
+import { getQuizQuestionPool, type QuizGrade, type QuizQuestion, type QuizSubject } from './quiz-question-bank';
+import { SUGGESTED_LEVEL } from './quiz-bank-english';
+import { OPEN_QUESTIONS_MAARIF } from './exam-prep-maarif';
 import { ENGLISH_OPEN } from './exam-prep-grade8-english';
 import { HISTORY_OPEN } from './exam-prep-grade8-history';
 import { MATH_OPEN } from './exam-prep-grade8-math';
@@ -13,6 +15,8 @@ export type RubricItem = readonly [text: string, points: number];
 
 export type OpenQuestion = {
   id: string;
+  /** Stage 33B: grade 9–11 questions say their grade; grade 8 questions have none. */
+  grade?: string;
   subject: QuizSubject;
   topic: string;
   /** Context (may contain line breaks); empty when the question needs none. */
@@ -21,9 +25,11 @@ export type OpenQuestion = {
   /** Model answer / solution shown after the student's own attempt. */
   answer: string;
   rubric: readonly RubricItem[];
+  /** Stage 33B: learning outcome code shown under the question (grades 9–11). */
+  outcome?: string;
 };
 
-export type OpenSeed = Omit<OpenQuestion, 'id' | 'subject'>;
+export type OpenSeed = Omit<OpenQuestion, 'id' | 'subject' | 'grade' | 'outcome'>;
 
 const BY_SUBJECT: [QuizSubject, string, OpenSeed[]][] = [
   ['Turkish', 'turkish', TURKISH_OPEN],
@@ -40,14 +46,19 @@ export const OPEN_QUESTIONS_8: OpenQuestion[] = BY_SUBJECT.flatMap(([subject, sl
 
 export const pointsOf = (q: OpenQuestion) => q.rubric.reduce((sum, [, p]) => sum + p, 0);
 
-export function openQuestionsFor(subject: QuizSubject, topics: readonly string[]): OpenQuestion[] {
+export function openQuestionsFor(subject: QuizSubject, topics: readonly string[], grade = '8'): OpenQuestion[] {
   const chosen = new Set(topics);
-  return OPEN_QUESTIONS_8.filter((q) => q.subject === subject && chosen.has(q.topic));
+  const all = grade === '8' ? OPEN_QUESTIONS_8 : OPEN_QUESTIONS_MAARIF.filter((q) => q.grade === grade);
+  return all.filter((q) => q.subject === subject && chosen.has(q.topic));
 }
 
 /** Test provası: the chosen units' Quiz Center questions taken in turn (one unit → 10 questions, more units → 20). */
-export function prepTestQuestions(subject: QuizSubject, topics: readonly string[]): QuizQuestion[] {
-  const pools = topics.map((topic) => getQuizQuestionPool('8', subject, topic, 'medium'));
+export function prepTestQuestions(subject: QuizSubject, topics: readonly string[], grade: QuizGrade = '8'): QuizQuestion[] {
+  // Stage 33B: English in grades 9–11 has no Quiz Center questions per program theme; the test uses the grade's suggested level.
+  const level = grade !== '8' && subject === 'English' ? SUGGESTED_LEVEL[grade] : null;
+  const pools = level
+    ? [`${level} · Grammar`, `${level} · Vocabulary`].map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium', level))
+    : topics.map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium'));
   const count = topics.length > 1 ? 20 : 10;
   const out: QuizQuestion[] = [];
   for (let i = 0; out.length < count && pools.some((pool) => i < pool.length); i += 1) {

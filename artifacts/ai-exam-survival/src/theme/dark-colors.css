@@ -63,6 +63,7 @@
 :root.theme-dark .bg-\[\#fdf6f5\] { background-color: #18282a; }
 :root.theme-dark .bg-\[\#fef7f7\] { background-color: #18292a; }
 :root.theme-dark .bg-\[\#fff8f1\] { background-color: #2e2317; }
+:root.theme-dark .bg-\[\#fffaf5\] { background-color: #18292b; }
 :root.theme-dark .bg-\[\#ffffff\] { background-color: #1f292a; }
 :root.theme-dark .bg-\[\#ffffff\]\/95 { background-color: color-mix(in oklab, #1f292a 95%, transparent); }
 :root.theme-dark .bg-gray-50 { background-color: #1d2829; }
@@ -116,6 +117,7 @@
 :root.theme-dark .border-\[\#f0c1a5\] { border-color: #45342a; }
 :root.theme-dark .border-\[\#f0ccb7\] { border-color: #47362c; }
 :root.theme-dark .border-\[\#f1d6c7\] { border-color: #49372d; }
+:root.theme-dark .border-\[\#f1d9c6\] { border-color: #48382c; }
 :root.theme-dark .border-\[\#f4d3bf\] { border-color: #48372d; }
 :root.theme-dark .border-l-\[\#2a7f7a\] { border-left-color: #026863; }
 :root.theme-dark .border-white { border-color: #424242; }
@@ -212,6 +214,7 @@
 :root.theme-dark .text-\[\#824521\] { color: #e3a788; }
 :root.theme-dark .text-\[\#865454\] { color: #d1a1a0; }
 :root.theme-dark .text-\[\#885a5a\] { color: #cba09f; }
+:root.theme-dark .text-\[\#8a4520\] { color: #e5a383; }
 :root.theme-dark .text-\[\#8a4822\] { color: #e2a382; }
 :root.theme-dark .text-\[\#8a4a2a\] { color: #e0a386; }
 :root.theme-dark .text-\[\#8f5252\] { color: #d79d9b; }

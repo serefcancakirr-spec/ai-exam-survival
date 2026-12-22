@@ -212,6 +212,7 @@ body { word-spacing: .05em; }
   .prep-print-sheet .pp-key h2 { font-size: 13pt; margin: 0 0 8pt; }
   .prep-print-sheet .pp-key > ol > li { margin-bottom: 8pt; break-inside: avoid; page-break-inside: avoid; }
   .prep-print-sheet .pp-answer { white-space: pre-line; margin: 0 0 2pt; }
+  .prep-print-sheet .pp-outcome { margin: 1pt 0 0; font-size: 8.5pt; }
   .prep-print-sheet .pp-key ul { margin: 0; padding-left: 14pt; font-size: 10pt; }
   .prep-print-sheet .pp-note { margin-top: 10pt; font-size: 8.5pt; color: #333; }
 }
