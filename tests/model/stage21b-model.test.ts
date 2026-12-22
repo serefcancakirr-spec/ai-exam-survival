@@ -123,7 +123,9 @@ test('in a quiz, the questions of one text stay together and in order', () => {
       assert.equal(passageIdOfQuestion(pool[0].id), `${level.toLowerCase()}-${skill === 'Reading' ? 'read' : 'listen'}-2`, 'medium text first');
     }
   }
-  assert.deepEqual(getQuizTopics('9', 'English', 'A2').slice(2), ['A2 · Reading', 'A2 · Listening']);
+  // Stage 35A: in grade 9 the 8 theme topics come first under A2.
+  assert.deepEqual(getQuizTopics('9', 'English', 'A2').slice(10), ['A2 · Reading', 'A2 · Listening']);
+  assert.deepEqual(getQuizTopics('10', 'English', 'A2').slice(2), ['A2 · Reading', 'A2 · Listening']);
   assert.equal(topicName('A2 · Listening', 'tr'), 'A2 · Dinleme');
   assert.equal(topicName('C1 · Reading', 'tr'), 'C1 · Okuma');
 });
