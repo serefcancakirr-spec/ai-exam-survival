@@ -625,7 +625,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   31B-3 English per unit (1A, samples approved): built and tested, backup tag `backup/before-stage-31b3` (local only); merged into `main` (PR #49), deployed, tested on the tablet and approved by the teacher. Stage 31 is done.
 - Stage 32 ("Ünite karnem", grade 8 unit report; plan 1A 2A, samples approved): built and tested, backup tag `backup/before-stage-32` (local only); merged into `main` (PR #50), deployed, tested on the tablet and approved by the teacher ("Çalışıyor").
 - Stage 33 ("Sınav dönemi"; teacher: grade 8 exam prep, grades 9–11 Maarif; plan 1A 2B 3B 4A): 33A grade 8 (samples approved, 1B = 3 open-ended
-  questions per unit, plus printing): built and tested, backup tag `backup/before-stage-33a` (local only). Next, order chosen by the teacher (3A):
+  questions per unit, plus printing): built and tested, backup tag `backup/before-stage-33a` (local only); merged into `main` (PR #51), deployed. Next, order chosen by the teacher (3A):
   Stage 34 exam dates from a photo → study plan (1A = on-device OCR with Tesseract, photo never leaves the device, check screen before saving;
   2A = add to Exam Calendar and build the Study Planner plan, ask before replacing a plan; plan and samples first), then 33B grades 9–11
   Maarif open-ended questions in the ODSGM ortak yazılı format (plan and samples first).
