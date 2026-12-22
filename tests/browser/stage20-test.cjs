@@ -20,7 +20,7 @@ const assert = (c, m) => {
   if (!c) throw new Error(m);
 };
 const VIEWPORTS = { phone: { width: 390, height: 844 }, 'tablet portrait': { width: 800, height: 1280 }, 'tablet landscape': { width: 1280, height: 800 } };
-const PAGES = ['/', '/study-planner', '/quiz-center', '/smart-flashcards', '/exam-calendar', '/ai-study-coach', '/progress-tracker', '/about', '/not-a-page'];
+const PAGES = ['/', '/study-planner', '/quiz-center', '/smart-flashcards', '/exam-calendar', '/ai-study-coach', '/progress-tracker', '/about', '/dictionary', '/not-a-page'];
 const fullData = () => Object.entries(F.realisticRaw()).map(([k, v]) => [F.KEYS[k], v]);
 
 async function open(browser, { viewport = VIEWPORTS['tablet portrait'], lang = 'tr', items = fullData(), path = '/' } = {}) {

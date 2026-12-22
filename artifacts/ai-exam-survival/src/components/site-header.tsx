@@ -17,6 +17,7 @@ const desktopLinks = [
   { id: 'study-planner', label: 'nav.studyPlanner', href: '/study-planner' },
   { id: 'quiz-center', label: 'nav.quizCenter', href: '/quiz-center' },
   { id: 'smart-flashcards', label: 'nav.flashcardsShort', href: '/smart-flashcards' },
+  { id: 'dictionary', label: 'nav.dictionary', href: '/dictionary' },
 ] satisfies Array<{ id: string; label: MessageKey; href: string }>;
 
 const toolLinks = [
@@ -26,6 +27,7 @@ const toolLinks = [
   { id: 'ai-study-coach', label: 'nav.aiStudyCoach', href: '/ai-study-coach' },
   { id: 'progress-tracker', label: 'nav.progressTracker', href: '/progress-tracker' },
   { id: 'exam-calendar', label: 'nav.examCalendar', href: '/exam-calendar' },
+  { id: 'dictionary', label: 'nav.dictionary', href: '/dictionary' },
 ] satisfies Array<{ id: string; label: MessageKey; href: string }>;
 
 export default function SiteHeader() {
@@ -68,7 +70,8 @@ export default function SiteHeader() {
             <Link
               key={item.id}
               href={item.href}
-              className="whitespace-nowrap text-[13px] font-semibold text-[#586871] transition-colors hover:text-[#26726d]"
+              // Stage 35B: "Sözlük" fits in the top bar only on wide screens (xl); narrower screens reach it from the menu and the home page.
+              className={`${item.id === 'dictionary' ? 'hidden xl:inline' : ''} whitespace-nowrap text-[13px] font-semibold text-[#586871] transition-colors hover:text-[#26726d]`}
               data-testid={`link-nav-${item.id}`}
             >
               {t(item.label)}
