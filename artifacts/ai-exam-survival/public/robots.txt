@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://aiexamsurvival.com.tr/sitemap.xml
