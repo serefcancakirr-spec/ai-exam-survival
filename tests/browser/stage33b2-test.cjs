@@ -48,7 +48,7 @@ const paperPoints = async (page) =>
 (async () => {
   const browser = await chromium.launch();
 
-  await check('[tr] grade 10: the card shows the Maarif themes of every subject (Felsefe 9, Matematik 7, Biyoloji 2, İngilizce 8 …); grade 11 not yet; viewing writes nothing', async () => {
+  await check('[tr] grade 10: the card shows the Maarif themes of every subject (Felsefe 9, Matematik 7, Biyoloji 2, İngilizce 8 …); grade 12 none; viewing writes nothing', async () => {
     const { context, page } = await open(browser);
     const before = await snapshot(page);
     await pick(page, '10', 'Philosophy');
@@ -67,9 +67,9 @@ const paperPoints = async (page) =>
       assert((await chips.count()) === n, `${subject}: ${await chips.count()}`);
       assert((await chips.first().innerText()).includes(first), `${subject} first theme: ${await chips.first().innerText()}`);
     }
-    await pick(page, '11', 'Physics');
+    await pick(page, '12', 'Physics');
     await page.waitForTimeout(200);
-    assert((await tid(page, 'exam-prep').count()) === 0, 'grade 11');
+    assert((await tid(page, 'exam-prep').count()) === 0, 'grade 12');
     assert((await snapshot(page)) === before, 'localStorage changed');
     await context.close();
   });

@@ -4,6 +4,7 @@
 // Also the "Ortak yazılı provası": 7 questions, 40 minutes, 100 points, like the ODSGM exams. Nothing here is saved.
 import { MEB9_THEMES } from './quiz-bank-meb9';
 import { MEB10_THEMES } from './quiz-bank-meb10';
+import { MEB11_THEMES } from './quiz-bank-meb11';
 import { FEL_DKAB_THEMES } from './quiz-bank-felsefe-din';
 import { ENGLISH_GRADE_THEMES } from './flashcards-grade-english';
 import type { QuizSubject } from './quiz-question-bank';
@@ -27,6 +28,15 @@ import { LITERATURE10_OPEN } from './exam-prep-grade10-literature';
 import { PHILOSOPHY10_OPEN } from './exam-prep-grade10-philosophy';
 import { RELIGION10_OPEN } from './exam-prep-grade10-religion';
 import { ENGLISH10_OPEN } from './exam-prep-grade10-english';
+import { MATH11_OPEN } from './exam-prep-grade11-math';
+import { PHYSICS11_OPEN } from './exam-prep-grade11-physics';
+import { CHEMISTRY11_OPEN } from './exam-prep-grade11-chemistry';
+import { BIOLOGY11_OPEN } from './exam-prep-grade11-biology';
+import { HISTORY11_OPEN } from './exam-prep-grade11-history';
+import { GEOGRAPHY11_OPEN } from './exam-prep-grade11-geography';
+import { LITERATURE11_OPEN } from './exam-prep-grade11-literature';
+import { PHILOSOPHY11_OPEN } from './exam-prep-grade11-philosophy';
+import { RELIGION11_OPEN } from './exam-prep-grade11-religion';
 
 export type MaarifSeed = {
   /** Learning outcome code, e.g. "MAT.9.1.3" (TDE: the skill code, e.g. "TDE2.2"; English: empty). */
@@ -40,7 +50,7 @@ export type MaarifSeed = {
 };
 
 export type MaarifGrade = '9' | '10' | '11';
-export const MAARIF_PREP_GRADES: readonly MaarifGrade[] = ['9', '10'];
+export const MAARIF_PREP_GRADES: readonly MaarifGrade[] = ['9', '10', '11'];
 
 const SEEDS: Record<MaarifGrade, [QuizSubject, string, MaarifSeed[]][]> = {
   '9': [
@@ -66,14 +76,25 @@ const SEEDS: Record<MaarifGrade, [QuizSubject, string, MaarifSeed[]][]> = {
     ['Religion', 'religion', RELIGION10_OPEN],
     ['English', 'english', ENGLISH10_OPEN],
   ],
-  '11': [],
+  // Grade 11 has no English: English 11 is not in the ODSGM ortak yazılı.
+  '11': [
+    ['Literature', 'literature', LITERATURE11_OPEN],
+    ['Mathematics', 'mathematics', MATH11_OPEN],
+    ['Physics', 'physics', PHYSICS11_OPEN],
+    ['Chemistry', 'chemistry', CHEMISTRY11_OPEN],
+    ['Biology', 'biology', BIOLOGY11_OPEN],
+    ['History', 'history', HISTORY11_OPEN],
+    ['Geography', 'geography', GEOGRAPHY11_OPEN],
+    ['Philosophy', 'philosophy', PHILOSOPHY11_OPEN],
+    ['Religion', 'religion', RELIGION11_OPEN],
+  ],
 };
 
 /** The Quiz Center theme of an outcome code such as "MAT.9.1.3", "FİZ.10.2.4" or "DKAB.9.2.4". */
 export function themeOfOutcome(code: string): string | undefined {
   const [prefix, grade, unit] = code.split('.');
   const key = `${grade}.${unit}`;
-  return MEB9_THEMES[prefix]?.[key] ?? MEB10_THEMES[prefix]?.[key] ?? FEL_DKAB_THEMES[prefix]?.[key];
+  return MEB9_THEMES[prefix]?.[key] ?? MEB10_THEMES[prefix]?.[key] ?? MEB11_THEMES[prefix]?.[key] ?? FEL_DKAB_THEMES[prefix]?.[key];
 }
 
 export const OPEN_QUESTIONS_MAARIF: OpenQuestion[] = (Object.keys(SEEDS) as MaarifGrade[]).flatMap((grade) =>

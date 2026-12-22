@@ -122,11 +122,10 @@ test('ortak yazılı provası and test provası work for grade 10', () => {
   assert.ok(e.every((q) => q.grade === '10' && /^B1 · (Grammar|Vocabulary)$/.test(q.topic)));
 });
 
-test('never "MEB onaylı"; nothing written to storage; grade 11 still has no open questions', () => {
+test('never "MEB onaylı"; nothing written to storage', () => {
   for (const f of readdirSync(PAGES).filter((name) => /^exam-prep-grade10-/.test(name))) {
     const text = readFileSync(join(PAGES, f), 'utf8');
     assert.ok(!/onaylı/i.test(text), f);
     assert.ok(!/localStorage/.test(text), f);
   }
-  assert.equal(OPEN_QUESTIONS_MAARIF.filter((q) => q.grade === '11').length, 0);
 });
