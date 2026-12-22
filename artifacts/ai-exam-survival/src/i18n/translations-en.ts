@@ -27,6 +27,9 @@ export const EN = {
   'nav.examCalendar': 'Exam Calendar',
   'nav.moreTools': 'More tools',
   'nav.exploreTools': 'Explore the tools',
+  'title.notFound': 'Page not found',
+  'backup.keptNote': 'This browser keeps your saved data even when the device runs low on space. A backup now and then is still a good idea.',
+  'backup.notKeptNote': 'This browser may delete your saved data when the device runs low on space (Safari also after 7 days without a visit). We suggest making a backup regularly.',
   'nav.browseAll': 'Browse all tools',
 
   // ---------- homepage ----------

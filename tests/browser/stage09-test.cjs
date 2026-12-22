@@ -86,7 +86,7 @@ const storage = (page) => page.evaluate(() => Object.fromEntries(Object.keys(loc
     const { context, page } = await open(browser);
     assert((await page.title()) === 'AI Exam Survival', `title: ${await page.title()}`);
     const desc = await page.getAttribute('meta[name="description"]', 'content');
-    assert(desc && desc.includes('grades 9–12'), `description: ${desc}`);
+    assert(desc && desc.includes('8–12. sınıflar'), `description: ${desc}`);
     const icon = await page.getAttribute('link[rel="icon"]', 'href');
     assert(icon === `${PREFIX}/favicon.svg`, `icon href: ${icon}`);
     const r = await page.request.get(ORIGIN + icon);

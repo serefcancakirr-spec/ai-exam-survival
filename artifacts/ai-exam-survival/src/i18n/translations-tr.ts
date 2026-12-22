@@ -29,6 +29,9 @@ export const TR: Record<MessageKey, string> = {
   'nav.examCalendar': 'Sınav Takvimi',
   'nav.moreTools': 'Diğer araçlar',
   'nav.exploreTools': 'Araçları keşfet',
+  'title.notFound': 'Sayfa bulunamadı',
+  'backup.keptNote': 'Bu tarayıcı, cihazda yer azalsa da kayıtlarını koruyor. Yine de ara sıra yedek almanı öneririz.',
+  'backup.notKeptNote': 'Bu tarayıcı, cihazda yer azalınca kayıtlarını silebilir (Safari 7 gün girilmeyince de). Düzenli olarak yedek almanı öneririz.',
   'nav.browseAll': 'Tüm araçlara göz at',
 
   // ---------- ana sayfa ----------

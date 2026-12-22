@@ -1,9 +1,10 @@
 // Stage 29B: "Kayıtlarım" panel on About (back up to a file, restore from a file) and a small backup link on Progress Tracker.
 // The file is made and read only on this device; nothing is sent anywhere. Restoring asks first and replaces this app's data.
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { Link } from 'wouter';
 import { useI18n } from '@/i18n/i18n';
+import { keepStatus, type KeepStatus } from '@/storage/persist';
 import { backupFileName, hasData, makeBackup, parseBackup, restoreBackup, summarize, type Backup } from './backup-model';
 
 const primary =
@@ -181,6 +182,17 @@ export function BackupPanel() {
 export function BackupLink() {
   const { t } = useI18n();
   const [save, setSave] = useState<SaveState>({ kind: 'idle' });
+  // Stage 36A (2B): does this browser keep the saved data when space runs low? Only read, nothing written.
+  const [keep, setKeep] = useState<KeepStatus>('unknown');
+  useEffect(() => {
+    let alive = true;
+    void keepStatus(typeof navigator === 'undefined' ? undefined : navigator.storage).then((status) => {
+      if (alive) setKeep(status);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   return (
     <section className="rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-5" data-testid="progress-backup">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -190,6 +202,11 @@ export function BackupLink() {
         </button>
       </div>
       <SaveMessage state={save} />
+      {keep !== 'unknown' && (
+        <p className="mt-2 text-[12px] leading-relaxed text-[#4d5b61]" data-testid={keep === 'kept' ? 'progress-storage-kept' : 'progress-storage-not-kept'}>
+          {t(keep === 'kept' ? 'backup.keptNote' : 'backup.notKeptNote')}
+        </p>
+      )}
       <p className="mt-2 text-[12px] text-[#586871]">
         {t('backup.progressRestore')}{' '}
         <Link href="/about" className="font-bold text-[#26726d] underline-offset-2 hover:underline" data-testid="link-progress-backup-about">

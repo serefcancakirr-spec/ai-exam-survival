@@ -216,3 +216,13 @@ body { word-spacing: .05em; }
   .prep-print-sheet .pp-key ul { margin: 0; padding-left: 14pt; font-size: 10pt; }
   .prep-print-sheet .pp-note { margin-top: 10pt; font-size: 8.5pt; color: #333; }
 }
+
+/* Stage 36A (teacher chose 1B): pinch zoom is allowed again; iPhone and iPad zoom in by themselves when a text box with
+   text smaller than 16px is tapped, so on those devices only, text boxes and lists use 16px. Other devices look the same. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

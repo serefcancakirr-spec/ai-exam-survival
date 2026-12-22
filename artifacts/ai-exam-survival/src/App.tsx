@@ -7,6 +7,8 @@ import NotFound from '@/pages/not-found';
 import AboutPage, { FooterAboutLink } from '@/pages/about-page';
 import DictionaryPage from '@/pages/dictionary-page';
 import { FocusModeProvider } from '@/focus/focus-mode';
+import { PageTitle } from '@/seo/page-title-ui';
+import { StorageKeeper } from '@/storage/persist-ui';
 import { MentiChat } from '@/components/menti-chat';
 import { InstallAppButton, UpdateNotice } from '@/pwa/pwa-ui';
 import { GuideButton, UsageGuide } from '@/guide/usage-guide';
@@ -347,6 +349,8 @@ function App() {
           <MentiChat />
           <UpdateNotice />
           <UsageGuide />
+          <PageTitle />
+          <StorageKeeper />
           <VisitTracker />
           </FocusModeProvider>
         </WouterRouter>

@@ -8,14 +8,14 @@ import type { Plugin } from 'vite';
 
 const ROOT = import.meta.dirname;
 
-/** Files under public/ to keep offline (recordings are saved when first played, robots.txt is not needed). */
+/** Files under public/ to keep offline (recordings are saved when first played; robots.txt, sitemap.xml and the share picture are not needed). */
 function publicFiles(dir: string, base = ''): string[] {
   const out: string[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const rel = base ? `${base}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
       if (rel !== 'audio') out.push(...publicFiles(path.join(dir, entry.name), rel));
-    } else if (rel !== 'robots.txt') {
+    } else if (!['robots.txt', 'sitemap.xml', 'og-image.png'].includes(rel)) {
       out.push(rel);
     }
   }
