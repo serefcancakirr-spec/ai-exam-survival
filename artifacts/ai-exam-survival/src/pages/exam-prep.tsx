@@ -3,8 +3,9 @@
 // - "Açık uçlu yazılı provası": open-ended questions one at a time; the student writes an answer (kept only on screen), opens the model
 //   answer and ticks the scoring key items their answer has. Nothing of the open-ended round is saved.
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'wouter';
-import { CheckSquare, FileText, ListChecks, PenLine, Square } from 'lucide-react';
+import { CheckSquare, FileText, ListChecks, PenLine, Printer, Square } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import { topicName } from '@/i18n/content';
 import type { QuizSubject } from './quiz-question-bank';
@@ -37,6 +38,7 @@ export function ExamPrep({
   const units = useMemo(() => unitsOf(subject), [subject]);
   const [chosen, setChosen] = useState<string[]>([]);
   const [round, setRound] = useState<Round | null>(null);
+  const [withKey, setWithKey] = useState(false);
 
   useEffect(() => setChosen([]), [subject]);
   useEffect(() => onActiveChange(round !== null), [round, onActiveChange]);
@@ -115,11 +117,83 @@ export function ExamPrep({
           </div>
         </div>
       )}
+      {open.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4" data-testid="exam-prep-print">
+          <div className="min-w-0 flex-1 basis-60">
+            <p className="flex items-center gap-2 text-[14px] font-bold text-[#1f4b4c]"><Printer size={16} aria-hidden="true" /> {t('prep.printBox')}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]">{t('prep.printText')}</p>
+            <label className="mt-2 flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#1f4b4c]">
+              <input type="checkbox" className="h-4 w-4 accent-[#2b807a]" checked={withKey} onChange={() => setWithKey((on) => !on)} data-testid="prep-print-key" />
+              {t('prep.printKey')}
+            </label>
+          </div>
+          <button type="button" className={secondary} onClick={printSheet} data-testid="button-prep-print">
+            <Printer size={16} aria-hidden="true" /> {t('prep.print')}
+          </button>
+          {createPortal(<PrintSheet subject={subject} units={ordered} questions={open} withKey={withKey} />, document.body)}
+        </div>
+      )}
       <p className="mt-3 text-[12px] leading-relaxed text-[#586871]">
         {t('prep.more')}{' '}
         <Link href="/flashcards" className="font-bold text-[#26726d] underline underline-offset-2" data-testid="link-prep-decks">{t('prep.decks')}</Link>
       </p>
     </section>
+  );
+}
+
+/** Shows only the print sheet while the browser prints (class on <html>, removed after printing). */
+function printSheet() {
+  const root = document.documentElement;
+  root.classList.add('prep-printing');
+  const done = () => root.classList.remove('prep-printing');
+  window.addEventListener('afterprint', done, { once: true });
+  window.print();
+  window.setTimeout(done, 1000);
+}
+
+function PrintSheet({ subject, units, questions, withKey }: { subject: QuizSubject; units: string[]; questions: OpenQuestion[]; withKey: boolean }) {
+  const { t, lang, subject: subjectName } = useI18n();
+  const total = questions.reduce((s, q) => s + pointsOf(q), 0);
+  return (
+    <div id="prep-print-sheet" className="prep-print-sheet" aria-hidden="true" data-testid="exam-prep-sheet">
+      <header className="pp-head">
+        <h1>{t('prep.sheetTitle', { subject: subjectName(subject) })}</h1>
+        <div className="pp-fields">
+          <span>{t('prep.sheetName')} <i /></span>
+          <span>{t('prep.sheetClass')} <i /></span>
+          <span>{t('prep.sheetDate')} <i /></span>
+        </div>
+        <p>{t('prep.sheetUnits', { units: units.map((u) => topicName(u, lang)).join(', ') })}</p>
+        <p data-testid="exam-prep-sheet-total">{t('prep.sheetTotal', { count: questions.length, points: total })}</p>
+      </header>
+      <ol className="pp-questions">
+        {questions.map((q) => (
+          <li key={q.id} className="pp-question" data-testid="exam-prep-sheet-question">
+            {q.context && <p className="pp-context">{q.context}</p>}
+            <p className="pp-prompt">{q.prompt} <b>({t('prep.max', { points: pointsOf(q) })})</b></p>
+            <div className={pointsOf(q) > 10 ? 'pp-space pp-space-lg' : 'pp-space'} />
+          </li>
+        ))}
+      </ol>
+      {withKey && (
+        <section className="pp-key" data-testid="exam-prep-sheet-key">
+          <h2>{t('prep.sheetKeyTitle')}</h2>
+          <ol>
+            {questions.map((q) => (
+              <li key={q.id}>
+                <p className="pp-answer">{q.answer}</p>
+                <ul>
+                  {q.rubric.map(([text, points]) => (
+                    <li key={text}>{text} <b>({t('prep.max', { points })})</b></li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <p className="pp-note">{t('prep.sheetNote')}</p>
+    </div>
   );
 }
 
