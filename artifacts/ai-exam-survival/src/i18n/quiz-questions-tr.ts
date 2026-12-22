@@ -15,6 +15,15 @@ export const TOPICS_TR: Record<string, string> = {
   'A2 · Reading': 'A2 · Okuma',
   'A2 · LGS': 'A2 · LGS',
   // Stage 31B-3: grade 8 English units
+  // Stage 35A: grade 9 English themes (names as in the grade 9 decks).
+  'A2 · Grade 9 · School Life': 'A2 · 9. sınıf · Okul Hayatı',
+  'A2 · Grade 9 · Classroom Life': 'A2 · 9. sınıf · Sınıf Hayatı',
+  'A2 · Grade 9 · Personal Life: Physical Appearance & Personality': 'A2 · 9. sınıf · Kişisel Hayat: Dış Görünüş ve Kişilik',
+  'A2 · Grade 9 · Family Life': 'A2 · 9. sınıf · Aile Hayatı',
+  'A2 · Grade 9 · Life in the House & Neighbourhood': 'A2 · 9. sınıf · Ev ve Mahalle Hayatı',
+  'A2 · Grade 9 · Life in the City & Country': 'A2 · 9. sınıf · Şehir ve Kırsal Hayat',
+  'A2 · Grade 9 · Life in the World & Nature': 'A2 · 9. sınıf · Dünya ve Doğa',
+  'A2 · Grade 9 · Life in the Universe & Future': 'A2 · 9. sınıf · Evren ve Gelecek',
   'A2 · LGS · Friendship': 'A2 · LGS · Arkadaşlık',
   'A2 · LGS · Teen Life': 'A2 · LGS · Gençlik Hayatı',
   'A2 · LGS · In the Kitchen': 'A2 · LGS · Mutfakta',

@@ -3,6 +3,7 @@
 // The student checks their own answer against the key; nothing is saved. Topics = the grade 8 Quiz Center units.
 import { getQuizQuestionPool, type QuizGrade, type QuizQuestion, type QuizSubject } from './quiz-question-bank';
 import { SUGGESTED_LEVEL } from './quiz-bank-english';
+import { grade9EnglishTopic } from './quiz-bank-meb9-english-units';
 import { OPEN_QUESTIONS_MAARIF } from './exam-prep-maarif';
 import { ENGLISH_OPEN } from './exam-prep-grade8-english';
 import { HISTORY_OPEN } from './exam-prep-grade8-history';
@@ -54,11 +55,14 @@ export function openQuestionsFor(subject: QuizSubject, topics: readonly string[]
 
 /** Test provası: the chosen units' Quiz Center questions taken in turn (one unit → 10 questions, more units → 20). */
 export function prepTestQuestions(subject: QuizSubject, topics: readonly string[], grade: QuizGrade = '8'): QuizQuestion[] {
-  // Stage 33B: English in grades 9–11 has no Quiz Center questions per program theme; the test uses the grade's suggested level.
-  const level = grade !== '8' && subject === 'English' ? SUGGESTED_LEVEL[grade] : null;
+  // Stage 33B: English in grades 10–11 has no Quiz Center questions per program theme; the test uses the grade's suggested level.
+  // Stage 35A (3A): grade 9 English uses the chosen themes' own Quiz Center questions ("A2 · Grade 9 · <theme>").
+  const level = grade !== '8' && grade !== '9' && subject === 'English' ? SUGGESTED_LEVEL[grade] : null;
   const pools = level
     ? [`${level} · Grammar`, `${level} · Vocabulary`].map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium', level))
-    : topics.map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium'));
+    : grade === '9' && subject === 'English'
+      ? topics.map((topic) => getQuizQuestionPool(grade, subject, grade9EnglishTopic(topic), 'medium', 'A2'))
+      : topics.map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium'));
   const count = topics.length > 1 ? 20 : 10;
   const out: QuizQuestion[] = [];
   for (let i = 0; out.length < count && pools.some((pool) => i < pool.length); i += 1) {

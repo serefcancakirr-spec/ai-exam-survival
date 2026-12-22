@@ -115,12 +115,12 @@ test('ortak yazılı provası: 7 questions, 100 points (10 + 6 × 15 like the OD
   assert.equal(bio.reduce((s, q) => s + pointsOf(q), 0), 100);
 });
 
-test('test provası: Quiz Center questions of the theme; English uses the grade 9 level A2; grade 8 is unchanged', () => {
+test('test provası: Quiz Center questions of the theme; English uses the theme’s own questions (Stage 35A); grade 8 is unchanged', () => {
   const t = prepTestQuestions('Chemistry', ['Çeşitlilik'], '9');
   assert.ok(t.length >= 5 && t.every((q) => q.grade === '9' && q.topic === 'Çeşitlilik'));
   const e = prepTestQuestions('English', ['School Life'], '9');
   assert.equal(e.length, 10);
-  assert.ok(e.every((q) => q.grade === '9' && /^A2 · (Grammar|Vocabulary)$/.test(q.topic)));
+  assert.ok(e.every((q) => q.grade === '9' && q.topic === 'A2 · Grade 9 · School Life'));
   assert.equal(OPEN_QUESTIONS_8.length, 156);
   assert.equal(openQuestionsFor('Mathematics', ['Çarpanlar ve Katlar']).length, 3);
 });

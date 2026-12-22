@@ -155,7 +155,7 @@ const paperPoints = async (page) =>
     const second = await open(browser);
     await pick(second.page, '9', 'English');
     await tid(second.page, 'button-prep-unit-1').click();
-    assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('A2 seviyesinden 10 soruluk'), 'English test text');
+    assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('temaların Quiz Center sorularından 10 soruluk'), 'English test text (Stage 35A: theme questions)');
     await tid(second.page, 'button-prep-test').click();
     await second.page.waitForTimeout(200);
     assert((await second.page.locator('[data-testid^="button-quiz-answer-"]').count()) > 0, 'quiz started');

@@ -39,6 +39,7 @@ import { mebOutcome, usesMeb } from './quiz-bank-meb';
 import { usesLgs } from './quiz-bank-lgs8';
 import { usesYks, yksSource } from './quiz-bank-yks12';
 import { SUGGESTED_LEVEL, englishFocus } from './quiz-bank-english';
+import { grade9EnglishTopic } from './quiz-bank-meb9-english-units';
 import { PassageBlock } from './english-passage-view';
 import { QuizPrompt } from './quiz-prompt';
 import { ExamMode } from './exam-mode';
@@ -1229,7 +1230,12 @@ export default function FunctionalQuizCenterPage() {
     if (!questions.length) return;
     const config: QuizSetup = {
       ...setup,
-      topic: setup.subject === 'English' && setup.grade !== '8' ? ALL_QUIZ_TOPICS : topics.length === 1 ? topics[0] : ALL_QUIZ_TOPICS,
+      // Stage 35A: one grade 9 English theme is saved as its Quiz Center topic ("A2 · Grade 9 · <theme>").
+      topic: topics.length !== 1
+        ? ALL_QUIZ_TOPICS
+        : setup.subject === 'English' && setup.grade === '9'
+          ? grade9EnglishTopic(topics[0])
+          : setup.subject === 'English' && setup.grade !== '8' ? ALL_QUIZ_TOPICS : topics[0],
       questionCount: questions.length as QuizSetup['questionCount'],
       ...(setup.subject === 'English' ? { level: (setup.grade === '8' ? 'A2' : SUGGESTED_LEVEL[setup.grade]) as QuizLevel } : {}),
     };

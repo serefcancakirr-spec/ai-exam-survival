@@ -5,6 +5,7 @@ import { LGS8_SEEDS } from './quiz-bank-lgs8';
 import { LGS8_UNIT_SEEDS } from './quiz-bank-lgs8-units';
 import { LGS8_ENGLISH_UNITS, lgsEnglishUnitTopic } from './quiz-bank-lgs8-units-english';
 import { YKS12_BANK, YDT_LEVEL, isYdtTopic } from './quiz-bank-yks12';
+import { MEB9_ENGLISH_UNITS } from './quiz-bank-meb9-english-units';
 
 // Stage 27A: grade 8 (LGS-style questions only; no shared high-school samples).
 export const QUIZ_GRADES = ['8', '9', '10', '11', '12'] as const;
@@ -374,7 +375,26 @@ const SHARED_AND_MEB_BANK: QuizQuestion[] = QUIZ_SUBJECTS.flatMap(
     }),
 );
 
-export const QUIZ_QUESTION_BANK: QuizQuestion[] = [...SHARED_AND_MEB_BANK, ...ENGLISH_LEVEL_BANK, ...ENGLISH_PASSAGE_BANK, ...YKS12_BANK];
+// Stage 35A: grade 9 English per theme of the MEB English program (10 per theme, topics "A2 · Grade 9 · <theme>", so they
+// show under level A2). Ids "9-english-meb-<n>"; placed before the level questions so the themes come first under A2.
+const ENGLISH9_UNIT_BANK: QuizQuestion[] = MEB9_ENGLISH_UNITS.map((seed, index) => {
+  const answerPosition = (index + Math.floor(index / 4)) % OPTION_IDS.length;
+  const [correct, ...distractors] = seed.options;
+  distractors.splice(answerPosition, 0, correct);
+  return {
+    id: `9-english-meb-${index + 1}`,
+    grade: '9' as QuizGrade,
+    subject: 'English' as QuizSubject,
+    topic: seed.topic,
+    difficulty: seed.difficulty,
+    prompt: seed.prompt,
+    options: distractors.map((text, optionIndex) => ({ id: OPTION_IDS[optionIndex], text })),
+    correctOptionId: OPTION_IDS[answerPosition],
+    explanation: seed.explanation,
+  };
+});
+
+export const QUIZ_QUESTION_BANK: QuizQuestion[] = [...SHARED_AND_MEB_BANK, ...ENGLISH9_UNIT_BANK, ...ENGLISH_LEVEL_BANK, ...ENGLISH_PASSAGE_BANK, ...YKS12_BANK];
 
 export const ALL_QUIZ_TOPICS = '__all_topics__';
 /** English level filter in Quiz Center: a CEFR level, the older general (advanced) English questions, or YDT (grade 12, Stage 30). */
