@@ -1,16 +1,20 @@
-// Stage 33A: "Yazılıya hazırlık" card in Quiz Center (grade 8 only). The student chooses the units of the coming written exam, then
+// Stage 33A: "Yazılıya hazırlık" card in Quiz Center (grade 8; Stage 33B adds grades 9–11 with Maarif themes and the
+// "Ortak yazılı provası": 7 questions, 40 minutes, 100 points like the ODSGM papers; its timer lives in memory only). The student chooses the units of the coming written exam, then
 // - "Test provası": a mixed Quiz Center test from those units (saved like any quiz, so it reaches the unit report and the notebook);
 // - "Açık uçlu yazılı provası": open-ended questions one at a time; the student writes an answer (kept only on screen), opens the model
 //   answer and ticks the scoring key items their answer has. Nothing of the open-ended round is saved.
 import { useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { createPortal } from 'react-dom';
 import { Link } from 'wouter';
-import { CheckSquare, FileText, ListChecks, PenLine, Printer, Square } from 'lucide-react';
+import { CheckSquare, ClipboardList, FileText, ListChecks, PenLine, Printer, Shuffle, Square, Timer } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import { topicName } from '@/i18n/content';
-import type { QuizSubject } from './quiz-question-bank';
+import type { QuizGrade, QuizSubject } from './quiz-question-bank';
+import { SUGGESTED_LEVEL } from './quiz-bank-english';
 import { unitsOf } from './unit-report-model';
 import { openQuestionsFor, pointsOf, prepTestQuestions, type OpenQuestion } from './exam-prep-grade8';
+import { commonPaper, englishThemeTr, maarifThemes, PAPER_MINUTES } from './exam-prep-maarif';
 
 const card =
   'rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]';
@@ -23,29 +27,50 @@ const chip = (on: boolean) =>
     on ? 'border-[#2b807a] bg-[#e5f8f6] text-[#1f4b4c]' : 'border-[#dee8e5] bg-[#fbfdfc] text-[#4d5b61] hover:border-[#a6e1de]'
   }`;
 
-type Round = { questions: OpenQuestion[]; index: number; shown: boolean; ticks: Record<string, boolean[]>; texts: Record<string, string>; done: boolean };
+type Round = {
+  questions: OpenQuestion[];
+  index: number;
+  shown: boolean;
+  ticks: Record<string, boolean[]>;
+  texts: Record<string, string>;
+  done: boolean;
+  /** Ortak yazılı provası: when the 40 minutes end (in memory only). */
+  endsAt?: number;
+};
 
 export function ExamPrep({
+  grade = '8',
   subject,
   onStartTest,
   onActiveChange,
 }: {
+  grade?: QuizGrade;
   subject: QuizSubject;
   onStartTest: (topics: string[], questions: ReturnType<typeof prepTestQuestions>) => void;
   onActiveChange: (active: boolean) => void;
 }) {
   const { t, lang, subject: subjectName } = useI18n();
-  const units = useMemo(() => unitsOf(subject), [subject]);
+  const themed = grade !== '8';
+  const units = useMemo(() => (themed ? maarifThemes(grade, subject) : unitsOf(subject)), [themed, grade, subject]);
   const [chosen, setChosen] = useState<string[]>([]);
   const [round, setRound] = useState<Round | null>(null);
   const [withKey, setWithKey] = useState(false);
+  const [variant, setVariant] = useState(0);
+  const [printPaper, setPrintPaper] = useState(false);
 
-  useEffect(() => setChosen([]), [subject]);
+  useEffect(() => setChosen([]), [subject, grade]);
+  useEffect(() => setVariant(0), [chosen]);
   useEffect(() => onActiveChange(round !== null), [round, onActiveChange]);
 
   const ordered = units.filter((unit) => chosen.includes(unit));
-  const testQuestions = ordered.length ? prepTestQuestions(subject, ordered) : [];
-  const open = openQuestionsFor(subject, ordered);
+  const testQuestions = ordered.length ? prepTestQuestions(subject, ordered, grade) : [];
+  const open = openQuestionsFor(subject, ordered, grade);
+  const paper = themed && open.length ? commonPaper(open, ordered, variant) : [];
+  const unitLabel = (unit: string) => (themed && subject === 'English' && lang === 'tr' ? englishThemeTr(grade, unit) ?? unit : topicName(unit, lang));
+  const printNow = (onlyPaper: boolean) => {
+    flushSync(() => setPrintPaper(onlyPaper));
+    printSheet();
+  };
   const toggle = (unit: string) => setChosen((list) => (list.includes(unit) ? list.filter((u) => u !== unit) : [...list, unit]));
   const slug = subject.toLowerCase().replace(/ /g, '-');
 
@@ -64,10 +89,10 @@ export function ExamPrep({
           </h2>
         </div>
       </div>
-      <p className="mt-3 text-[13px] leading-relaxed text-[#4d5b61]">{t('prep.intro')}</p>
+      <p className="mt-3 text-[13px] leading-relaxed text-[#4d5b61]">{t(themed ? 'prep.introTheme' : 'prep.intro')}</p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-[14px] font-bold text-[#1f4b4c]">{t('prep.units')}</h3>
+        <h3 className="text-[14px] font-bold text-[#1f4b4c]">{t(themed ? 'prep.themes' : 'prep.units')}</h3>
         <div className="flex gap-2">
           <button type="button" className="text-[12px] font-bold text-[#26726d] underline-offset-2 hover:underline" onClick={() => setChosen(units)} data-testid="button-prep-all">
             {t('prep.all')}
@@ -83,19 +108,25 @@ export function ExamPrep({
           return (
             <button key={unit} type="button" className={chip(on)} aria-pressed={on} onClick={() => toggle(unit)} data-testid={`button-prep-unit-${i + 1}`}>
               {on ? <CheckSquare size={15} aria-hidden="true" /> : <Square size={15} aria-hidden="true" />}
-              {topicName(unit, lang)}
+              {unitLabel(unit)}
             </button>
           );
         })}
       </div>
 
       {ordered.length === 0 ? (
-        <p className="mt-4 rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[13px] text-[#4d5b61]" data-testid="exam-prep-pick">{t('prep.pick')}</p>
+        <p className="mt-4 rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[13px] text-[#4d5b61]" data-testid="exam-prep-pick">{t(themed ? 'prep.pickTheme' : 'prep.pick')}</p>
       ) : (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4">
             <p className="flex items-center gap-2 text-[14px] font-bold text-[#1f4b4c]"><ListChecks size={16} aria-hidden="true" /> {t('prep.testTitle')}</p>
-            <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]">{t('prep.testText', { count: testQuestions.length })}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]" data-testid="exam-prep-test-text">
+              {!themed
+                ? t('prep.testText', { count: testQuestions.length })
+                : subject === 'English'
+                  ? t('prep.testTextLevel', { count: testQuestions.length, level: SUGGESTED_LEVEL[grade] })
+                  : t('prep.testTextTheme', { count: testQuestions.length })}
+            </p>
             <button type="button" className={`${primary} mt-3 w-full`} onClick={() => onStartTest(ordered, testQuestions)} data-testid="button-prep-test">
               {t('prep.startTest')}
             </button>
@@ -117,6 +148,38 @@ export function ExamPrep({
           </div>
         </div>
       )}
+      {paper.length > 0 && (
+        <div className="mt-3 rounded-[12px] border border-[#f1d9c6] bg-[#fffaf5] p-4" data-testid="exam-prep-paper">
+          <p className="flex items-center gap-2 text-[14px] font-bold text-[#1f4b4c]"><ClipboardList size={16} aria-hidden="true" /> {t('prep.paperTitle')}</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]" data-testid="exam-prep-paper-text">
+            {t('prep.paperText', { count: paper.length, minutes: PAPER_MINUTES })}
+          </p>
+          <ol className="mt-2 grid gap-1 text-[12px] text-[#1f4b4c]" data-testid="exam-prep-paper-list">
+            {paper.map((q, i) => (
+              <li key={q.id} className="flex flex-wrap justify-between gap-2" data-testid="exam-prep-paper-item">
+                <span className="min-w-0">{i + 1}. {unitLabel(q.topic)}{q.outcome ? ` · ${q.outcome}` : ''}</span>
+                <span className="font-bold">{t('prep.max', { points: pointsOf(q) })}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className={primary}
+              onClick={() => setRound({ questions: paper, index: 0, shown: false, ticks: {}, texts: {}, done: false, endsAt: Date.now() + PAPER_MINUTES * 60_000 })}
+              data-testid="button-prep-paper"
+            >
+              <Timer size={16} aria-hidden="true" /> {t('prep.paperStart')}
+            </button>
+            <button type="button" className={secondary} onClick={() => setVariant((v) => v + 1)} data-testid="button-prep-paper-other">
+              <Shuffle size={16} aria-hidden="true" /> {t('prep.paperOther')}
+            </button>
+            <button type="button" className={secondary} onClick={() => printNow(true)} data-testid="button-prep-paper-print">
+              <Printer size={16} aria-hidden="true" /> {t('prep.paperPrint')}
+            </button>
+          </div>
+        </div>
+      )}
       {open.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-3 rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4" data-testid="exam-prep-print">
           <div className="min-w-0 flex-1 basis-60">
@@ -127,14 +190,24 @@ export function ExamPrep({
               {t('prep.printKey')}
             </label>
           </div>
-          <button type="button" className={secondary} onClick={printSheet} data-testid="button-prep-print">
+          <button type="button" className={secondary} onClick={() => printNow(false)} data-testid="button-prep-print">
             <Printer size={16} aria-hidden="true" /> {t('prep.print')}
           </button>
-          {createPortal(<PrintSheet subject={subject} units={ordered} questions={open} withKey={withKey} />, document.body)}
+          {createPortal(
+            <PrintSheet
+              grade={grade}
+              subject={subject}
+              units={ordered.map(unitLabel)}
+              questions={printPaper && paper.length ? paper : open}
+              paper={printPaper && paper.length > 0}
+              withKey={withKey}
+            />,
+            document.body,
+          )}
         </div>
       )}
       <p className="mt-3 text-[12px] leading-relaxed text-[#586871]">
-        {t('prep.more')}{' '}
+        {t(themed ? 'prep.moreTheme' : 'prep.more')}{' '}
         <Link href="/flashcards" className="font-bold text-[#26726d] underline underline-offset-2" data-testid="link-prep-decks">{t('prep.decks')}</Link>
       </p>
     </section>
@@ -151,19 +224,34 @@ function printSheet() {
   window.setTimeout(done, 1000);
 }
 
-function PrintSheet({ subject, units, questions, withKey }: { subject: QuizSubject; units: string[]; questions: OpenQuestion[]; withKey: boolean }) {
-  const { t, lang, subject: subjectName } = useI18n();
+function PrintSheet({
+  grade,
+  subject,
+  units,
+  questions,
+  paper,
+  withKey,
+}: {
+  grade: string;
+  subject: QuizSubject;
+  units: string[];
+  questions: OpenQuestion[];
+  paper: boolean;
+  withKey: boolean;
+}) {
+  const { t, subject: subjectName } = useI18n();
   const total = questions.reduce((s, q) => s + pointsOf(q), 0);
   return (
     <div id="prep-print-sheet" className="prep-print-sheet" aria-hidden="true" data-testid="exam-prep-sheet">
       <header className="pp-head">
-        <h1>{t('prep.sheetTitle', { subject: subjectName(subject) })}</h1>
+        <h1>{grade === '8' ? t('prep.sheetTitle', { subject: subjectName(subject) }) : t('prep.sheetTitleGrade', { grade, subject: subjectName(subject) })}</h1>
         <div className="pp-fields">
           <span>{t('prep.sheetName')} <i /></span>
           <span>{t('prep.sheetClass')} <i /></span>
           <span>{t('prep.sheetDate')} <i /></span>
         </div>
-        <p>{t('prep.sheetUnits', { units: units.map((u) => topicName(u, lang)).join(', ') })}</p>
+        <p>{t(grade === '8' ? 'prep.sheetUnits' : 'prep.sheetThemes', { units: units.join(', ') })}</p>
+        {paper && <p data-testid="exam-prep-sheet-paper">{t('prep.sheetPaper', { minutes: PAPER_MINUTES })}</p>}
         <p data-testid="exam-prep-sheet-total">{t('prep.sheetTotal', { count: questions.length, points: total })}</p>
       </header>
       <ol className="pp-questions">
@@ -171,6 +259,7 @@ function PrintSheet({ subject, units, questions, withKey }: { subject: QuizSubje
           <li key={q.id} className="pp-question" data-testid="exam-prep-sheet-question">
             {q.context && <p className="pp-context">{q.context}</p>}
             <p className="pp-prompt">{q.prompt} <b>({t('prep.max', { points: pointsOf(q) })})</b></p>
+            {q.outcome && <p className="pp-outcome">{t('quiz.mebOutcome', { code: q.outcome })}</p>}
             <div className={pointsOf(q) > 10 ? 'pp-space pp-space-lg' : 'pp-space'} />
           </li>
         ))}
@@ -199,6 +288,14 @@ function PrintSheet({ subject, units, questions, withKey }: { subject: QuizSubje
 
 function OpenRound({ round, setRound }: { round: Round; setRound: (r: Round | null) => void }) {
   const { t } = useI18n();
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!round.endsAt || round.done) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [round.endsAt, round.done]);
+  const left = round.endsAt ? Math.max(0, Math.ceil((round.endsAt - now) / 1000)) : null;
+  const clock = left === null ? '' : `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
   const q = round.questions[round.index];
   const ticks = round.ticks[q.id] ?? q.rubric.map(() => false);
   const scoreOf = (item: OpenQuestion) => (round.ticks[item.id] ?? []).reduce((s, on, i) => s + (on ? item.rubric[i][1] : 0), 0);
@@ -234,15 +331,30 @@ function OpenRound({ round, setRound }: { round: Round; setRound: (r: Round | nu
   return (
     <section className={card} data-testid="exam-prep-round">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13px] font-semibold text-[#9d5227]" data-testid="exam-prep-progress">{t('prep.progress', { n: round.index + 1, total: round.questions.length })}</p>
+        <p className="text-[13px] font-semibold text-[#9d5227]" data-testid="exam-prep-progress">
+          {round.endsAt ? `${t('prep.paperRound', { minutes: PAPER_MINUTES })} · ` : ''}
+          {t('prep.progress', { n: round.index + 1, total: round.questions.length })}
+        </p>
         <button type="button" className="text-[12px] font-bold text-[#26726d] underline-offset-2 hover:underline" onClick={() => setRound(null)} data-testid="button-prep-leave">
           {t('prep.back')}
         </button>
       </div>
+      {left !== null && (
+        <p
+          className={`mt-2 inline-flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-[13px] font-bold ${left > 0 ? 'bg-[#f2f9f7] text-[#1f4b4c]' : 'bg-[#fdf1e5] text-[#8a4520]'}`}
+          data-testid="exam-prep-timer"
+          role={left > 0 ? undefined : 'status'}
+        >
+          <Timer size={14} aria-hidden="true" /> {left > 0 ? t('prep.timeLeft', { time: clock }) : t('prep.timeUp')}
+        </p>
+      )}
       {q.context && <p className="mt-3 whitespace-pre-line rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[14px] leading-relaxed text-[#1f4b4c]" data-testid="exam-prep-context">{q.context}</p>}
       <p className="mt-3 text-[15px] font-bold leading-relaxed text-[#1a3e3f]" data-testid="exam-prep-prompt">
-        {q.prompt} <span className="whitespace-nowrap font-semibold text-[#586871]">({t('prep.max', { points: pointsOf(q) })})</span>
+        <span className="whitespace-pre-line">{q.prompt}</span> <span className="whitespace-nowrap font-semibold text-[#586871]">({t('prep.max', { points: pointsOf(q) })})</span>
       </p>
+      {q.outcome && (
+        <p className="mt-1 text-[11px] font-bold text-[#2f6e4f]" data-testid="exam-prep-outcome">{t('quiz.mebOutcome', { code: q.outcome })}</p>
+      )}
       <label className="mt-3 block text-[13px] font-semibold text-[#1f4b4c]" htmlFor="prep-answer">{t('prep.yourAnswer')}</label>
       <textarea
         id="prep-answer"

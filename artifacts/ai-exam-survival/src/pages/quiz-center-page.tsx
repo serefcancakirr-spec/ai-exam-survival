@@ -46,6 +46,7 @@ import { MistakeNotebook } from './mistakes-notebook';
 import { UnitReport } from './unit-report';
 import { ExamPrep } from './exam-prep';
 import { hasUnitReport } from './unit-report-model';
+import { isMaarifPrepGrade, maarifThemes } from './exam-prep-maarif';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 
@@ -1120,6 +1121,10 @@ function QuizInfoSidebar({
   );
 }
 
+/** Stage 33A/33B: the written exam prep card (grade 8 units; grades 9–11 Maarif themes with open-ended questions). */
+const hasExamPrep = (grade: QuizGrade, subject: QuizSubject) =>
+  hasUnitReport(grade, subject) || (isMaarifPrepGrade(grade) && maarifThemes(grade, subject).length > 0);
+
 export default function FunctionalQuizCenterPage() {
   const { t } = useI18n();
   const initialStorage = useRef<StorageLoadResult | null>(null);
@@ -1224,10 +1229,9 @@ export default function FunctionalQuizCenterPage() {
     if (!questions.length) return;
     const config: QuizSetup = {
       ...setup,
-      grade: '8',
-      topic: topics.length === 1 ? topics[0] : ALL_QUIZ_TOPICS,
+      topic: setup.subject === 'English' && setup.grade !== '8' ? ALL_QUIZ_TOPICS : topics.length === 1 ? topics[0] : ALL_QUIZ_TOPICS,
       questionCount: questions.length as QuizSetup['questionCount'],
-      ...(setup.subject === 'English' ? { level: 'A2' as QuizLevel } : {}),
+      ...(setup.subject === 'English' ? { level: (setup.grade === '8' ? 'A2' : SUGGESTED_LEVEL[setup.grade]) as QuizLevel } : {}),
     };
     setSetup(config);
     setActiveQuestions(questions);
@@ -1450,8 +1454,8 @@ export default function FunctionalQuizCenterPage() {
             )}
 
             {/* Stage 33A: grade 8 written exam preparation (units → practice test or open-ended round; the round saves nothing) */}
-            {!examActive && !notebookActive && !activeQuestions && !latestAttempt && hasUnitReport(setup.grade, setup.subject) && (
-              <ExamPrep subject={setup.subject} onStartTest={startPrepTest} onActiveChange={setPrepActive} />
+            {!examActive && !notebookActive && !activeQuestions && !latestAttempt && hasExamPrep(setup.grade, setup.subject) && (
+              <ExamPrep grade={setup.grade} subject={setup.subject} onStartTest={startPrepTest} onActiveChange={setPrepActive} />
             )}
 
             {/* Stage 32: grade 8 unit report, shown with the quiz setup (read only) */}

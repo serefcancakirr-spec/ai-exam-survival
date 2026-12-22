@@ -48,7 +48,7 @@ const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localS
 (async () => {
   const browser = await chromium.launch();
 
-  await check('[tr] grade 8 only: the card is shown for grade 8 subjects (Türkçe 11 unit chips), not for grade 9 or 12; viewing writes nothing', async () => {
+  await check('[tr] grade 8: the card is shown for grade 8 subjects (Türkçe 11 unit chips), not for grade 10 or 12; viewing writes nothing', async () => {
     const { context, page } = await open(browser);
     const before = await snapshot(page);
     await pick(page, '8', 'Turkish');
@@ -56,9 +56,10 @@ const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localS
     assert((await tid(page, 'exam-prep-title').innerText()).includes('Yazılıya hazırlık · Türkçe'), 'title');
     assert((await page.locator('[data-testid^="button-prep-unit-"]').count()) === 11, 'Türkçe chips');
     assert(await tid(page, 'exam-prep-pick').isVisible(), 'pick note');
-    await pick(page, '9', 'Mathematics');
+    // Stage 33B-1 added grade 9 (Maarif themes, see stage33b1-test); grades 10 and 11 follow in 33B-2 and 33B-3.
+    await pick(page, '10', 'Mathematics');
     await page.waitForTimeout(200);
-    assert((await tid(page, 'exam-prep').count()) === 0, 'grade 9');
+    assert((await tid(page, 'exam-prep').count()) === 0, 'grade 10');
     await pick(page, '12', 'Mathematics');
     await page.waitForTimeout(200);
     assert((await tid(page, 'exam-prep').count()) === 0, 'grade 12');

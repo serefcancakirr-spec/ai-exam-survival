@@ -1,0 +1,273 @@
+// Stage 33B-1: grade 9 Fizik open-ended "yazılı" questions, one per learning outcome (FİZ.9.x.y). Written for the app.
+import type { MaarifSeed } from './exam-prep-maarif';
+
+export const PHYSICS9_OPEN: MaarifSeed[] = [
+  {
+    outcome: 'FİZ.9.1.1',
+    context: 'Gökkuşağının oluşması, bir topun yere düşmesi, bir mıknatısın ataşı çekmesi ve bir telefonun şarj olması günlük hayatta sık görülen olaylardır.',
+    prompt: 'Bu olayların ortak yönünden hareketle fizik biliminin neyi incelediğini kendi cümlelerinizle tanımlayınız. Fiziğin incelediği bir olaya daha örnek veriniz.',
+    answer: 'Hepsi madde ve enerji ile bunların etkileşimini içerir. Fizik; madde, enerji ve bunlar arasındaki etkileşimleri inceleyen, doğa olaylarını gözlem, deney ve matematiksel modellerle açıklayan bilimdir.\nÖrnek: Bir bardaktaki suyun buz eklenince soğuması, sesin yankılanması vb.',
+    rubric: [
+      ['Ortak yönü madde/enerji etkileşimi olarak belirttim.', 4],
+      ['Fiziği gözlem ve deneye dayalı olarak doğa olaylarını açıklayan bilim olarak tanımladım.', 4],
+      ['Uygun bir örnek verdim.', 2],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.1.2',
+    context: 'a) MR cihazının çalışması\nb) Bir köprünün taşıyabileceği yükün hesaplanması\nc) Güneş panelinde elektrik üretimi\nç) Müzik aletinin çıkardığı ses\nd) Nükleer santralde enerji üretimi',
+    prompt: 'Her olayın fiziğin hangi alt dalıyla ilgili olduğunu yazınız.',
+    answer: 'a) Manyetizma/elektromanyetizma (ve tıbbi fizik)\nb) Mekanik\nc) Optik/katı hâl fiziği (yarı iletken) ya da elektrik\nç) Dalgalar (akustik)\nd) Nükleer fizik',
+    rubric: [
+      ['a) Elektromanyetizma', 2],
+      ['b) Mekanik', 2],
+      ['c) Optik / katı hâl / elektrik', 2],
+      ['ç) Dalgalar', 2],
+      ['d) Nükleer fizik', 2],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.1.3',
+    context: 'Cahit Arf, Feza Gürsey ve Marie Curie bilime katkıda bulunmuş bilim insanlarıdır. Marie Curie radyoaktiflik üzerine çalışmış, iki kez Nobel ödülü almıştır.',
+    prompt: 'Marie Curie’nin bilimsel çalışmalarında karşılaştığı bir zorluğu ve bu zorluğa rağmen başarıya ulaşmasını sağlayan iki bilim insanı özelliğini yazınız. Bu özelliklerin sizin çalışmalarınıza nasıl yansıyabileceğini açıklayınız.',
+    answer: 'Zorluk: Kadın bilim insanlarının kabul görmediği bir dönemde çalışması, yetersiz laboratuvar koşulları, radyasyonun sağlığa zararı.\nÖzellikler: Sabır ve kararlılık, merak, sistemli deney yapma, eleştirel düşünme, iş birliği (Pierre Curie ile).\nYansıma: Zor bir konuyu bırakmadan düzenli çalışmak, deney ve gözlemleri kaydetmek gibi.',
+    rubric: [
+      ['Bir zorluk yazdım.', 3],
+      ['İki uygun bilim insanı özelliği yazdım.', 4],
+      ['Kendi çalışmama yansımasını açıkladım.', 3],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.1.4',
+    context: 'TÜBİTAK, Türkiye Uzay Ajansı (TUA), ASELSAN, hastaneler ve enerji şirketleri fizik bilgisine ihtiyaç duyan kurumlardır.',
+    prompt: 'Fizik bilimiyle ilgili iki meslek yazınız. Bu mesleklerin hangi kurumlarda yapılabileceğini ve bu mesleklerde fiziğin hangi konusunun kullanıldığını açıklayınız.',
+    answer: 'Örnekler: Medikal fizikçi (hastaneler; radyasyon ve görüntüleme), astrofizikçi/uzay mühendisi (TUA, TÜBİTAK; mekanik ve kütle çekim), elektrik-elektronik mühendisi (ASELSAN; elektrik ve manyetizma), nükleer enerji mühendisi (enerji şirketleri; nükleer fizik).',
+    rubric: [
+      ['İki uygun meslek yazdım.', 4],
+      ['Her biri için uygun bir kurum yazdım.', 3],
+      ['Kullanılan fizik konusunu açıkladım.', 3],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.1',
+    context: 'Kütle, hız, uzunluk, kuvvet, zaman, sıcaklık, basınç, elektrik akımı',
+    prompt: 'Bu nicelikleri temel ve türetilmiş nicelikler olarak sınıflandırınız. Her birinin SI birimini yazınız.',
+    answer: 'Temel: kütle (kg), uzunluk (m), zaman (s), sıcaklık (K), elektrik akımı (A).\nTüretilmiş: hız (m/s), kuvvet (N = kg·m/s²), basınç (Pa = N/m²).',
+    rubric: [
+      ['Temel nicelikleri doğru ayırdım.', 5],
+      ['Türetilmiş nicelikleri doğru ayırdım.', 4],
+      ['SI birimlerini doğru yazdım.', 6],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.2',
+    context: 'Ali: “Okula 2 km yürüdüm.”\nAyşe: “Evden kuzeye doğru 2 km yürüdüm.”\nHava durumu: “Sıcaklık 18 °C.”\nPilot: “Rüzgâr batıdan 30 km/h hızla esiyor.”',
+    prompt: 'Her cümlede verilen niceliğin skaler mi vektörel mi olduğunu yazınız ve iki nicelik türü arasındaki farkı açıklayınız.',
+    answer: 'Ali: alınan yol, skaler. Ayşe: yer değiştirme, vektörel. Sıcaklık: skaler. Rüzgâr hızı (yönüyle): vektörel.\nSkaler nicelik yalnızca büyüklük ve birimle; vektörel nicelik büyüklük, yön ve doğrultuyla ifade edilir.',
+    rubric: [
+      ['Dört niceliği doğru sınıflandırdım.', 6],
+      ['Skaler ve vektörel arasındaki farkı açıkladım.', 4],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.3',
+    context: 'Halat çekme oyununda A takımı halatı doğuya 450 N, B takımı batıya 380 N kuvvetle çekiyor.',
+    prompt: 'Halata etki eden bileşke kuvvetin büyüklüğünü ve yönünü bulunuz. B takımına bir oyuncu katılıp batıya 90 N daha uygularsa sonuç nasıl değişir?',
+    answer: 'Zıt yönlü vektörler: 450 − 380 = 70 N, doğu yönünde.\nB takımı 470 N olursa: 470 − 450 = 20 N, batı yönünde; halat batıya hareket eder.',
+    rubric: [
+      ['Bileşkeyi 70 N buldum.', 5],
+      ['Yönü doğu yazdım.', 3],
+      ['Yeni durumda 20 N batı yönünü buldum.', 7],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.4',
+    context: 'Bir kayığa doğu yönünde 6 N ve kuzey yönünde 8 N büyüklüğünde iki kuvvet aynı anda etki ediyor.',
+    prompt: 'Bileşke kuvveti uç uca ekleme yöntemiyle çizerek açıklayınız ve büyüklüğünü bulunuz. Aynı sonucun paralelkenar yöntemiyle de bulunduğunu gösteriniz.',
+    answer: 'Uç uca ekleme: 6 N’luk vektörün ucuna 8 N’luk vektör eklenir; başlangıçtan son uca çizilen vektör bileşkedir.\nKuvvetler dik olduğundan R = √(6² + 8²) = √100 = 10 N, kuzeydoğu yönünde.\nParalelkenar yöntemi: iki vektör aynı noktadan çizilir, paralelkenar (dikdörtgen) tamamlanır; köşegen 10 N’dur.',
+    rubric: [
+      ['Uç uca ekleme yöntemini doğru açıkladım.', 4],
+      ['Büyüklüğü 10 N buldum.', 6],
+      ['Paralelkenar yöntemini doğru açıkladım.', 5],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.5',
+    context: 'a) Ay’ın Dünya etrafında dolanması\nb) Atom çekirdeğinde protonların bir arada durması\nc) Bir tarağın saç tellerini çekmesi\nç) Bazı çekirdeklerin bozunarak başka çekirdeğe dönüşmesi',
+    prompt: 'Her olayda etkili olan temel kuvveti yazınız. Dört temel kuvveti şiddetlerine göre büyükten küçüğe sıralayınız.',
+    answer: 'a) Kütle çekim kuvveti b) Güçlü nükleer kuvvet c) Elektromanyetik kuvvet ç) Zayıf nükleer kuvvet.\nSıralama: güçlü nükleer > elektromanyetik > zayıf nükleer > kütle çekim.',
+    rubric: [
+      ['Dört olayın kuvvetini doğru yazdım.', 8],
+      ['Şiddet sıralamasını doğru yazdım.', 7],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.6',
+    context: 'Kerem, dairesel bir koşu pistinin 400 m’lik bir turunu 80 saniyede koşarak başladığı noktaya geri dönüyor.',
+    prompt: 'Kerem’in aldığı yolu, yer değiştirmesini, ortalama süratini ve ortalama hızını bulunuz. Sürat ile hız kavramları arasındaki farkı açıklayınız.',
+    answer: 'Alınan yol 400 m, yer değiştirme 0 m (başladığı noktaya döndü).\nOrtalama sürat = 400 / 80 = 5 m/s. Ortalama hız = 0 / 80 = 0 m/s.\nSürat alınan yolun zamana oranıdır (skaler); hız yer değiştirmenin zamana oranıdır (vektörel).',
+    rubric: [
+      ['Yolu 400 m, yer değiştirmeyi 0 buldum.', 4],
+      ['Ortalama sürati 5 m/s buldum.', 4],
+      ['Ortalama hızı 0 buldum.', 3],
+      ['Sürat ve hız farkını açıkladım.', 4],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.2.7',
+    context: 'a) Saat yelkovanının ucunun hareketi\nb) Duvara asılı bir salıncakta sallanan çocuk\nc) Düz yolda sabit hızla giden tren\nç) Rüzgârda savrulan bir yaprak',
+    prompt: 'Her hareketi öteleme, dönme, titreşim hareketi veya bunların birleşimi olarak sınıflandırınız. Gerekçenizi kısaca yazınız.',
+    answer: 'a) Dönme (bir eksen etrafında dairesel). b) Titreşim/salınım (bir denge noktası etrafında gidip gelme). c) Öteleme (doğrusal yer değiştirme). ç) Öteleme ve dönmenin birleşimi (yaprak hem ilerler hem döner).',
+    rubric: [
+      ['a) Dönme', 2],
+      ['b) Titreşim', 2],
+      ['c) Öteleme', 2],
+      ['ç) Birleşik hareket', 2],
+      ['Gerekçeleri yazdım.', 2],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.1',
+    context: 'Ağırlığı 600 N olan bir kişi karlı bir arazide önce botlarıyla (toplam taban alanı 0,04 m²), sonra kar ayakkabılarıyla (toplam taban alanı 0,3 m²) yürüyor.',
+    prompt: 'İki durumda kişinin kara yaptığı basıncı hesaplayınız. Kar ayakkabısıyla neden daha az battığını açıklayınız.',
+    answer: 'Botlarla: P = F / A = 600 / 0,04 = 15 000 Pa.\nKar ayakkabısıyla: P = 600 / 0,3 = 2000 Pa.\nKuvvet aynıyken yüzey alanı büyüyünce basınç küçülür; kara daha az basınç uygulandığı için daha az batar.',
+    rubric: [
+      ['P = F / A bağıntısını kullandım.', 3],
+      ['15 000 Pa buldum.', 4],
+      ['2000 Pa buldum.', 4],
+      ['Alan–basınç ilişkisini açıkladım.', 4],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.2',
+    context: 'Bir dalgıç denizde (yoğunluk ≈ 1000 kg/m³) önce 5 m, sonra 20 m derinliğe iniyor. (g = 10 m/s²; açık hava basıncını hesaba katmayınız.)',
+    prompt: 'Dalgıca iki derinlikte etki eden sıvı basıncını bulunuz. Sıvı basıncının hangi değişkenlere bağlı olduğunu ve kabın şekline bağlı olup olmadığını açıklayınız.',
+    answer: 'P = h · d · g.\n5 m: 5 · 1000 · 10 = 50 000 Pa. 20 m: 200 000 Pa.\nSıvı basıncı derinliğe ve sıvının yoğunluğuna (ve g’ye) bağlıdır; kabın şekline ve sıvının miktarına bağlı değildir.',
+    rubric: [
+      ['P = h · d · g bağıntısını kullandım.', 3],
+      ['İki basıncı doğru buldum.', 6],
+      ['Derinlik ve yoğunluğa bağlı, kabın şekline bağlı olmadığını yazdım.', 6],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.3',
+    context: 'Barajların duvarları tabana doğru kalınlaşır. Su kuleleri yerleşim yerlerinin yüksek bir noktasına kurulur. Otomobillerin fren sisteminde fren hidroliği kullanılır.',
+    prompt: 'Bu üç örneğin her birinde sıvı basıncının hangi özelliğinden yararlanıldığını açıklayınız.',
+    answer: 'Baraj: Sıvı basıncı derinlikle arttığı için tabanda duvar daha kalın yapılır.\nSu kulesi: Su yüksekten indikçe basınç artar; evlere basınçlı su ulaşır (derinlik/yükseklik farkı).\nFren hidroliği: Kapalı kaptaki sıvıya uygulanan basınç her yöne aynen iletilir (Pascal ilkesi); küçük kuvvet büyük kuvvete dönüşür.',
+    rubric: [
+      ['Barajı derinlik–basınç ilişkisiyle açıkladım.', 5],
+      ['Su kulesini yükseklik farkıyla açıkladım.', 5],
+      ['Freni Pascal ilkesiyle açıkladım.', 5],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.4',
+    context: 'Torricelli deneyinde deniz seviyesinde cıva sütunu 76 cm yükselir. Bir dağcı aynı deneyi 2000 m yükseklikte yapıyor.',
+    prompt: 'Dağdaki cıva sütununun yüksekliğinin nasıl değişeceğini gerekçesiyle yazınız. Açık hava basıncının etkisine günlük hayattan iki örnek veriniz.',
+    answer: 'Yükseklik arttıkça üstteki hava tabakası incelir, açık hava basıncı azalır; cıva sütunu 76 cm’den kısa olur.\nÖrnekler: Pipetle içecek içmek, vantuzun cama yapışması, şırıngaya ilaç çekmek, yüksekte kulak tıkanması.',
+    rubric: [
+      ['Sütunun kısalacağını yazdım.', 4],
+      ['Yükseklikle açık hava basıncının azaldığını açıkladım.', 5],
+      ['İki uygun örnek verdim.', 6],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.5',
+    context: 'Bir öğrenci dinamometreye astığı taşı önce havada (6 N), sonra suda (4 N), sonra tuzlu suda (3,6 N) tartıyor.',
+    prompt: 'Her sıvıda taşa etki eden kaldırma kuvvetini bulunuz. Deneydeki bağımsız değişkeni, bağımlı değişkeni ve sabit tutulan bir değişkeni yazınız. Sonuçtan nasıl bir genelleme yapılabilir?',
+    answer: 'Suda: 6 − 4 = 2 N. Tuzlu suda: 6 − 3,6 = 2,4 N.\nBağımsız değişken: sıvının yoğunluğu (sıvı türü). Bağımlı değişken: kaldırma kuvveti. Sabit: taşın hacmi (batan hacim), aynı taş, aynı dinamometre.\nGenelleme: Batan hacim aynıyken sıvının yoğunluğu arttıkça kaldırma kuvveti artar.',
+    rubric: [
+      ['İki kaldırma kuvvetini doğru buldum.', 5],
+      ['Değişkenleri doğru yazdım.', 6],
+      ['Yoğunluk arttıkça kaldırma kuvvetinin arttığını yazdım.', 4],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.6',
+    context: 'Taban alanı 0,01 m² olan küp biçimli bir cisim suya (d = 1000 kg/m³) tamamen batırılmıştır. Cismin üst yüzeyi 0,2 m, alt yüzeyi 0,3 m derinliktedir. (g = 10 m/s²)',
+    prompt: 'Cismin alt ve üst yüzeyine etki eden sıvı basınç kuvvetlerini bulunuz. Bu kuvvetlerin farkının kaldırma kuvvetine eşit olduğunu gösteriniz.',
+    answer: 'Üst yüzey: P = 0,2 · 1000 · 10 = 2000 Pa, F = 2000 · 0,01 = 20 N (aşağı).\nAlt yüzey: P = 3000 Pa, F = 30 N (yukarı).\nFark: 30 − 20 = 10 N.\nKaldırma kuvveti: V · d · g = (0,01 · 0,1) · 1000 · 10 = 10 N. İkisi eşittir.',
+    rubric: [
+      ['Üst yüzey kuvvetini 20 N buldum.', 4],
+      ['Alt yüzey kuvvetini 30 N buldum.', 4],
+      ['Farkı 10 N buldum.', 3],
+      ['V · d · g ile 10 N bulup eşitliği gösterdim.', 4],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.3.7',
+    context: 'Bahçe hortumunun ucu parmakla kısmen kapatılınca su daha uzağa fışkırır. Bir nehir dar boğazdan geçerken hızlanır.',
+    prompt: 'Kesit alanı ile akışkanın sürati arasındaki ilişkiyi açıklayınız. Dar kısımda akışkanın boru çeperine yaptığı basıncın nasıl değiştiğini yazınız.',
+    answer: 'Birim zamanda geçen akışkan miktarı aynı kaldığından kesit alanı küçülünce akışkanın sürati artar (A₁v₁ = A₂v₂).\nSüratin arttığı dar kısımda akışkanın çeperlere yaptığı basınç azalır (Bernoulli ilkesi).',
+    rubric: [
+      ['Kesit alanı küçülünce süratin arttığını yazdım.', 5],
+      ['Gerekçesini (aynı miktar akışkan) açıkladım.', 4],
+      ['Dar kısımda basıncın azaldığını yazdım.', 6],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.4.1',
+    context: 'Aynı sıcaklıkta (80 °C) bir bardak çay ve bir demlik dolusu çay vardır.',
+    prompt: 'Hangisinin iç enerjisinin daha büyük olduğunu gerekçesiyle yazınız. Isı, sıcaklık ve iç enerji kavramlarını birbirinden ayırarak açıklayınız.',
+    answer: 'Demlikteki çayın iç enerjisi daha büyüktür; sıcaklık aynı olsa da tanecik sayısı daha fazladır.\nSıcaklık: taneciklerin ortalama kinetik enerjisinin ölçüsü. İç enerji: taneciklerin toplam enerjisi. Isı: sıcaklık farkı nedeniyle aktarılan enerji.',
+    rubric: [
+      ['Demlikteki çayın iç enerjisinin büyük olduğunu gerekçesiyle yazdım.', 6],
+      ['Sıcaklığı tanımladım.', 3],
+      ['İç enerjiyi tanımladım.', 3],
+      ['Isıyı tanımladım.', 3],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.4.2',
+    context: '500 g suyun sıcaklığı 20 °C’den 60 °C’ye çıkarılıyor. Aynı ısı aynı kütlede zeytinyağına verilseydi yağın sıcaklığı daha çok artacaktı. (c(su) = 4,2 J/g·°C)',
+    prompt: 'Suya verilen ısıyı Q = m · c · ΔT ile hesaplayınız. Zeytinyağının sıcaklığının neden daha çok artacağını öz ısı kavramıyla açıklayınız.',
+    answer: 'Q = 500 · 4,2 · 40 = 84 000 J.\nZeytinyağının öz ısısı sudan küçüktür; 1 g’ının sıcaklığını 1 °C artırmak için daha az ısı gerekir, bu yüzden aynı ısıyla sıcaklığı daha çok artar.',
+    rubric: [
+      ['ΔT = 40 °C aldım.', 3],
+      ['Q = 84 000 J buldum.', 6],
+      ['Öz ısısı küçük olan maddenin sıcaklığının daha çok arttığını açıkladım.', 6],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.4.3',
+    context: '0 °C’deki 200 g buzun tamamen erimesi gözleniyor. Bu sırada termometre hep 0 °C göstermektedir. (Buzun erime ısısı 334 J/g)',
+    prompt: 'Buzun erimesi için gereken ısıyı hesaplayınız. Erime sırasında sıcaklığın neden değişmediğini ve erime için gereken ısının hangi değişkenlere bağlı olduğunu yazınız.',
+    answer: 'Q = m · L = 200 · 334 = 66 800 J.\nAlınan ısı taneciklerin arasındaki bağları zayıflatmak (hâl değiştirmek) için kullanılır; kinetik enerji artmadığı için sıcaklık sabit kalır.\nGereken ısı maddenin kütlesine ve türüne (erime ısısına) bağlıdır.',
+    rubric: [
+      ['Q = 66 800 J buldum.', 5],
+      ['Sıcaklığın neden sabit kaldığını açıkladım.', 5],
+      ['Kütle ve madde türüne bağlı olduğunu yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.4.4',
+    context: '70 °C’lik 100 g su ile 10 °C’lik 200 g su yalıtılmış bir kapta karıştırılıyor.',
+    prompt: 'Karışımın denge sıcaklığını bulunuz. Isıl dengeye ulaşıldığını nasıl anlayabileceğinizi ve dengede hangi niceliklerin eşit olduğunu yazınız.',
+    answer: 'Verilen ısı = alınan ısı: 100 · c · (70 − T) = 200 · c · (T − 10) ⇒ 7000 − 100T = 200T − 2000 ⇒ T = 30 °C.\nTermometre zamanla değişmeyen bir değer gösterdiğinde denge kurulmuştur; dengede iki kısmın sıcaklığı eşittir ve net ısı aktarımı durur.',
+    rubric: [
+      ['Verilen ısı = alınan ısı eşitliğini kurdum.', 5],
+      ['Denge sıcaklığını 30 °C buldum.', 5],
+      ['Dengede sıcaklıkların eşit olduğunu ve ısı akışının durduğunu yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.4.5',
+    context: 'a) Kaşığın sapının sıcak çayda ısınması\nb) Kaloriferin odanın havasını ısıtması\nc) Güneş ışınlarının Dünya’yı ısıtması\nç) Tencerenin altındaki ocağın tencereyi ısıtması',
+    prompt: 'Her olaydaki ısı aktarım yolunu (iletim, konveksiyon, ışıma) yazınız. Hangisinin madde ortamı gerektirmediğini açıklayınız.',
+    answer: 'a) İletim b) Konveksiyon (taşıma) c) Işıma ç) İletim.\nIşıma elektromanyetik dalgalarla olur; boşlukta da gerçekleşir, madde ortamı gerektirmez.',
+    rubric: [
+      ['Dört olayın aktarım yolunu doğru yazdım.', 8],
+      ['Işımanın madde ortamı gerektirmediğini açıkladım.', 7],
+    ],
+  },
+  {
+    outcome: 'FİZ.9.4.6',
+    context: 'Kışın aynı sıcaklıktaki metal kapı kolu, tahta kapıdan daha soğuk hissedilir. Tencere tabanları genellikle kalın bakır ya da alüminyumdan, sapları ise plastikten yapılır.',
+    prompt: 'Katılarda ısı iletim hızını etkileyen iki etmeni bu örneklerden hareketle açıklayınız.',
+    answer: 'Maddenin cinsi: Metaller ısıyı tahta ve plastikten hızlı iletir; metal kol elimizden daha hızlı ısı çektiği için daha soğuk hissedilir. Saplar yalıtkan olduğu için elimizi yakmaz.\nKesit alanı/kalınlık ve sıcaklık farkı: Geniş tabanlı tencere ocaktan daha çok ısı alır; sıcaklık farkı büyüdükçe iletim hızlanır.',
+    rubric: [
+      ['Madde cinsinin etkisini örnekle açıkladım.', 7],
+      ['İkinci bir etmeni (kesit alanı, uzunluk ya da sıcaklık farkı) açıkladım.', 8],
+    ],
+  },
+];
