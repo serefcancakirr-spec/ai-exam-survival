@@ -4,6 +4,7 @@
 :root.theme-dark ::selection { background: #1f6f69; color: #ffffff; }
 :root.theme-dark .menti-bubble { color: #c0ccf9; border-color: #393b49; }
 :root.theme-dark .menti-bubble > span:first-child { border-color: #393b49; }
+:root.theme-dark .bg-\[\#0f2f30\]\/40 { background-color: color-mix(in oklab, #0f2f30 40%, transparent); }
 :root.theme-dark .bg-\[\#132f2f\]\/55 { background-color: color-mix(in oklab, #132f2f 55%, transparent); }
 :root.theme-dark .bg-\[\#3f9a6c\] { background-color: #224130; }
 :root.theme-dark .bg-\[\#9fb3b0\] { background-color: #374543; }

@@ -5,6 +5,7 @@ import { FocusSoundPlayer } from '@/components/focus-sounds';
 import { Menti } from '@/components/menti';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
+import { FocusModeBox, useFocusMode } from '@/focus/focus-mode';
 import {
   FOCUS_SOUNDS,
   FOCUS_STORAGE_KEY,
@@ -57,6 +58,10 @@ export function FocusTimerCard() {
   const [announce, setAnnounce] = useState('');
   const [playing, setPlaying] = useState<FocusSound | null>(null);
   const player = useRef<FocusSoundPlayer | null>(null);
+  const { stop: stopFocusMode } = useFocusMode();
+
+  // Stage 35C: focus mode started here ends when the student leaves the page (the timer stops too).
+  useEffect(() => () => stopFocusMode('timer'), [stopFocusMode]);
 
   const getPlayer = () => {
     if (!player.current) {
@@ -81,6 +86,8 @@ export function FocusTimerCard() {
     if (!finished) return;
     setTimer(next);
     setAnnounce(t(finished === 'work' ? 'focus.doneWork' : 'focus.doneBreak'));
+    // Stage 35C: a finished study block ends focus mode started from the timer (with its length).
+    if (finished === 'work') stopFocusMode('timer', settings.workMinutes);
     if (settings.chime) getPlayer().chime();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [now]);
@@ -288,6 +295,14 @@ export function FocusTimerCard() {
           </div>
         </div>
       </div>
+
+      <FocusModeBox
+        source="timer"
+        onStart={() => {
+          // Starts a study block too (or carries on a paused one).
+          if (timer.phase === 'work' && timer.status !== 'running') toggleRun();
+        }}
+      />
 
       <p className="mt-4 text-[10px] leading-relaxed text-[#596a72]">{t('focus.note')}</p>
     </section>
