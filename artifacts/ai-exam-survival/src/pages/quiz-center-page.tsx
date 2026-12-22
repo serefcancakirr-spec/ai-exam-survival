@@ -44,6 +44,7 @@ import { QuizPrompt } from './quiz-prompt';
 import { ExamMode } from './exam-mode';
 import { MistakeNotebook } from './mistakes-notebook';
 import { UnitReport } from './unit-report';
+import { ExamPrep } from './exam-prep';
 import { hasUnitReport } from './unit-report-model';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
@@ -1130,6 +1131,7 @@ export default function FunctionalQuizCenterPage() {
   const [examActive, setExamActive] = useState(false);
   // Stage 29A: while a notebook round is open, only the notebook is shown.
   const [notebookActive, setNotebookActive] = useState(false);
+  const [prepActive, setPrepActive] = useState(false);
   const [activeQuestions, setActiveQuestions] = useState<QuizQuestion[] | null>(
     null,
   );
@@ -1214,6 +1216,29 @@ export default function FunctionalQuizCenterPage() {
       select?.scrollIntoView({ block: 'center' });
       select?.focus({ preventScroll: true });
     }, 0);
+  }
+
+  // Stage 33A: "Test provası" of the exam prep card: the chosen units' questions in turn, saved like any quiz
+  // (one unit = that unit as the topic, more units = all topics; English stays under level A2).
+  function startPrepTest(topics: string[], questions: QuizQuestion[]) {
+    if (!questions.length) return;
+    const config: QuizSetup = {
+      ...setup,
+      grade: '8',
+      topic: topics.length === 1 ? topics[0] : ALL_QUIZ_TOPICS,
+      questionCount: questions.length as QuizSetup['questionCount'],
+      ...(setup.subject === 'English' ? { level: 'A2' as QuizLevel } : {}),
+    };
+    setSetup(config);
+    setActiveQuestions(questions);
+    setActiveConfig(config);
+    setAnswers({});
+    setCurrentIndex(0);
+    setSubmitted(false);
+    setLatestAttempt(null);
+    submitLockRef.current = false;
+    setNotice({ tone: 'success', key: 'quiz.ready', vars: { count: questions.length, subject: setup.subject }, subjectVar: true });
+    window.scrollTo({ top: 0 });
   }
 
   function startQuiz() {
@@ -1388,7 +1413,7 @@ export default function FunctionalQuizCenterPage() {
 
         <div className="mt-4 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="space-y-5">
-            {examActive || notebookActive ? null : submitted && latestAttempt ? (
+            {examActive || notebookActive || prepActive ? null : submitted && latestAttempt ? (
               <QuizResults
                 attempt={latestAttempt}
                 onRetry={retryQuiz}
@@ -1424,20 +1449,25 @@ export default function FunctionalQuizCenterPage() {
               />
             )}
 
-            {/* Stage 32: grade 8 unit report, shown with the quiz setup (read only) */}
+            {/* Stage 33A: grade 8 written exam preparation (units → practice test or open-ended round; the round saves nothing) */}
             {!examActive && !notebookActive && !activeQuestions && !latestAttempt && hasUnitReport(setup.grade, setup.subject) && (
+              <ExamPrep subject={setup.subject} onStartTest={startPrepTest} onActiveChange={setPrepActive} />
+            )}
+
+            {/* Stage 32: grade 8 unit report, shown with the quiz setup (read only) */}
+            {!examActive && !notebookActive && !prepActive && !activeQuestions && !latestAttempt && hasUnitReport(setup.grade, setup.subject) && (
               <UnitReport subject={setup.subject} attempts={attempts} onStudy={studyUnit} />
             )}
 
             {/* Stage 29A: wrong-answer notebook, shown with the quiz setup (not during a quiz or an exam) */}
-            {!examActive && !activeQuestions && (
+            {!examActive && !prepActive && !activeQuestions && (
               <MistakeNotebook attempts={attempts} onActiveChange={setNotebookActive} />
             )}
 
             {/* Stage 22A: YKS exam mode (TYT); while an exam or its result is open, only the exam is shown */}
-            {!notebookActive && <ExamMode onActiveChange={setExamActive} />}
+            {!notebookActive && !prepActive && <ExamMode onActiveChange={setExamActive} />}
 
-            {!examActive && !notebookActive && <QuizHistory
+            {!examActive && !notebookActive && !prepActive && <QuizHistory
               attempts={attempts}
               expandedAttemptId={expandedAttemptId}
               onToggle={(id) =>

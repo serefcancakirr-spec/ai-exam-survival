@@ -1,0 +1,295 @@
+// Stage 33A: "Yazılıya hazırlık" card in Quiz Center (grade 8 only). The student chooses the units of the coming written exam, then
+// - "Test provası": a mixed Quiz Center test from those units (saved like any quiz, so it reaches the unit report and the notebook);
+// - "Açık uçlu yazılı provası": open-ended questions one at a time; the student writes an answer (kept only on screen), opens the model
+//   answer and ticks the scoring key items their answer has. Nothing of the open-ended round is saved.
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Link } from 'wouter';
+import { CheckSquare, FileText, ListChecks, PenLine, Printer, Square } from 'lucide-react';
+import { useI18n } from '@/i18n/i18n';
+import { topicName } from '@/i18n/content';
+import type { QuizSubject } from './quiz-question-bank';
+import { unitsOf } from './unit-report-model';
+import { openQuestionsFor, pointsOf, prepTestQuestions, type OpenQuestion } from './exam-prep-grade8';
+
+const card =
+  'rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]';
+const primary =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-[#2b807a] px-4 text-[14px] font-bold text-white transition-colors hover:bg-[#297a75] disabled:cursor-not-allowed disabled:opacity-45';
+const secondary =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-[#dbece9] bg-[#ffffff] px-4 text-[14px] font-bold text-[#26726d] transition-colors hover:border-[#a6e1de] disabled:cursor-not-allowed disabled:text-[#596a72]';
+const chip = (on: boolean) =>
+  `inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border px-3 text-left text-[13px] font-semibold transition-colors ${
+    on ? 'border-[#2b807a] bg-[#e5f8f6] text-[#1f4b4c]' : 'border-[#dee8e5] bg-[#fbfdfc] text-[#4d5b61] hover:border-[#a6e1de]'
+  }`;
+
+type Round = { questions: OpenQuestion[]; index: number; shown: boolean; ticks: Record<string, boolean[]>; texts: Record<string, string>; done: boolean };
+
+export function ExamPrep({
+  subject,
+  onStartTest,
+  onActiveChange,
+}: {
+  subject: QuizSubject;
+  onStartTest: (topics: string[], questions: ReturnType<typeof prepTestQuestions>) => void;
+  onActiveChange: (active: boolean) => void;
+}) {
+  const { t, lang, subject: subjectName } = useI18n();
+  const units = useMemo(() => unitsOf(subject), [subject]);
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [round, setRound] = useState<Round | null>(null);
+  const [withKey, setWithKey] = useState(false);
+
+  useEffect(() => setChosen([]), [subject]);
+  useEffect(() => onActiveChange(round !== null), [round, onActiveChange]);
+
+  const ordered = units.filter((unit) => chosen.includes(unit));
+  const testQuestions = ordered.length ? prepTestQuestions(subject, ordered) : [];
+  const open = openQuestionsFor(subject, ordered);
+  const toggle = (unit: string) => setChosen((list) => (list.includes(unit) ? list.filter((u) => u !== unit) : [...list, unit]));
+  const slug = subject.toLowerCase().replace(/ /g, '-');
+
+  if (round) return <OpenRound round={round} setRound={setRound} />;
+
+  return (
+    <section className={card} data-testid="exam-prep" data-subject={slug}>
+      <div className="flex items-start gap-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#fdf1e5] text-[#9d5227]">
+          <PenLine size={20} aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[13px] font-semibold text-[#9d5227]">{t('prep.eyebrow')}</p>
+          <h2 className="font-display mt-1 text-[20px] font-extrabold tracking-[-.015em] text-[#1f4b4c] sm:text-[22px]" data-testid="exam-prep-title">
+            {t('prep.title', { subject: subjectName(subject) })}
+          </h2>
+        </div>
+      </div>
+      <p className="mt-3 text-[13px] leading-relaxed text-[#4d5b61]">{t('prep.intro')}</p>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[14px] font-bold text-[#1f4b4c]">{t('prep.units')}</h3>
+        <div className="flex gap-2">
+          <button type="button" className="text-[12px] font-bold text-[#26726d] underline-offset-2 hover:underline" onClick={() => setChosen(units)} data-testid="button-prep-all">
+            {t('prep.all')}
+          </button>
+          <button type="button" className="text-[12px] font-bold text-[#26726d] underline-offset-2 hover:underline" onClick={() => setChosen([])} data-testid="button-prep-clear">
+            {t('prep.clear')}
+          </button>
+        </div>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2" data-testid="exam-prep-units">
+        {units.map((unit, i) => {
+          const on = chosen.includes(unit);
+          return (
+            <button key={unit} type="button" className={chip(on)} aria-pressed={on} onClick={() => toggle(unit)} data-testid={`button-prep-unit-${i + 1}`}>
+              {on ? <CheckSquare size={15} aria-hidden="true" /> : <Square size={15} aria-hidden="true" />}
+              {topicName(unit, lang)}
+            </button>
+          );
+        })}
+      </div>
+
+      {ordered.length === 0 ? (
+        <p className="mt-4 rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[13px] text-[#4d5b61]" data-testid="exam-prep-pick">{t('prep.pick')}</p>
+      ) : (
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4">
+            <p className="flex items-center gap-2 text-[14px] font-bold text-[#1f4b4c]"><ListChecks size={16} aria-hidden="true" /> {t('prep.testTitle')}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]">{t('prep.testText', { count: testQuestions.length })}</p>
+            <button type="button" className={`${primary} mt-3 w-full`} onClick={() => onStartTest(ordered, testQuestions)} data-testid="button-prep-test">
+              {t('prep.startTest')}
+            </button>
+          </div>
+          <div className="rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4">
+            <p className="flex items-center gap-2 text-[14px] font-bold text-[#1f4b4c]"><FileText size={16} aria-hidden="true" /> {t('prep.openTitle')}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]" data-testid="exam-prep-open-count">
+              {open.length ? t('prep.openText', { count: open.length }) : t('prep.noOpen')}
+            </p>
+            <button
+              type="button"
+              className={`${secondary} mt-3 w-full`}
+              disabled={!open.length}
+              onClick={() => setRound({ questions: open, index: 0, shown: false, ticks: {}, texts: {}, done: false })}
+              data-testid="button-prep-open"
+            >
+              {t('prep.startOpen')}
+            </button>
+          </div>
+        </div>
+      )}
+      {open.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-3 rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4" data-testid="exam-prep-print">
+          <div className="min-w-0 flex-1 basis-60">
+            <p className="flex items-center gap-2 text-[14px] font-bold text-[#1f4b4c]"><Printer size={16} aria-hidden="true" /> {t('prep.printBox')}</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]">{t('prep.printText')}</p>
+            <label className="mt-2 flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#1f4b4c]">
+              <input type="checkbox" className="h-4 w-4 accent-[#2b807a]" checked={withKey} onChange={() => setWithKey((on) => !on)} data-testid="prep-print-key" />
+              {t('prep.printKey')}
+            </label>
+          </div>
+          <button type="button" className={secondary} onClick={printSheet} data-testid="button-prep-print">
+            <Printer size={16} aria-hidden="true" /> {t('prep.print')}
+          </button>
+          {createPortal(<PrintSheet subject={subject} units={ordered} questions={open} withKey={withKey} />, document.body)}
+        </div>
+      )}
+      <p className="mt-3 text-[12px] leading-relaxed text-[#586871]">
+        {t('prep.more')}{' '}
+        <Link href="/flashcards" className="font-bold text-[#26726d] underline underline-offset-2" data-testid="link-prep-decks">{t('prep.decks')}</Link>
+      </p>
+    </section>
+  );
+}
+
+/** Shows only the print sheet while the browser prints (class on <html>, removed after printing). */
+function printSheet() {
+  const root = document.documentElement;
+  root.classList.add('prep-printing');
+  const done = () => root.classList.remove('prep-printing');
+  window.addEventListener('afterprint', done, { once: true });
+  window.print();
+  window.setTimeout(done, 1000);
+}
+
+function PrintSheet({ subject, units, questions, withKey }: { subject: QuizSubject; units: string[]; questions: OpenQuestion[]; withKey: boolean }) {
+  const { t, lang, subject: subjectName } = useI18n();
+  const total = questions.reduce((s, q) => s + pointsOf(q), 0);
+  return (
+    <div id="prep-print-sheet" className="prep-print-sheet" aria-hidden="true" data-testid="exam-prep-sheet">
+      <header className="pp-head">
+        <h1>{t('prep.sheetTitle', { subject: subjectName(subject) })}</h1>
+        <div className="pp-fields">
+          <span>{t('prep.sheetName')} <i /></span>
+          <span>{t('prep.sheetClass')} <i /></span>
+          <span>{t('prep.sheetDate')} <i /></span>
+        </div>
+        <p>{t('prep.sheetUnits', { units: units.map((u) => topicName(u, lang)).join(', ') })}</p>
+        <p data-testid="exam-prep-sheet-total">{t('prep.sheetTotal', { count: questions.length, points: total })}</p>
+      </header>
+      <ol className="pp-questions">
+        {questions.map((q) => (
+          <li key={q.id} className="pp-question" data-testid="exam-prep-sheet-question">
+            {q.context && <p className="pp-context">{q.context}</p>}
+            <p className="pp-prompt">{q.prompt} <b>({t('prep.max', { points: pointsOf(q) })})</b></p>
+            <div className={pointsOf(q) > 10 ? 'pp-space pp-space-lg' : 'pp-space'} />
+          </li>
+        ))}
+      </ol>
+      {withKey && (
+        <section className="pp-key" data-testid="exam-prep-sheet-key">
+          <h2>{t('prep.sheetKeyTitle')}</h2>
+          <ol>
+            {questions.map((q) => (
+              <li key={q.id}>
+                <p className="pp-answer">{q.answer}</p>
+                <ul>
+                  {q.rubric.map(([text, points]) => (
+                    <li key={text}>{text} <b>({t('prep.max', { points })})</b></li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <p className="pp-note">{t('prep.sheetNote')}</p>
+    </div>
+  );
+}
+
+function OpenRound({ round, setRound }: { round: Round; setRound: (r: Round | null) => void }) {
+  const { t } = useI18n();
+  const q = round.questions[round.index];
+  const ticks = round.ticks[q.id] ?? q.rubric.map(() => false);
+  const scoreOf = (item: OpenQuestion) => (round.ticks[item.id] ?? []).reduce((s, on, i) => s + (on ? item.rubric[i][1] : 0), 0);
+  const max = round.questions.reduce((s, item) => s + pointsOf(item), 0);
+  const total = round.questions.reduce((s, item) => s + scoreOf(item), 0);
+  const last = round.index === round.questions.length - 1;
+  const update = (patch: Partial<Round>) => setRound({ ...round, ...patch });
+
+  if (round.done) {
+    return (
+      <section className={card} data-testid="exam-prep-summary">
+        <h2 className="font-display text-[20px] font-extrabold text-[#1f4b4c]">{t('prep.summaryTitle')}</h2>
+        <p className="mt-2 text-[16px] font-bold text-[#1a3e3f]" data-testid="exam-prep-score">{t('prep.score', { score: total, max })}</p>
+        <p className="mt-1 text-[12px] leading-relaxed text-[#586871]">{t('prep.scoreNote')}</p>
+        <ul className="mt-4 grid gap-2">
+          {round.questions.map((item, i) => (
+            <li key={item.id} className="flex flex-wrap justify-between gap-2 rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] px-4 py-2.5 text-[13px] text-[#1f4b4c]">
+              <span>{t('prep.progress', { n: i + 1, total: round.questions.length })}</span>
+              <span className="font-bold" data-testid={`exam-prep-score-${i + 1}`}>{t('prep.points', { score: scoreOf(item), points: pointsOf(item) })}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" className={primary} onClick={() => setRound({ ...round, index: 0, shown: false, ticks: {}, texts: {}, done: false })} data-testid="button-prep-again">
+            {t('prep.again')}
+          </button>
+          <button type="button" className={secondary} onClick={() => setRound(null)} data-testid="button-prep-back">{t('prep.back')}</button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className={card} data-testid="exam-prep-round">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[13px] font-semibold text-[#9d5227]" data-testid="exam-prep-progress">{t('prep.progress', { n: round.index + 1, total: round.questions.length })}</p>
+        <button type="button" className="text-[12px] font-bold text-[#26726d] underline-offset-2 hover:underline" onClick={() => setRound(null)} data-testid="button-prep-leave">
+          {t('prep.back')}
+        </button>
+      </div>
+      {q.context && <p className="mt-3 whitespace-pre-line rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[14px] leading-relaxed text-[#1f4b4c]" data-testid="exam-prep-context">{q.context}</p>}
+      <p className="mt-3 text-[15px] font-bold leading-relaxed text-[#1a3e3f]" data-testid="exam-prep-prompt">
+        {q.prompt} <span className="whitespace-nowrap font-semibold text-[#586871]">({t('prep.max', { points: pointsOf(q) })})</span>
+      </p>
+      <label className="mt-3 block text-[13px] font-semibold text-[#1f4b4c]" htmlFor="prep-answer">{t('prep.yourAnswer')}</label>
+      <textarea
+        id="prep-answer"
+        className="mt-1 min-h-[120px] w-full rounded-[12px] border border-[#cfdedb] bg-[#ffffff] px-3 py-2 text-[14px] leading-relaxed text-[#1a3e3f] outline-none focus:border-[#2b807a]"
+        placeholder={t('prep.placeholder')}
+        value={round.texts[q.id] ?? ''}
+        onChange={(e) => update({ texts: { ...round.texts, [q.id]: e.target.value } })}
+        data-testid="exam-prep-answer"
+      />
+      {!round.shown ? (
+        <button type="button" className={`${primary} mt-3`} onClick={() => update({ shown: true })} data-testid="button-prep-show">{t('prep.show')}</button>
+      ) : (
+        <div className="mt-4 grid gap-3">
+          <div className="rounded-[12px] border border-[#cdeadf] bg-[#f0faf5] px-4 py-3" data-testid="exam-prep-model">
+            <p className="text-[13px] font-bold text-[#2b714e]">{t('prep.model')}</p>
+            <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-[#1f4b4c]">{q.answer}</p>
+          </div>
+          <div>
+            <p className="text-[13px] font-bold text-[#1f4b4c]">{t('prep.key')}</p>
+            <ul className="mt-2 grid gap-2">
+              {q.rubric.map(([text, points], i) => (
+                <li key={text}>
+                  <label className={`${chip(ticks[i])} w-full cursor-pointer py-2`} data-testid={`prep-rubric-${i + 1}`}>
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 accent-[#2b807a]"
+                      checked={ticks[i]}
+                      onChange={() => update({ ticks: { ...round.ticks, [q.id]: ticks.map((on, j) => (j === i ? !on : on)) } })}
+                    />
+                    <span className="flex-1">{text}</span>
+                    <span className="whitespace-nowrap font-bold">{t('prep.max', { points })}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[14px] font-bold text-[#1a3e3f]" data-testid="exam-prep-question-score">{t('prep.points', { score: scoreOf(q), points: pointsOf(q) })}</p>
+          </div>
+          <button
+            type="button"
+            className={primary}
+            onClick={() => (last ? update({ done: true }) : update({ index: round.index + 1, shown: false }))}
+            data-testid="button-prep-next"
+          >
+            {last ? t('prep.finish') : t('prep.next')}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}

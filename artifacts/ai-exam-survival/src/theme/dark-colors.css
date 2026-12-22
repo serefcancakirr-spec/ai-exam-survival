@@ -42,6 +42,7 @@
 :root.theme-dark .bg-\[\#ebfaf8\] { background-color: #112a27; }
 :root.theme-dark .bg-\[\#eff7f5\] { background-color: #16282a; }
 :root.theme-dark .bg-\[\#eff7f6\] { background-color: #16282a; }
+:root.theme-dark .bg-\[\#f0faf5\] { background-color: #182922; }
 :root.theme-dark .bg-\[\#f0fbfa\] { background-color: #152928; }
 :root.theme-dark .bg-\[\#f1f8f6\] { background-color: #17282a; }
 :root.theme-dark .bg-\[\#f1fcfa\] { background-color: #152a27; }
@@ -69,6 +70,7 @@
 :root.theme-dark .border-\[\#1d4748\] { border-color: #487172; }
 :root.theme-dark .border-\[\#225253\] { border-color: #406f70; }
 :root.theme-dark .border-\[\#2a7f7a\] { border-color: #026863; }
+:root.theme-dark .border-\[\#2b807a\] { border-color: #026862; }
 :root.theme-dark .border-\[\#2f8e87\] { border-color: #04645e; }
 :root.theme-dark .border-\[\#358a60\] { border-color: #026941; }
 :root.theme-dark .border-\[\#37aea6\] { border-color: #207771; }
@@ -83,6 +85,8 @@
 :root.theme-dark .border-\[\#c9e8d9\] { border-color: #2d4138; }
 :root.theme-dark .border-\[\#caebe7\] { border-color: #2a4240; }
 :root.theme-dark .border-\[\#cbe9da\] { border-color: #2e4138; }
+:root.theme-dark .border-\[\#cdeadf\] { border-color: #2d423a; }
+:root.theme-dark .border-\[\#cfdedb\] { border-color: #323e3c; }
 :root.theme-dark .border-\[\#cfe2de\] { border-color: #303f3c; }
 :root.theme-dark .border-\[\#d3e7e4\] { border-color: #30403e; }
 :root.theme-dark .border-\[\#d3ece0\] { border-color: #2e4239; }
@@ -116,8 +120,10 @@
 :root.theme-dark .border-white\/15 { border-color: color-mix(in oklab, #424242 15%, transparent); }
 :root.theme-dark .border-white\/30 { border-color: color-mix(in oklab, #424242 30%, transparent); }
 :root.theme-dark .border-white\/80 { border-color: color-mix(in oklab, #424242 80%, transparent); }
+:root.theme-dark .disabled\:text-\[\#596a72\]:disabled { color: #a1b0b8; }
 :root.theme-dark .focus-visible\:ring-\[\#3dbeb6\]\/50:focus-visible { --tw-ring-color: color-mix(in oklab, #3dbeb6 50%, transparent); }
 :root.theme-dark .focus\:bg-white:focus { background-color: #1f292a; }
+:root.theme-dark .focus\:border-\[\#2b807a\]:focus { border-color: #026862; }
 :root.theme-dark .focus\:border-\[\#37aea6\]:focus { border-color: #207771; }
 :root.theme-dark .focus\:border-\[\#3dbeb6\]:focus { border-color: #237974; }
 :root.theme-dark .focus\:ring-\[\#37aea6\]\/10:focus { --tw-ring-color: color-mix(in oklab, #37aea6 10%, transparent); }

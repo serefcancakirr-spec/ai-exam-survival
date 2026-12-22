@@ -1,0 +1,57 @@
+// Stage 33A: open-ended "yazılı" practice questions for grade 8 (written for the app, in the style of MEB's ülke geneli ortak yazılı
+// booklets: a short context, an open-ended or short-answer question with its points, a model answer and a scoring key).
+// The student checks their own answer against the key; nothing is saved. Topics = the grade 8 Quiz Center units.
+import { getQuizQuestionPool, type QuizQuestion, type QuizSubject } from './quiz-question-bank';
+import { ENGLISH_OPEN } from './exam-prep-grade8-english';
+import { HISTORY_OPEN } from './exam-prep-grade8-history';
+import { MATH_OPEN } from './exam-prep-grade8-math';
+import { RELIGION_OPEN } from './exam-prep-grade8-religion';
+import { SCIENCE_OPEN } from './exam-prep-grade8-science';
+import { TURKISH_OPEN } from './exam-prep-grade8-turkish';
+
+export type RubricItem = readonly [text: string, points: number];
+
+export type OpenQuestion = {
+  id: string;
+  subject: QuizSubject;
+  topic: string;
+  /** Context (may contain line breaks); empty when the question needs none. */
+  context: string;
+  prompt: string;
+  /** Model answer / solution shown after the student's own attempt. */
+  answer: string;
+  rubric: readonly RubricItem[];
+};
+
+export type OpenSeed = Omit<OpenQuestion, 'id' | 'subject'>;
+
+const BY_SUBJECT: [QuizSubject, string, OpenSeed[]][] = [
+  ['Turkish', 'turkish', TURKISH_OPEN],
+  ['Mathematics', 'mathematics', MATH_OPEN],
+  ['Science', 'science', SCIENCE_OPEN],
+  ['Revolution History', 'revolution-history', HISTORY_OPEN],
+  ['Religion', 'religion', RELIGION_OPEN],
+  ['English', 'english', ENGLISH_OPEN],
+];
+
+export const OPEN_QUESTIONS_8: OpenQuestion[] = BY_SUBJECT.flatMap(([subject, slug, seeds]) =>
+  seeds.map((seed, i) => ({ ...seed, id: `yazili8-${slug}-${i + 1}`, subject })),
+);
+
+export const pointsOf = (q: OpenQuestion) => q.rubric.reduce((sum, [, p]) => sum + p, 0);
+
+export function openQuestionsFor(subject: QuizSubject, topics: readonly string[]): OpenQuestion[] {
+  const chosen = new Set(topics);
+  return OPEN_QUESTIONS_8.filter((q) => q.subject === subject && chosen.has(q.topic));
+}
+
+/** Test provası: the chosen units' Quiz Center questions taken in turn (one unit → 10 questions, more units → 20). */
+export function prepTestQuestions(subject: QuizSubject, topics: readonly string[]): QuizQuestion[] {
+  const pools = topics.map((topic) => getQuizQuestionPool('8', subject, topic, 'medium'));
+  const count = topics.length > 1 ? 20 : 10;
+  const out: QuizQuestion[] = [];
+  for (let i = 0; out.length < count && pools.some((pool) => i < pool.length); i += 1) {
+    for (const pool of pools) if (i < pool.length && out.length < count) out.push(pool[i]);
+  }
+  return out.length >= count ? out : out.slice(0, out.length >= 10 ? 10 : 5);
+}
