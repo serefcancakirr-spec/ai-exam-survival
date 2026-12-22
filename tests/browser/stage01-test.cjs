@@ -132,12 +132,13 @@ const settle = (page) => page.waitForTimeout(900); // lets smooth scrolling fini
   // ---------- Menu (tablet portrait + phone: the ☰ menu) ----------
   for (const vpName of ['tablet-portrait', 'phone']) {
     const { context, page } = await newPage(browser, VIEWPORTS[vpName]);
-    await check(`[${vpName}] ☰ menu lists Home + 6 tools and each link opens its page`, async () => {
-      for (const tool of TOOLS) {
+    // Stage 35B: the menu also has the Dictionary (Home + 6 tools + Dictionary + "Browse all tools" = 9 links).
+    await check(`[${vpName}] ☰ menu lists Home + 6 tools + Dictionary and each link opens its page`, async () => {
+      for (const tool of [...TOOLS, { path: '/dictionary', h1: 'Dictionary' }]) {
         await page.goto(BASE + '/');
         await page.locator('[data-testid="button-mobile-menu"]').click();
         const links = await page.locator('#mobile-navigation a').count();
-        assert(links === 8, `expected 8 menu links, found ${links}`);
+        assert(links === 9, `expected 9 menu links, found ${links}`);
         await page.locator(`[data-testid="link-mobile-${tool.path.slice(1)}"]`).click();
         await settle(page);
         assert((await h1(page)) === tool.h1, `menu link went to "${await h1(page)}"`);

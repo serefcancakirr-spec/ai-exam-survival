@@ -44,6 +44,7 @@ import { PassageBlock } from './english-passage-view';
 import { QuizPrompt } from './quiz-prompt';
 import { ExamMode } from './exam-mode';
 import { MistakeNotebook } from './mistakes-notebook';
+import { FocusModeBox, useFocusMode } from '@/focus/focus-mode';
 import { UnitReport } from './unit-report';
 import { ExamPrep } from './exam-prep';
 import { hasUnitReport } from './unit-report-model';
@@ -577,6 +578,9 @@ function QuizQuestionCard({
   const question = localizeQuestion(rawQuestion, lang);
   const progress = Math.round(((index + 1) / total) * 100);
   const isLastQuestion = index === total - 1;
+  // Stage 35C: focus mode started during this quiz ends when the quiz ends (handed in or left).
+  const { stop: stopFocusMode } = useFocusMode();
+  useEffect(() => () => stopFocusMode('quiz'), [stopFocusMode]);
 
   return (
     <SectionCard
@@ -616,6 +620,9 @@ function QuizQuestionCard({
           className="h-full rounded-full bg-gradient-to-r from-[#2f8e87] to-[#368f62] transition-all"
           style={{ width: `${progress}%` }}
         />
+      </div>
+      <div className="mt-3">
+        <FocusModeBox source="quiz" compact />
       </div>
 
       <PassageBlock question={question} mode="quiz" />

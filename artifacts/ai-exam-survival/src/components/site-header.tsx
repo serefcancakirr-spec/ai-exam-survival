@@ -70,8 +70,7 @@ export default function SiteHeader() {
             <Link
               key={item.id}
               href={item.href}
-              // Stage 35B: "Sözlük" fits in the top bar only on wide screens (xl); narrower screens reach it from the menu and the home page.
-              className={`${item.id === 'dictionary' ? 'hidden xl:inline' : ''} whitespace-nowrap text-[13px] font-semibold text-[#586871] transition-colors hover:text-[#26726d]`}
+              className="whitespace-nowrap text-[13px] font-semibold text-[#586871] transition-colors hover:text-[#26726d]"
               data-testid={`link-nav-${item.id}`}
             >
               {t(item.label)}
@@ -93,7 +92,8 @@ export default function SiteHeader() {
           <Link
             href="/#all-tools"
             onClick={goToAllTools}
-            className="hidden items-center gap-2 rounded-full bg-[#2b807a] px-5 py-3 text-[13px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#297a75] sm:inline-flex"
+            // Stage 35B (teacher's choice): hidden on 1024–1279 px screens so "Sözlük" fits in the top bar; "Diğer araçlar" goes to the same place.
+            className="hidden items-center gap-2 rounded-full bg-[#2b807a] px-5 py-3 text-[13px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#297a75] sm:inline-flex lg:hidden xl:inline-flex"
             data-testid="link-explore-tools"
           >
             {t('nav.exploreTools')} <ArrowRight size={15} />

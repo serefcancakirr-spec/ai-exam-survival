@@ -6,6 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import AboutPage, { FooterAboutLink } from '@/pages/about-page';
 import DictionaryPage from '@/pages/dictionary-page';
+import { FocusModeProvider } from '@/focus/focus-mode';
 import { MentiChat } from '@/components/menti-chat';
 import { InstallAppButton, UpdateNotice } from '@/pwa/pwa-ui';
 import { GuideButton, UsageGuide } from '@/guide/usage-guide';
@@ -339,6 +340,7 @@ function App() {
       <LanguageProvider>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <FocusModeProvider>
           <ScrollManager />
           <SiteHeader />
           <Router />
@@ -346,6 +348,7 @@ function App() {
           <UpdateNotice />
           <UsageGuide />
           <VisitTracker />
+          </FocusModeProvider>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

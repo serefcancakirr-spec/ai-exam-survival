@@ -2,6 +2,7 @@
 // exam with five options, net per test (correct − wrong ÷ 4) and an explained review. No scores, rankings or estimates.
 // Saved only in this browser under EXAM_STORAGE_KEY (last 20 results + the exam in progress, so a reload does not lose it).
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { FocusModeBox, useFocusMode } from '@/focus/focus-mode';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Eraser, Flag, GraduationCap } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
@@ -277,6 +278,9 @@ function ExamRunner({ exam, onChange, onFinish }: { exam: RunningExam; onChange:
   const left = secondsLeft(exam, now);
   const [confirming, setConfirming] = useState(false);
   const finishedRef = useRef(false);
+  // Stage 35C: focus mode started during this exam ends when the exam ends.
+  const { stop: stopFocusMode } = useFocusMode();
+  useEffect(() => () => stopFocusMode('exam'), [stopFocusMode]);
 
   useEffect(() => {
     if (left === 0 && !finishedRef.current) {
@@ -322,6 +326,9 @@ function ExamRunner({ exam, onChange, onFinish }: { exam: RunningExam; onChange:
         >
           <Clock3 size={20} aria-hidden="true" /> {formatClock(left)}
         </p>
+      </div>
+      <div className="mt-3">
+        <FocusModeBox source="exam" compact />
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={t('exam.sectionsLabel')}>
