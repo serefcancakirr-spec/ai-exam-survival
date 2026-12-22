@@ -19,8 +19,8 @@ Reply in the language the teacher writes in (usually Turkish).
   `PORT=4180 BASE_PATH=/ pnpm run build` and `PORT=4180 BASE_PATH=/ pnpm run serve` (both variables are required).
 - Typecheck: `pnpm run typecheck` in `artifacts/ai-exam-survival`.
 - All tests (typecheck, build, logic tests, browser tests): `bash tests/run-tests.sh` from the repository root.
-  Expected today: logic 355/355; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
-  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter; stage29a-test 7/7: wrong-answer notebook; stage29b-test 7/7: back up and restore; stage29c-test 11/11: dark mode; stage30-test 9/9: grade 12 YKS questions in Quiz Center; stage31a-test 6/6: grade 8 unit decks; stage31b1-test 6/6: grade 8 Matematik and Fen per unit in Quiz Center; stage31b2-test 7/7: grade 8 Türkçe, İnkılap and Din per unit; stage31b3-test 6/6: grade 8 English per unit; stage32-test 9/9: grade 8 unit report; stage33a-test 9/9: grade 8 written exam prep and printing).
+  Expected today: logic 365/365; browser stage01 59 pass + 3 known old failures, all other suites 0 failures
+  (stage09-test 18/18 twice: github.io sub-folder and custom domain; stage10-test 23/23: Menti; stage11-test 19/19: Turkish content; stage13-test 26/26: focus timer and moods; stage14-test 13/13: deck names and study advice; stage15-test 31/31: grade 9, 10 and 11 MEB questions; stage17-test 15/15: About and Privacy; stage18-test 21/21: Menti chat; stage20-test 30/30: readable text (WCAG AA) and the Stage 26 "Sakin turkuaz" look; stage21-test 10/10: English levels and level decks; stage21b-test 9/9: English reading and listening; stage22-test 10/10: TYT exam mode; stage22b-test 7/7: AYT Sayısal exams; stage22b2-test 8/8: AYT Sözel, EA and full AYT; stage22b2b-test 8/8: Felsefe and Din Kültürü in Quiz Center; stage22c-test 8/8: YDT; stage22c2-test 5/5: YDT in the real booklet layout; stage22d-test 5/5: YDT word decks; stage22e-test 5/5: English grade decks; stage22f-test 5/5: Mathematics and science grade decks; stage22g-test 5/5: social sciences and literature grade decks; stage23-test 6/6 twice: install as an app, offline, new version notice; stage24-test 8/8: "Nasıl kullanılır?" guide; stage25-test 6/6: Turkish subjects in Study Planner and Exam Calendar; stage27a-test 5/5: grade 8 and LGS questions; stage27b-test 6/6: LGS practice exams; stage27c-test 6/6: grade 8 decks; stage28a-test 6/6: countdown and streak on the home page; stage28b-test 7/7: GoatCounter visitor counter; stage29a-test 7/7: wrong-answer notebook; stage29b-test 7/7: back up and restore; stage29c-test 11/11: dark mode; stage30-test 9/9: grade 12 YKS questions in Quiz Center; stage31a-test 6/6: grade 8 unit decks; stage31b1-test 6/6: grade 8 Matematik and Fen per unit in Quiz Center; stage31b2-test 7/7: grade 8 Türkçe, İnkılap and Din per unit; stage31b3-test 6/6: grade 8 English per unit; stage32-test 9/9: grade 8 unit report; stage33a-test 9/9: grade 8 written exam prep and printing; stage34-test 10/10: exam schedule from a photo).
   Every browser test except stage24 runs with `tests/browser/guide-seen.cjs` (the app reads the guide as seen, nothing is written, so it does not open over the page).
   Add new tests for each stage under `tests/model` (node:test, TypeScript) or `tests/browser` (Playwright, clock fixed to 5 Nov 2026, Europe/Istanbul).
 - Pages: Home, Study Planner, Quiz Center, Smart Flashcards, Exam Calendar (month view + preparation steps), AI Study Coach (rule-based, no live AI), Progress Tracker, About and Privacy (`/about`, Stage 17).
@@ -413,6 +413,37 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
 - No new storage key. Texts `prep.*` keys. The ODSGM "Ortak Yazılı Sınav Sistemi" (2026-2027) covers grades 5–7 and 9–11, not grade 8
   (checked on odsgm.meb.gov.tr, allowed in the environment).
 
+## Exam schedule from a photo (Stage 34; teacher chose 1A = on-device reading, 2A = calendar + plan, 1B = box on Exam Calendar + link on Study Planner, 3A = choose the class)
+- `src/pages/exam-scan.tsx` (`ExamScan`): box "Yazılı takvimini fotoğraftan ekle" (`exam-scan`, `id="scan"`) on Exam Calendar under the month view;
+  Study Planner has a small link box above its first card (`planner-scan-link`, `link-planner-scan` → `/exam-calendar#scan`).
+  Steps (`data-step`): idle (photo button `button-scan-photo` = `input-scan-photo accept="image/*"`, camera or gallery; `button-scan-type` = type by hand)
+  → reading (progress) → check (editable rows `scan-date-n`, `scan-subject-n`, `scan-slot-n`, remove `button-scan-remove-n`, `button-scan-add-row`,
+  grade `select-scan-grade`, class picker `button-scan-group-n` when the photo has several classes; orange = unsure or empty; nothing saved)
+  → "Takvime ekle" (`button-scan-save`) → "Çalışma programını oluşturayım mı?" (daily minutes, `button-scan-plan`; with a plan: warning
+  `exam-scan-replace` "Yeni plan onun yerine geçer"; unreadable plan: note, no button, never written over) → done (`link-scan-planner`).
+- Reading (`exam-scan-ocr.ts`): tesseract.js 5.1.1 (Apache-2.0), loaded only on the first photo (dynamic import), Turkish `tur` 4.0.0_best_int.
+  The worker, engine (SIMD and plain) and language file are the site's own files under `ocr/` (copied from node_modules at build time by
+  `pwa/ocr-plugin.ts`; about 6 MB downloaded once), never a CDN; `cacheMethod: 'none'` (no IndexedDB). The service worker does not precache
+  them (`vite-plugin.ts` skips `ocr/`) but keeps them in `ai-exam-survival-ocr-5.1.1` once used, so it works offline later (rename the cache
+  when the library changes). The photo is drawn on a canvas, cleaned (`exam-scan-image.ts`: black-and-white by local light, table lines removed)
+  and read with PSM 4 + rotateAuto; when the cleaned copy gives fewer than 3 date rows the photo itself is read too and the better text is used.
+  The photo is never uploaded or saved.
+- Parser `exam-scan-model.ts` (pure, tested): dates 05.01.2027, 5/1/2027, 05-01-27, 5 Ocak 2027, and 5.1 / 5 Ocak without a year (next one
+  from a month ago); subjects from Turkish school names to the saved names (İnkılap → Revolution History, Türk Dili ve Edebiyatı → Literature,
+  Fen Bilimleri → Science; Sosyal Bilgiler, Görsel Sanatlar, Müzik … → Other with the name as title); time HH:MM or "N. ders" (saved in notes);
+  grade from "8. SINIFLAR" or the chosen class; "2. yazılı" round from the title. Grade columns ("7. SINIF 8. SINIF") split by cells; dates read
+  as their own block are used in order (orange unless the day name matches). A wrong day name or a date far away = orange.
+- Saving: ordinary exams in `exam-calendar:v1` (title "Türkçe 2. yazılı" / "Turkish 2. written exam" in the language in use; same grade +
+  subject + date = skipped). The plan uses the planner's own `generateWeeklyStudyTasks` (`planFromExams`: one subject per subject with its first
+  exam from tomorrow on, difficulty medium, topics "Yazılı konularını tekrar et") and is written to `study-planner:v1` only after "Evet".
+  No new storage key. Texts `scan.*`; `about.privacy7` says the photo is read only on the device.
+- The teacher sent a real school schedule (22 Dec 2026): "5.Oca.26" dates (short month names; the reader sometimes gives "0ca" / "0Oca"),
+  the year 26 written for January 2027 (fixed by the day names: `fixedYear`, note `exam-scan-year-fixed`), electives "SEÇ. …", Sosyal Bilgiler and
+  Teknoloji ve Tasarım (→ "Other" with their names; two "Other" exams on one day are kept apart by title), classes 8A–8D on every row (no picker),
+  one date read as "4 60326" (guessed from its day name and the next row, orange). All 10 exams right. Lessons and dates read as two blocks
+  are paired in order (sure only when the counts match). The photo is not stored; its OCR text is in `stage34-model`.
+- Test photos `tests/data/stage34/` (made for the tests, see its README; `school-real-layout` copies the teacher's school layout without its name and logos).
+
 ## Countdown and streak on the home page (Stage 28A; teacher chose 1A = LGS and YKS both, 2A = home page only)
 - `src/pages/home-today-model.ts` (pure, tested) and `src/pages/home-today.tsx` (`HomeToday`, in `App.tsx` right under the home hero):
   card "Sınavlara kalan gün" (`home-countdown`: `countdown-lgs-days`, `countdown-yks-days`, nearest Exam Calendar exam `countdown-calendar`)
@@ -625,10 +656,10 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   31B-3 English per unit (1A, samples approved): built and tested, backup tag `backup/before-stage-31b3` (local only); merged into `main` (PR #49), deployed, tested on the tablet and approved by the teacher. Stage 31 is done.
 - Stage 32 ("Ünite karnem", grade 8 unit report; plan 1A 2A, samples approved): built and tested, backup tag `backup/before-stage-32` (local only); merged into `main` (PR #50), deployed, tested on the tablet and approved by the teacher ("Çalışıyor").
 - Stage 33 ("Sınav dönemi"; teacher: grade 8 exam prep, grades 9–11 Maarif; plan 1A 2B 3B 4A): 33A grade 8 (samples approved, 1B = 3 open-ended
-  questions per unit, plus printing): built and tested, backup tag `backup/before-stage-33a` (local only). Next, order chosen by the teacher (3A):
+  questions per unit, plus printing): built and tested, backup tag `backup/before-stage-33a` (local only); merged into `main` (PR #51), deployed. Next, order chosen by the teacher (3A):
   Stage 34 exam dates from a photo → study plan (1A = on-device OCR with Tesseract, photo never leaves the device, check screen before saving;
-  2A = add to Exam Calendar and build the Study Planner plan, ask before replacing a plan; plan and samples first), then 33B grades 9–11
-  Maarif open-ended questions in the ODSGM ortak yazılı format (plan and samples first).
+  2A = add to Exam Calendar and build the Study Planner plan, ask before replacing a plan; plan 1B 2 3A approved): built and tested, backup tag
+  `backup/before-stage-34` (local only). Then 33B grades 9–11 Maarif open-ended questions in the ODSGM ortak yazılı format (plan and samples first).
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
   saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).

@@ -39,6 +39,7 @@ import {
 import { monthOf, shiftMonth, type MonthRef } from './exam-calendar-month';
 import ExamMonthView from './exam-month-view';
 import ExamPrepPanel from './exam-prep-panel';
+import { ExamScan } from './exam-scan';
 import {
   EXAM_PREP_STORAGE_KEY,
   STUDY_PLANNER_KEY_READ_ONLY,
@@ -135,7 +136,8 @@ function loadExamPrep(): PrepLoadResult {
   }
 }
 
-/** Reads the Study Planner's saved plan. Read only: the calendar never writes to it. */
+/** Reads the Study Planner's saved plan. The calendar itself never writes to it; only the Stage 34 photo box (exam-scan.tsx)
+ *  does, after the student taps "Evet, programımı oluştur". */
 function readStudyPlanner(): StudyPlannerData | null {
   try {
     return readPlannerData(window.localStorage.getItem(STUDY_PLANNER_KEY_READ_ONLY));
@@ -782,6 +784,16 @@ export default function ExamCalendarPage() {
           onAddOnDate={(date) => openAddForm(date)}
         />
       </Panel>
+
+      <ExamScan
+        exams={data.exams}
+        today={today}
+        defaultGrade={planner?.grade ?? ''}
+        onAdd={(added) => {
+          if (added.length) setData((current) => ({ ...current, exams: [...current.exams, ...added] }));
+        }}
+        onPlannerSaved={() => setPlanner(readStudyPlanner())}
+      />
 
       <div className="grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
         <Panel

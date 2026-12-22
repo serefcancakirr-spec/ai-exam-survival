@@ -32,6 +32,8 @@ export function pwaPlugin(): Plugin {
       const files: string[] = [];
       for (const [name, item] of Object.entries(bundle)) {
         if (name.endsWith('.map')) continue;
+        // Stage 34: the reading files (about 6 MB) are kept only after a photo is read (service worker, OCR cache).
+        if (name.startsWith('ocr/')) continue;
         files.push(name);
         hash.update(name).update(item.type === 'chunk' ? item.code : item.source);
       }

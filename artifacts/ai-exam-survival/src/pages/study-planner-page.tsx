@@ -11,6 +11,7 @@ import {
   Sparkles,
   Trash2,
   X,
+  ScanText,
 } from 'lucide-react';
 import { Link } from 'wouter';
 import { FooterAboutLink } from './about-page';
@@ -489,6 +490,22 @@ export default function StudyPlannerPage() {
   return (
     <PlannerFrame storageUnavailable={Boolean(storageMessage)}>
       <div className="space-y-5 sm:space-y-6">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-4 py-3"
+          data-testid="planner-scan-link"
+        >
+          <p className="flex min-w-0 flex-1 items-center gap-2.5 text-[13px] leading-relaxed text-[#4d5b61]">
+            <ScanText size={18} className="shrink-0 text-[#9d5227]" aria-hidden="true" />
+            {t('scan.plannerLink')}
+          </p>
+          <Link
+            href="/exam-calendar#scan"
+            className="inline-flex min-h-10 items-center rounded-[10px] border border-[#caebe7] bg-[#f1fcfa] px-3.5 text-[12px] font-bold text-[#26726d] hover:bg-[#e7f8f6]"
+            data-testid="link-planner-scan"
+          >
+            {t('scan.plannerLinkButton')}
+          </Link>
+        </div>
         <PlannerCard
           eyebrow={t('planner.detailsEyebrow')}
           title={t('planner.detailsTitle')}
