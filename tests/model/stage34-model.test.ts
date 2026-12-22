@@ -60,6 +60,65 @@ Perşembe        İngilizce                İngilizce
 
 const brief = (rows: ScanRow[]) => rows.map((r) => [r.date, r.subject || '?', r.slot, r.group && `[${r.group}]`, r.label && `"${r.label}"`, r.unsure.length ? `!${r.unsure.join(',')}` : ''].filter(Boolean).join(' '));
 
+// Text Tesseract read from a real school schedule photo the teacher sent (school name and logo not read): short month names
+// ("5.Oca.26", "12.0ca.26" with a zero), the year 26 written for January 2027, electives ("SEÇ."), class labels 8A–8D on every row,
+// and one date that could not be read ("4 60326").
+const REAL_SCHOOL = `2026-2027 EĞİTİM-ÖĞRETİM YILI
+1. DÖNEM 2. YAZILI SINAV TAKVİMİ
+
+8. SINIFLAR
+
+DERS                              SINAV TARİHİ              GÜN                                 SINAV OLACAK GRUP
+SEÇ.KÜLTÜR VE MEDENİYETİMİZE YÖN — 4 60326 PAZARTESİ SA    sB    sc    s0
+TÜRKÇE                                5.Oca.26                 SALI                   BA                8B                8c                8D
+MATEMATİK                             6.Oca.26           ÇARŞAMBA            SA                8B                8c                8D
+SOSYAL BİLGİLER                     8.Oca.26              CUMA               BA              8B              8c              8D
+FEN BİLİMLERİ                    11.Oca.26        PAZARTESİ          BA             8B             8c             8D
+TEKNOLOJİ VE TASARIM                  12.Oca.26                SALI                   SA                8B                8c                8D
+SEÇ. YABANCI DİL                       12.0ca.26                SALI                   BA                8B                8c                8D
+YABANCI DİL                           13.Oca.26          ÇARŞAMBA            BA                8B                sc                8D
+SEÇ. MASALLAR VE DESTANLARIMIZ        14.Oca.26          PERŞEMBE             BA                8B                sc                8D
+
+DİN KÜLTÜRÜ VE AHLAK BİLGİSİ          15.0ca.26    |        CUMA               BA              8B              8C              8D`;
+
+test('real school schedule: short month names, the wrong year fixed by the day names, electives as "Other", unreadable date guessed', () => {
+  assert.equal(findDate('5.Oca.26', TODAY)?.date, '2026-01-05');
+  assert.equal(findDate('12.0ca.26', TODAY)?.date, '2026-01-12', 'zero read for the letter O');
+  assert.equal(findDate('3 Şub 2027', TODAY)?.date, '2027-02-03');
+  const result = parseSchedule(REAL_SCHOOL, TODAY);
+  assert.deepEqual(result.fixedYear, { from: 2026, to: 2027 });
+  assert.equal(result.grade, '8');
+  assert.equal(result.round, '2');
+  assert.deepEqual(result.groups, [], 'every row is for all four classes');
+  assert.deepEqual(brief(result.rows), [
+    '2027-01-04 Other "Seç.Kültür ve Medeniyetimize Yön" !date',
+    '2027-01-05 Turkish',
+    '2027-01-06 Mathematics',
+    '2027-01-08 Other "Sosyal Bilgiler"',
+    '2027-01-11 Science',
+    '2027-01-12 Other "Teknoloji ve Tasarım"',
+    '2027-01-12 Other "Seç. Yabancı Dil"',
+    '2027-01-13 English',
+    '2027-01-14 Other "Seç. Masallar ve Destanlarımız"',
+    '2027-01-15 Religion',
+  ]);
+  // The same table read as two blocks (all lessons first, then all dates): paired in order, sure because the counts match.
+  const lessons = REAL_SCHOOL.split('\n').filter((l) => /^[A-ZÇĞİÖŞÜ]/.test(l) && !/SINAV|EĞİTİM|DÖNEM/.test(l)).map((l) => l.split(/\s{2,}| — /)[0]);
+  const dates = ['4.Oca.26 PAZARTESİ BA', '5.Oca.26 SALI BA', '6.Oca.26 ÇARŞAMBA', '8.Oca.26 CUMA', '11.Oca.26 PAZARTESİ', '12.0ca.26 SALI',
+    '12.0ca.26 SALI', '13.0Oca.26 ÇARŞAMBA', '14.0ca.26 PERŞEMBE', '15.0ca.26 CUMA'];
+  const blocks = parseSchedule(`DERS\n${lessons.join('\n')}\n8. SINIFLAR\nSINAV TARİHİ GÜN\n${dates.join('\n')}`, TODAY);
+  assert.deepEqual(brief(blocks.rows).map((r) => r.replace(/ ".*"/, '')), [
+    '2027-01-04 Other', '2027-01-05 Turkish', '2027-01-06 Mathematics', '2027-01-08 Other', '2027-01-11 Science',
+    '2027-01-12 Other', '2027-01-12 Other', '2027-01-13 English', '2027-01-14 Other', '2027-01-15 Religion',
+  ]);
+  const short = parseSchedule(`TÜRKÇE\nMATEMATİK\n5.Oca.27 SALI`, TODAY);
+  assert.deepEqual(brief(short.rows), ['2027-01-05 Turkish !date', 'Mathematics !date'], 'fewer dates than lessons → orange');
+  // Two "Other" exams on the same day stay two exams (their titles differ).
+  let n = 0;
+  const { added } = examsFromRows(result.rows, '8', [], (subject, label) => label || subject, () => `e${(n += 1)}`, 'now');
+  assert.equal(added.length, 10);
+});
+
 test('the three approved date formats and a date without a year', () => {
   assert.equal(findDate('05.01.2027 Salı Türkçe', TODAY)?.date, '2027-01-05');
   assert.equal(findDate('5/1/2027 Matematik', TODAY)?.date, '2027-01-05');

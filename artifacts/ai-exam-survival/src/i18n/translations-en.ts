@@ -732,6 +732,7 @@ export const EN = {
   "scan.subject": "Subject",
   "scan.slot": "Time or lesson",
   "scan.slotHint": "Time",
+  "scan.yearFixed": "The schedule says {from}, but the day names fit {to}, so the year was changed to {to}. Please check.",
   "scan.chooseSubject": "Choose a subject",
   "scan.chooseFor": "Choose: “{label}”",
   "scan.remove": "Remove this row",

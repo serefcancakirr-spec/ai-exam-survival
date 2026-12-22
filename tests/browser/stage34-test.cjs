@@ -158,6 +158,23 @@ const PLAN = JSON.stringify({
     await context.close();
   });
 
+  await check('[tr] a school schedule like the teacher\'s photo ("5.Oca.26", year 26, electives, 8A–8D): 10 exams, year fixed to 2027 with a note', async () => {
+    const { context, page } = await open(browser);
+    await readPhoto(page, 'school-real-layout.jpg');
+    const got = await rows(page);
+    assert(got.length === 10, 'ten rows: ' + got.join(' / '));
+    assert(got[1] === '2027-01-05 | Turkish | ' && got[9] === '2027-01-15 | Religion | ', 'rows: ' + got.join(' / '));
+    assert(got.filter((r) => r.includes('| Other |')).length === 5, 'electives and other lessons as Other');
+    assert((await tid(page, 'exam-scan-year-fixed').innerText()).includes('2026') , 'year note');
+    assert(!(await tid(page, 'exam-scan-groups').count()), 'no class picker: every row is for all classes');
+    await tid(page, 'button-scan-save').click();
+    const cal = await read(page, CAL_KEY);
+    assert(cal.exams.length === 10, 'ten exams saved: ' + cal.exams.length);
+    const titles = cal.exams.map((e) => e.title);
+    assert(titles.includes('Teknoloji ve Tasarım 2. yazılı') && titles.includes('Seç. Yabancı Dil 2. yazılı') && titles.includes('İngilizce 2. yazılı'), titles.join(', '));
+    await context.close();
+  });
+
   await check('[tr] typed by hand: empty fields are orange, a row can be removed, the same exams are not added twice', async () => {
     const { context, page } = await open(browser, { seed: { [CAL_KEY]: JSON.stringify({ version: 1, exams: [{ id: 'e1', subject: 'Mathematics', grade: '10', title: 'Matematik', date: '2027-01-06', time: '', notes: '', createdAt: '2026-11-01T00:00:00.000Z' }] }) } });
     await tid(page, 'button-scan-type').click();

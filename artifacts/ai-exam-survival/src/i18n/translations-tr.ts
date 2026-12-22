@@ -731,6 +731,7 @@ export const TR: Record<MessageKey, string> = {
   "scan.subject": "Ders",
   "scan.slot": "Saat veya ders saati",
   "scan.slotHint": "Saat",
+  "scan.yearFixed": "Takvimde yıl {from} yazılmış, ama gün adları {to} yılına uyuyor; bu yüzden yıl {to} yapıldı. Lütfen kontrol et.",
   "scan.chooseSubject": "Ders seç",
   "scan.chooseFor": "Seç: “{label}”",
   "scan.remove": "Bu satırı sil",

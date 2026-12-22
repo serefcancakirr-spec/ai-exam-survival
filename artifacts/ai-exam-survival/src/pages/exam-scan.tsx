@@ -129,7 +129,7 @@ export function ExamScan({
   }
 
   function typeRows() {
-    setStep({ kind: 'check', result: { rows: [emptyRow()], groups: [], grade: '', round: '' }, group: '', grade: fallbackGrade, note: '', tried: false });
+    setStep({ kind: 'check', result: { rows: [emptyRow()], groups: [], grade: '', round: '', fixedYear: null }, group: '', grade: fallbackGrade, note: '', tried: false });
   }
 
   const titleFor = (round: string) => (subject: ExamSubject, label: string) => {
@@ -187,6 +187,11 @@ export function ExamScan({
           {t('scan.found', { count: ready.length })}
         </h2>
         <p className="mt-1 text-[13px] leading-relaxed text-[#4d5b61]">{t('scan.checkIntro')}</p>
+        {result.fixedYear && (
+          <p className="mt-2 rounded-[12px] bg-[#fff8f1] px-3 py-2 text-[13px] text-[#7a4320]" data-testid="exam-scan-year-fixed">
+            {t('scan.yearFixed', { from: result.fixedYear.from, to: result.fixedYear.to })}
+          </p>
+        )}
         {step.note && <p className="mt-2 rounded-[12px] bg-[#fff8f1] px-3 py-2 text-[13px] text-[#7a4320]" data-testid="exam-scan-note">{step.note}</p>}
 
         {needGroup && (

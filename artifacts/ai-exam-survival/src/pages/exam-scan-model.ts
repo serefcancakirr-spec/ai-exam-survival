@@ -34,6 +34,8 @@ export type ScanResult = {
   grade: ExamGrade | '';
   /** "2" when the title says "2. YAZILI"; '' otherwise. */
   round: string;
+  /** Years written wrongly and set by the day names (e.g. 2026 → 2027); null when none. */
+  fixedYear: { from: number; to: number } | null;
 };
 
 /** Lower case, Turkish letters folded to plain Latin, common OCR mix-ups smoothed. */
@@ -57,6 +59,8 @@ export function fold(text: string) {
 
 // Subject names as they appear on school schedules (folded). Longer, more specific names first.
 const SUBJECT_ALIASES: Array<[RegExp, ExamSubject]> = [
+  // Electives ("SEÇ. YABANCI DİL", "Seçmeli Matematik Uygulamaları"): their own lesson, saved as "Other" with the name read.
+  [/\bsec(?:meli\b|\.)\s?[a-z][^\d|]*/, 'Other'],
   [/\b(t\.?\s?c\.?\s*)?inkilap\b|\bataturkculuk\b|\binkilap tarihi\b/, 'Revolution History'],
   [/\bturk dili( ve edebiyati)?\b|\bedebiyat\b|\btde\b/, 'Literature'],
   [/\bdin kulturu\b|\bdin kult\b|\bahlak bilgisi\b|\bdkab\b/, 'Religion'],
@@ -98,7 +102,7 @@ export function subjectsIn(text: string): Array<{ subject: ExamSubject; at: numb
 const MONTHS = ['ocak', 'subat', 'mart', 'nisan', 'mayis', 'haziran', 'temmuz', 'agustos', 'eylul', 'ekim', 'kasim', 'aralik'];
 const DAYS = ['pazar', 'pazartesi', 'sali', 'carsamba', 'persembe', 'cuma', 'cumartesi'];
 
-const DAY_WORDS = /(?<!\p{L})(pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cumartesi|cuma|pazar|pzt|çrş|prş|cmt)(?!\p{L})/giu;
+const DAY_WORDS = /(?<!\p{L})(pazartes[iİ]|sal[ıIi]|çarşamba|carsamba|perşembe|persembe|cumartes[iİ]|cuma|pazar|pzt|çrş|prş|cmt)(?!\p{L})/giu;
 const MONTH_DATE = /\d{1,2}\s+(ocak|şubat|subat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik)(\s+\d{4})?/gi;
 
 /** The text of a line or cell without its date, day name and time: what is left is the lesson name. */
@@ -111,13 +115,22 @@ function lessonText(text: string, date: { at: number; end: number } | null) {
       .replace(/\b(\d{1,2})\s?\.\s?ders\b/gi, ' ')
       .replace(/\b\d{1,2}[:.]\d{2}\b/g, ' ')
       .replace(DAY_WORDS, ' ')
-      .replace(/^[^\p{L}]+|[^\p{L}.)]+$/gu, ''),
+      .replace(/(?<![\p{L}\d])\d{1,2}\s?[-/]?\s?\p{L}(?!\p{L})/gu, ' ') // class labels such as 8A, 8-B
+      .replace(/(?<![\p{L}\d.])\d[\d\s]*(?![\p{L}\d.])/gu, ' ') // numbers left from a date that could not be read
+      .replace(/^[^\p{L}]+|[^\p{L}.)]+$/gu, '')
+      .replace(/(\s+\S{1,2})+$/u, ''), // stray marks at the end ("BA", "sc")
   );
 }
 
 /** The words of a line where a subject was found (same positions after `fold`, which keeps one letter per letter). */
 function subjectsLabel(line: string, found: { at: number; end: number }) {
   return cleanLabel(line.replace(/\s+/g, ' ').trim().slice(found.at, found.end));
+}
+
+function addDays(date: string, days: number) {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -150,14 +163,18 @@ export function findDate(line: string, today: string): { date: string; at: numbe
     if (y < 100) y += 2000;
     if (validDay(y, mo, d)) return { date: key(y, mo, d), at: m.index, end: m.index + m[0].length };
   }
-  const folded = fold(line);
-  const named = /\b(\d{1,2})\s+([a-z]+)(?:\s+(\d{4}))?/g;
+  // Month names, also short ones with dots ("5 Ocak 2027", "5.Oca.26"); a zero read for the letter O ("0ca") is accepted.
+  // One letter in, one letter out, so the positions match the line.
+  const folded = [...line].map((c) => fold(c) || ' ').join('').replace(/(?<=\d\s?[.\-/ ]\s?)0(?=o[a-z])/g, ' ').replace(/(?<=\d\s?[.\-/ ]\s?)0(?=[a-z]{2})/g, 'o');
+  const named = /(?<!\d)(\d{1,2})\s?[.\-/ ]\s?([a-z]{3,})(?:\s?[.\-/ ]\s?(\d{4}|\d{2})(?!\d))?/g;
   for (let m = named.exec(folded); m; m = named.exec(folded)) {
-    const mo = MONTHS.findIndex((name) => m![2].startsWith(name.slice(0, 3)) && name.startsWith(m![2].slice(0, 3)) && Math.abs(name.length - m![2].length) <= 2) + 1;
+    const word = m[2];
+    const mo = MONTHS.findIndex((name) => (word.length === 3 ? name.startsWith(word) : word.startsWith(name.slice(0, 3)) && name.startsWith(word.slice(0, 3)) && Math.abs(name.length - word.length) <= 2)) + 1;
     if (!mo) continue;
     const d = Number(m[1]);
-    const y = m[3] ? Number(m[3]) : guessYear(mo, d, today);
-    if (validDay(y, mo, d)) return { date: key(y, mo, d), at: -1, end: -1 };
+    let y = m[3] ? Number(m[3]) : guessYear(mo, d, today);
+    if (y < 100) y += 2000;
+    if (validDay(y, mo, d)) return { date: key(y, mo, d), at: m.index, end: m.index + m[0].length };
   }
   return null;
 }
@@ -201,7 +218,12 @@ const gradeOf = (group: string): ExamGrade | '' => {
 };
 
 function cleanLabel(text: string) {
-  return text.replace(/[|_[\]{}<>~=—–]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const plain = text.replace(/[|_[\]{}<>~=—–]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  // "SEÇ. YABANCI DİL" → "Seç. Yabancı Dil" (school lists are often in capitals).
+  if (plain === plain.toLocaleUpperCase('tr-TR') && /\p{L}{3}/u.test(plain)) {
+    return plain.toLocaleLowerCase('tr-TR').replace(/(^|[\s.])(\p{L})/gu, (_, a: string, b: string) => a + b.toLocaleUpperCase('tr-TR')).replace(/\b(Ve|İle)\b/g, (w) => w.toLocaleLowerCase('tr-TR'));
+  }
+  return plain;
 }
 
 /**
@@ -217,6 +239,10 @@ export function parseSchedule(text: string, today: string): ScanResult {
   let columnAt: number[] = [];
   let titleGrade: ExamGrade | '' = '';
   let round = '';
+  let fixedYear: ScanResult['fixedYear'] = null;
+  const dayOf = new Map<string, number>();
+  const waiting: ScanRow[] = []; // lessons read before any date
+  const paired: ScanRow[] = []; // … and the dates given to them in order
   let lastDate = '';
   // Dates read as a column of their own (the reader sometimes splits a table): used in order by the lesson lines after them.
   const dateQueue: string[] = [];
@@ -236,6 +262,22 @@ export function parseSchedule(text: string, today: string): ScanResult {
   for (const line of lines) {
     const folded = fold(line);
     const found = findDate(line, today);
+    if (found) {
+      // A year written wrongly (a 2026 schedule template used for January 2027): the day name on the line decides.
+      const named = dayNameIn(line);
+      const weekdayOf = (d: string) => new Date(`${d}T12:00:00Z`).getUTCDay();
+      if (named >= 0 && weekdayOf(found.date) !== named) {
+        for (const shift of [1, -1]) {
+          const year = Number(found.date.slice(0, 4));
+          const other = `${year + shift}${found.date.slice(4)}`;
+          if (isDateKey(other) && weekdayOf(other) === named) {
+            fixedYear = { from: year, to: year + shift };
+            found.date = other;
+            break;
+          }
+        }
+      }
+    }
     const subjects = subjectsIn(line);
     const labels = gradeLabelsIn(line);
 
@@ -258,7 +300,13 @@ export function parseSchedule(text: string, today: string): ScanResult {
     }
 
     if (found && subjects.length === 0 && lessonText(line, found).length < 3) {
-      dateQueue.push(found.date);
+      // A date on its own: for the first lesson read before it without a date (the reader split the table), or for the lessons after it.
+      const waitingRow = waiting.shift();
+      if (waitingRow) {
+        waitingRow.date = found.date;
+        paired.push(waitingRow);
+      } else dateQueue.push(found.date);
+      lastDate = found.date;
       continue;
     }
     if (found) dateQueue.length = 0;
@@ -271,6 +319,7 @@ export function parseSchedule(text: string, today: string): ScanResult {
     else if (found && (daysBetweenDateKeys(today, found.date) < -31 || daysBetweenDateKeys(today, found.date) > 400)) unsure.push('date');
     const slot = findSlot(line, found);
     const rowGroup = labels.length === 1 ? labels[0] : '';
+    const before = rows.length;
 
     if (columns.length >= 2 && (found || subjects.length)) {
       // One column per grade: split the line into cells (Tesseract keeps the wide gaps between them).
@@ -308,13 +357,32 @@ export function parseSchedule(text: string, today: string): ScanResult {
       const label = subjects.some((x) => x.subject === 'Other') ? lessonText(line, found) : '';
       for (const x of subjects) push({ date, subject: x.subject, slot, label: x.subject === 'Other' ? label : '', group: rowGroup || currentGroup, unsure });
     }
+    if (!date && day >= 0) for (const row of rows.slice(before)) dayOf.set(row.id, day);
+    if (!date && day < 0) waiting.push(...rows.slice(before));
     lastDate = date;
   }
+
+  // Lessons and dates read as two blocks: sure only when there were exactly as many dates as lessons.
+  if (paired.length && !waiting.length && !dateQueue.length) for (const row of paired) row.unsure = row.unsure.filter((u) => u !== 'date');
+
+  // A date that could not be read but has its day name: the same weekday in the 6 days before the next row's date (stays orange).
+  rows.forEach((row, i) => {
+    const day = dayOf.get(row.id);
+    const next = rows.slice(i + 1).find((r) => r.date && !dayOf.has(r.id));
+    if (day === undefined || row.date || !next) return;
+    for (let back = 1; back <= 7; back += 1) {
+      const candidate = addDays(next.date, -back);
+      if (new Date(`${candidate}T12:00:00Z`).getUTCDay() === day) {
+        row.date = candidate;
+        break;
+      }
+    }
+  });
 
   const groups = [...new Set(rows.map((row) => row.group).filter(Boolean))];
   if (groups.length <= 1) rows.forEach((row) => { row.group = ''; });
   const grade = titleGrade || (groups.length === 1 ? gradeOf(groups[0]) : '');
-  return { rows: rows.filter((row) => row.date || row.subject), groups: groups.length > 1 ? groups : [], grade, round };
+  return { rows: rows.filter((row) => row.date || row.subject), groups: groups.length > 1 ? groups : [], grade, round, fixedYear };
 }
 
 export const isRowReady = (row: ScanRow) => isDateKey(row.date) && row.subject !== '';
@@ -344,10 +412,14 @@ export function examsFromRows(
 ): { added: Exam[]; skipped: number } {
   const added: Exam[] = [];
   let skipped = 0;
-  const seen = new Set(existing.map((e) => `${e.grade}|${e.subject}|${e.date}`));
+  // "Other" lessons are told apart by their title (two electives can be on the same day).
+  const keyOf = (grade: string, subject: string, date: string, title: string) =>
+    `${grade}|${subject}|${date}${subject === 'Other' ? `|${title.trim().toLocaleLowerCase('tr-TR')}` : ''}`;
+  const seen = new Set(existing.map((e) => keyOf(e.grade, e.subject, e.date, e.title)));
   for (const row of rows) {
     if (!isRowReady(row)) continue;
-    const id = `${grade}|${row.subject}|${row.date}`;
+    const examTitle = title(row.subject as ExamSubject, row.label).slice(0, 80);
+    const id = keyOf(grade, row.subject, row.date, examTitle);
     if (seen.has(id)) { skipped += 1; continue; }
     seen.add(id);
     const { time, notes } = splitSlot(row.slot);
@@ -355,7 +427,7 @@ export function examsFromRows(
       id: makeId(),
       subject: row.subject as ExamSubject,
       grade,
-      title: title(row.subject as ExamSubject, row.label).slice(0, 80),
+      title: examTitle,
       date: row.date,
       time,
       notes,
