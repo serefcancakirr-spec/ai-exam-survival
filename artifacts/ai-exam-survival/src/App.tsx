@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import AboutPage, { FooterAboutLink } from '@/pages/about-page';
+import DictionaryPage from '@/pages/dictionary-page';
 import { MentiChat } from '@/components/menti-chat';
 import { InstallAppButton, UpdateNotice } from '@/pwa/pwa-ui';
 import { GuideButton, UsageGuide } from '@/guide/usage-guide';
@@ -29,6 +30,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
+  BookOpen,
   Bookmark,
   CalendarDays,
   Check,
@@ -198,6 +200,21 @@ function Home() {
             <ToolCard id="progress-tracker" number="05" title={t('nav.progressTracker')} eyebrow={t('home.progressEyebrow')} description={t('home.progressText')} icon={<BarChart3 size={21} />} tone="bg-[#e8f6ef] text-[#307150]" note={t('home.progressNote')} />
             <ToolCard id="exam-calendar" number="06" title={t('nav.examCalendar')} eyebrow={t('home.calendarEyebrow')} description={t('home.calendarText')} icon={<CalendarDays size={21} />} tone="bg-[#e3f8f5] text-[#26716c]" note={t('home.calendarNote')} />
           </div>
+          {/* Stage 35B: the dictionary, under the six tools */}
+          <Link
+            href="/dictionary"
+            className="group mt-4 flex flex-col gap-4 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#b0e5de] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            data-testid="link-home-dictionary"
+          >
+            <span className="flex items-start gap-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[15px] bg-[#fdf1e5] text-[#9f5328]"><BookOpen size={21} /></span>
+              <span>
+                <span className="block font-display text-[21px] font-extrabold tracking-[-.015em] text-[#204e4f]">{t('home.dictTitle')}</span>
+                <span className="mt-1 block max-w-[560px] text-[12px] leading-[1.7] text-[#58676f]">{t('home.dictText')}</span>
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 text-[13px] font-extrabold text-[#26726d]">{t('home.dictOpen')} <ArrowRight size={16} /></span>
+          </Link>
         </section>
 
         <section id="how-it-works" className="relative bg-[#ddedea]">
@@ -304,6 +321,7 @@ function Router() {
         <Route path="/progress-tracker" component={ProgressTrackerPage} />
         <Route path="/exam-calendar" component={ExamCalendarPage} />
         <Route path="/about" component={AboutPage} />
+        <Route path="/dictionary" component={DictionaryPage} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>
