@@ -180,6 +180,8 @@ function FocusModeLayer({ dispatchContinue, closeSummary }: { dispatchContinue: 
 export function FocusModeBox({ source, onStart, compact = false }: { source: FocusSource; onStart?: () => void; compact?: boolean }) {
   const { t } = useI18n();
   const { state, start } = useFocusMode();
+  // The steps are put on the page only while the box is open (a closed box's hidden text would still take up room).
+  const [pinOpen, setPinOpen] = useState(false);
   return (
     <div className={`${compact ? '' : 'mt-4 rounded-[12px] border border-[#dee8e5] bg-[#fbfdfc] p-4'}`} data-testid={`focus-mode-box-${source}`}>
       {!compact && <p className="text-[13px] font-bold text-[#1f4b4c]">{t('focusMode.title')}</p>}
@@ -198,17 +200,21 @@ export function FocusModeBox({ source, onStart, compact = false }: { source: Foc
           <ShieldCheck size={15} aria-hidden="true" /> {state.active ? t('focusMode.on') : t('focusMode.start')}
         </button>
       </div>
-      <details className="mt-3 text-[12px] text-[#4d5b61]" data-testid={`focus-pinning-guide-${source}`}>
+      <details className="mt-3 text-[12px] text-[#4d5b61]" onToggle={(event) => setPinOpen(event.currentTarget.open)} data-testid={`focus-pinning-guide-${source}`}>
         <summary className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 font-bold text-[#26726d]">
           <Lock size={13} aria-hidden="true" /> {t('focusMode.pinTitle')}
         </summary>
-        <p className="mt-2 leading-relaxed">{t('focusMode.pinIntro')}</p>
-        <ol className="mt-2 list-decimal space-y-1.5 pl-5 leading-relaxed">
-          {PINNING_STEPS.map((key) => (
-            <li key={key}>{t(key)}</li>
-          ))}
-        </ol>
-        <p className="mt-2 leading-relaxed text-[#586871]">{t('focusMode.pinNote')}</p>
+        {pinOpen && (
+          <>
+            <p className="mt-2 leading-relaxed">{t('focusMode.pinIntro')}</p>
+            <ol className="mt-2 list-decimal space-y-1.5 pl-5 leading-relaxed">
+              {PINNING_STEPS.map((key) => (
+                <li key={key}>{t(key)}</li>
+              ))}
+            </ol>
+            <p className="mt-2 leading-relaxed text-[#586871]">{t('focusMode.pinNote')}</p>
+          </>
+        )}
       </details>
     </div>
   );
