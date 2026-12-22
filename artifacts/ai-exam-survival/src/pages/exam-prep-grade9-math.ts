@@ -1,0 +1,235 @@
+// Stage 33B-1: grade 9 Matematik open-ended "yazılı" questions, one per learning outcome of the Maarif program (MAT.9.x.y).
+// Written for the app in the style of the ODSGM ortak yazılı booklets (context, question, model answer, scoring key).
+import type { MaarifSeed } from './exam-prep-maarif';
+
+export const MATH9_OPEN: MaarifSeed[] = [
+  {
+    outcome: 'MAT.9.1.1',
+    context: 'Deniz, A = √12 · √3 ve B = (2³)² : 2⁴ ifadelerini hesaplarken “Kökler çarpılırken kök içindekiler toplanır, üsler bölünürken üsler bölünür.” diyor.',
+    prompt: 'Deniz’in iki kuralının doğru olup olmadığını açıklayınız ve A ile B’nin değerini işlemlerinizi göstererek bulunuz.',
+    answer: 'İki kural da yanlıştır: kökler çarpılırken kök içindekiler çarpılır (√a · √b = √(a·b)); aynı tabanlı üslü ifadeler bölünürken üsler çıkarılır.\nA = √(12 · 3) = √36 = 6.\nB = 2⁶ : 2⁴ = 2² = 4.',
+    rubric: [
+      ['Kök çarpımında kök içlerinin çarpıldığını yazdım.', 3],
+      ['Bölmede üslerin çıkarıldığını yazdım.', 3],
+      ['A = 6 buldum.', 4],
+      ['B = 4 buldum (önce (2³)² = 2⁶).', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.1.2',
+    context: 'Bir ilaç 2 °C ile 8 °C arasında (2 ve 8 dâhil) saklanmalıdır. Başka bir aşı ise 5 °C’nin üstünde ama 12 °C’nin altında saklanmalıdır.',
+    prompt: 'İki ürün için uygun sıcaklıkları aralık olarak yazınız. İki ürünün aynı dolapta saklanabileceği sıcaklıkları kesişim kümesi olarak bulup sayı doğrusunda gösteriniz.',
+    answer: 'İlaç: [2, 8] (kapalı aralık). Aşı: (5, 12) (açık aralık).\nKesişim: [2, 8] ∩ (5, 12) = (5, 8].\nSayı doğrusunda 5 içi boş, 8 içi dolu nokta; arası taranır.',
+    rubric: [
+      ['İlaç için [2, 8] yazdım.', 3],
+      ['Aşı için (5, 12) yazdım.', 3],
+      ['Kesişimi (5, 8] buldum.', 5],
+      ['Sayı doğrusunda 5’i boş, 8’i dolu gösterdim.', 4],
+    ],
+  },
+  {
+    outcome: 'MAT.9.1.3',
+    context: 'Üç arkadaş tahtaya birer iddia yazıyor:\nEce: “Her rasyonel sayı aynı zamanda bir tam sayıdır.”\nCan: “√2 · √8 işleminin sonucu irrasyonel bir sayıdır.”\nElif: “İki irrasyonel sayının toplamı her zaman irrasyoneldir.”',
+    prompt: 'Her iddianın doğru mu yanlış mı olduğunu bir örnek ya da işlemle gösteriniz.',
+    answer: 'Ece yanlış: 1/2 rasyoneldir ama tam sayı değildir.\nCan yanlış: √2 · √8 = √16 = 4, rasyoneldir.\nElif yanlış: √2 + (−√2) = 0, rasyoneldir.',
+    rubric: [
+      ['Ece’nin yanlış olduğunu örnekle gösterdim (ör. 1/2).', 5],
+      ['Can’ın yanlış olduğunu √16 = 4 ile gösterdim.', 5],
+      ['Elif’in yanlış olduğunu örnekle gösterdim (ör. √2 + (−√2) = 0).', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.1.4',
+    context: 'Bir manav 3 kasa elmanın her birine 12 kg, 3 kasa armudun her birine 8 kg koymuştur. Kasiyer toplamı 3 · 12 + 3 · 8 yerine 3 · (12 + 8) olarak hesaplıyor.',
+    prompt: 'Kasiyerin kullandığı işlem özelliğinin adını yazınız ve bu özelliği a, b, c gerçek sayıları için cebirsel olarak ifade ediniz. Toplam kaç kg meyve olduğunu bulunuz.',
+    answer: 'Çarpmanın toplama üzerine dağılma özelliği kullanılmıştır: a · (b + c) = a · b + a · c.\nToplam: 3 · (12 + 8) = 3 · 20 = 60 kg.',
+    rubric: [
+      ['Özelliğin adını (dağılma özelliği) yazdım.', 3],
+      ['a · (b + c) = a · b + a · c biçiminde yazdım.', 4],
+      ['Toplamı 60 kg buldum.', 3],
+    ],
+  },
+  {
+    outcome: 'MAT.9.2.1',
+    context: 'f(x) = x referans fonksiyonu veriliyor. g(x) = 2 · f(x − 1) + 3 fonksiyonu f’den dönüşümlerle elde edilmiştir.',
+    prompt: 'g fonksiyonunun f’den hangi dönüşümlerle elde edildiğini sırasıyla yazınız. g(x)’in kuralını sadeleştiriniz ve g’nin artan mı azalan mı olduğunu gerekçesiyle belirtiniz.',
+    answer: 'f(x − 1): grafik sağa 1 birim ötelenir; 2 · f(…): dikey olarak 2 kat uzatılır; + 3: yukarı 3 birim ötelenir.\ng(x) = 2(x − 1) + 3 = 2x + 1.\nEğim 2 > 0 olduğundan g artandır.',
+    rubric: [
+      ['Sağa 1 birim ötelemeyi yazdım.', 3],
+      ['Dikeyde 2 kat uzamayı yazdım.', 3],
+      ['Yukarı 3 birim ötelemeyi yazdım.', 3],
+      ['g(x) = 2x + 1 buldum.', 3],
+      ['Eğim pozitif olduğu için artan dedim.', 3],
+    ],
+  },
+  {
+    outcome: 'MAT.9.2.2',
+    context: 'm(x) = |x − 2| − 1 fonksiyonu veriliyor.',
+    prompt: 'Fonksiyonun grafiğinin tepe noktasını, en küçük değerini ve x eksenini kestiği noktaları bulunuz.',
+    answer: '|x| grafiği sağa 2, aşağı 1 birim ötelenir: tepe noktası (2, −1).\nEn küçük değer −1’dir.\n|x − 2| − 1 = 0 ⇒ |x − 2| = 1 ⇒ x = 3 veya x = 1. Grafik x eksenini (1, 0) ve (3, 0) noktalarında keser.',
+    rubric: [
+      ['Tepe noktasını (2, −1) buldum.', 5],
+      ['En küçük değeri −1 yazdım.', 3],
+      ['x = 1 ve x = 3 noktalarını buldum.', 7],
+    ],
+  },
+  {
+    outcome: 'MAT.9.2.3',
+    context: 'Bir taksi açılış ücreti olarak 40 TL, her kilometre için 25 TL almaktadır. Ayşe’nin yanında 290 TL vardır.',
+    prompt: 'Ödenecek ücreti gidilen yol x’e bağlı bir fonksiyon olarak yazınız. Ayşe’nin parasının yettiği en uzun yolu eşitsizlik kurarak bulunuz.',
+    answer: 'Ücret: f(x) = 25x + 40.\n25x + 40 ≤ 290 ⇒ 25x ≤ 250 ⇒ x ≤ 10.\nAyşe en çok 10 km yol gidebilir.',
+    rubric: [
+      ['f(x) = 25x + 40 yazdım.', 5],
+      ['25x + 40 ≤ 290 eşitsizliğini kurdum.', 5],
+      ['x ≤ 10, en çok 10 km buldum.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.3.1',
+    context: 'Bir üçgenin kenar uzunlukları 5 cm, 9 cm ve x cm’dir. x bir tam sayıdır.',
+    prompt: 'Üçgen eşitsizliğini kullanarak x’in alabileceği değerleri bulunuz. x en büyük değerini aldığında üçgenin en büyük açısının hangi kenarın karşısında olduğunu gerekçesiyle yazınız.',
+    answer: '9 − 5 < x < 9 + 5 ⇒ 4 < x < 14. x tam sayı olduğundan x ∈ {5, 6, …, 13} (9 değer).\nx = 13 olduğunda en uzun kenar 13 cm’dir; en büyük açı en uzun kenarın karşısındadır.',
+    rubric: [
+      ['4 < x < 14 eşitsizliğini yazdım.', 6],
+      ['Tam sayı değerlerini (5’ten 13’e) buldum.', 4],
+      ['En büyük açının 13 cm’lik kenarın karşısında olduğunu gerekçesiyle yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.4.1',
+    context: 'Koordinat düzleminde A(2, 3) noktası veriliyor.',
+    prompt: 'A noktasının y eksenine göre yansımasını, orijin etrafında 180° döndürülmüş hâlini ve (−4, +1) ötelemesi sonucundaki görüntüsünü bulunuz.',
+    answer: 'y eksenine göre yansıma: (−2, 3).\nOrijin etrafında 180° dönme: (−2, −3).\n(−4, +1) öteleme: (2 − 4, 3 + 1) = (−2, 4).',
+    rubric: [
+      ['Yansımayı (−2, 3) buldum.', 5],
+      ['Dönmeyi (−2, −3) buldum.', 5],
+      ['Ötelemeyi (−2, 4) buldum.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.4.2',
+    context: 'Mert: “İki üçgenin üç açısı da eşitse bu üçgenler eştir.”\nZeynep: “İki üçgenin iki kenarı ve bu kenarlar arasındaki açı eşitse üçgenler eştir.”',
+    prompt: 'İki iddiayı değerlendiriniz. Yanlış olan iddia için bir karşı örnek veriniz ve o koşulun hangi sonucu verdiğini yazınız.',
+    answer: 'Zeynep doğrudur: Kenar-Açı-Kenar (KAK) eşlik koşuludur.\nMert yanlıştır: açıları 60°, 60°, 60° olan kenarı 2 cm ve 4 cm iki eşkenar üçgen eş değildir. Üç açının eşit olması yalnızca benzerliği (AAA) gösterir.',
+    rubric: [
+      ['Zeynep’in KAK koşulu nedeniyle doğru olduğunu yazdım.', 5],
+      ['Mert için karşı örnek verdim.', 5],
+      ['Açıların eşitliğinin benzerlik verdiğini yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.4.3',
+    context: 'Kenarları 3 cm, 4 cm ve 5 cm olan bir ABC üçgeni veriliyor. Bir öğrenci bu üçgene benzer, benzerlik oranı 3 olan bir üçgen çizecektir.',
+    prompt: 'Yeni üçgenin kenar uzunluklarını, çevresini ve alanını bulunuz. Alanların oranının neden 9 olduğunu açıklayınız.',
+    answer: 'Kenarlar: 9 cm, 12 cm, 15 cm. Çevre: 36 cm.\nABC dik üçgendir (3-4-5); alanı 3 · 4 / 2 = 6 cm², yeni alan 9 · 12 / 2 = 54 cm².\nUzunluklar 3 katına çıktığında hem taban hem yükseklik 3 kat olur; alan 3 · 3 = 9 kat olur.',
+    rubric: [
+      ['Kenarları 9, 12, 15 cm buldum.', 4],
+      ['Çevreyi 36 cm buldum.', 3],
+      ['Alanı 54 cm² buldum.', 4],
+      ['Alan oranının benzerlik oranının karesi olduğunu açıkladım.', 4],
+    ],
+  },
+  {
+    outcome: 'MAT.9.4.4',
+    context: 'ABC dik üçgeninde A açısı 90°’dir. A’dan hipotenüse indirilen dikmenin ayağı H’dir. |BH| = 4 cm ve |HC| = 9 cm’dir.',
+    prompt: 'Öklid bağıntılarını kullanarak |AH|, |AB| ve |AC| uzunluklarını bulunuz. Bulduğunuz değerlerin Pisagor teoremini sağladığını gösteriniz.',
+    answer: '|AH|² = |BH| · |HC| = 4 · 9 = 36 ⇒ |AH| = 6 cm.\n|AB|² = |BH| · |BC| = 4 · 13 = 52 ⇒ |AB| = 2√13 cm.\n|AC|² = |HC| · |BC| = 9 · 13 = 117 ⇒ |AC| = 3√13 cm.\nPisagor: 52 + 117 = 169 = 13² = |BC|².',
+    rubric: [
+      ['|AH| = 6 cm buldum.', 4],
+      ['|AB| = 2√13 cm buldum.', 4],
+      ['|AC| = 3√13 cm buldum.', 4],
+      ['52 + 117 = 169 ile Pisagor’u doğruladım.', 3],
+    ],
+  },
+  {
+    outcome: 'MAT.9.4.5',
+    context: '1,6 m boyundaki Elif güneşli bir günde 2 m uzunluğunda gölge oluşturuyor. Aynı anda bir bayrak direğinin gölgesi 15 m’dir.',
+    prompt: 'Bayrak direğinin boyunu, kullandığınız benzerliği açıklayarak bulunuz.',
+    answer: 'Güneş ışınları paralel olduğundan Elif ile gölgesinin oluşturduğu üçgen ile direk ile gölgesinin oluşturduğu üçgen benzerdir (açılar eşit).\n1,6 / 2 = h / 15 ⇒ h = 15 · 0,8 = 12 m.',
+    rubric: [
+      ['İki üçgenin benzer olduğunu gerekçesiyle yazdım.', 5],
+      ['Oranı 1,6 / 2 = h / 15 kurdum.', 5],
+      ['Direğin boyunu 12 m buldum.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.5.1',
+    context: 'Algoritma:\n1. Başla. 2. Bir n doğal sayısı al. 3. T = 0 yap. 4. n > 0 olduğu sürece: T’ye n’nin birler basamağını ekle, n’yi 10’a bölüp tam kısmını al. 5. T’yi yaz. 6. Bitir.',
+    prompt: 'n = 4072 için algoritmayı adım adım izleyerek çıktıyı bulunuz. Algoritmanın ne işe yaradığını yazınız.',
+    answer: 'n = 4072: T = 2, n = 407 → T = 9, n = 40 → T = 9, n = 4 → T = 13, n = 0.\nÇıktı 13’tür. Algoritma sayının rakamları toplamını bulur.',
+    rubric: [
+      ['Adımları doğru izledim.', 5],
+      ['Çıktıyı 13 buldum.', 5],
+      ['Algoritmanın rakamlar toplamını bulduğunu yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.5.2',
+    context: 'p: “Sayı çifttir.” q: “Sayı 3’e bölünür.”\nBir oyunda kartın üzerindeki sayı için “p ∧ q” doğruysa oyuncu puan kazanıyor.',
+    prompt: '12, 9 ve 8 sayıları için p, q ve p ∧ q önermelerinin doğruluk değerlerini bulunuz. “p ∨ q” kuralı olsaydı hangi sayılar puan kazandırırdı?',
+    answer: '12: p = 1, q = 1, p ∧ q = 1.\n9: p = 0, q = 1, p ∧ q = 0.\n8: p = 1, q = 0, p ∧ q = 0.\n“p ∨ q” kuralında üç sayı da puan kazandırır (en az biri doğru).',
+    rubric: [
+      ['12 için değerleri doğru buldum.', 3],
+      ['9 için değerleri doğru buldum.', 3],
+      ['8 için değerleri doğru buldum.', 3],
+      ['“veya” bağlacında üç sayının da puan kazandırdığını gerekçesiyle yazdım.', 6],
+    ],
+  },
+  {
+    outcome: 'MAT.9.5.3',
+    context: '“Her x gerçek sayısı için x² > 0’dır.”\n“Öyle bir x tam sayısı vardır ki 2x + 1 = 7’dir.”',
+    prompt: 'Her önermedeki niceleyiciyi belirtiniz. Önermelerin doğru mu yanlış mı olduğunu gerekçesiyle yazınız ve birinci önermenin değilini yazınız.',
+    answer: '1. önerme “her” (evrensel niceleyici, ∀): yanlıştır, çünkü x = 0 için 0² = 0’dır, 0 > 0 değildir.\n2. önerme “vardır” (varlıksal niceleyici, ∃): doğrudur, x = 3.\nBirinci önermenin değili: “Öyle bir x gerçek sayısı vardır ki x² ≤ 0’dır.”',
+    rubric: [
+      ['Niceleyicileri (her / vardır) belirttim.', 3],
+      ['1. önermenin x = 0 ile yanlış olduğunu gösterdim.', 4],
+      ['2. önermenin x = 3 ile doğru olduğunu gösterdim.', 3],
+      ['Değilini “Öyle bir x vardır ki x² ≤ 0” yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.6.1',
+    context: 'Bir sınıftaki 9 öğrencinin bir haftada kitap okumaya ayırdığı süreler (saat): 2, 3, 3, 4, 4, 4, 5, 6, 14',
+    prompt: 'Verinin ortalamasını, medyanını ve açıklığını bulunuz. Sınıfı tanıtırken “tipik öğrenci”yi anlatmak için ortalamanın mı medyanın mı daha uygun olduğunu gerekçesiyle yazınız.',
+    answer: 'Toplam 45, ortalama 45 / 9 = 5 saat. Medyan (5. değer) 4 saat. Açıklık 14 − 2 = 12 saat.\n14 saatlik uç değer ortalamayı yukarı çektiği için tipik öğrenciyi medyan (4 saat) daha iyi anlatır.',
+    rubric: [
+      ['Ortalamayı 5 saat buldum.', 3],
+      ['Medyanı 4 saat buldum.', 3],
+      ['Açıklığı 12 saat buldum.', 3],
+      ['Uç değer nedeniyle medyanın daha uygun olduğunu açıkladım.', 6],
+    ],
+  },
+  {
+    outcome: 'MAT.9.6.2',
+    context: 'Bir haber sitesi: “Şehrimizde gençler günde ortalama 7 saat ekrana bakıyor.” Araştırma, yalnızca bir oyun mağazasının önünde 20 gençle yapılan anketin sonucudur.',
+    prompt: 'Bu sonucun güvenilirliğini örneklem açısından tartışınız ve araştırmanın nasıl daha güvenilir yapılabileceğine iki öneri yazınız.',
+    answer: 'Örneklem küçük (20 kişi) ve yanlıdır: oyun mağazasının önündeki gençler ekrana daha çok bakıyor olabilir; şehirdeki bütün gençleri temsil etmez.\nÖneriler: Farklı mahalle ve okullardan rastgele seçilen daha büyük bir örneklem kullanmak; süreyi tahmin yerine ölçüm/kayıtla toplamak; medyan ve dağılımı da vermek.',
+    rubric: [
+      ['Örneklemin küçük olduğunu yazdım.', 3],
+      ['Örneklemin yanlı (temsil etmeyen) olduğunu açıkladım.', 6],
+      ['İki uygun öneri yazdım.', 6],
+    ],
+  },
+  {
+    outcome: 'MAT.9.7.1',
+    context: 'Bir raptiye 200 kez atılmış; 130 kez sivri ucu yukarı, 70 kez yan düşmüştür.',
+    prompt: 'Raptiyenin sivri ucu yukarı düşme olasılığını deneye dayalı olarak tahmin ediniz. 1000 atışta yaklaşık kaç kez sivri ucu yukarı düşmesini beklersiniz? Atış sayısı artınca tahminin nasıl değişeceğini açıklayınız.',
+    answer: 'Deneysel olasılık 130 / 200 = 0,65.\n1000 atışta yaklaşık 1000 · 0,65 = 650 kez.\nAtış sayısı arttıkça deneysel olasılık gerçek olasılığa yaklaşır, tahmin daha güvenilir olur.',
+    rubric: [
+      ['Olasılığı 0,65 (13/20) buldum.', 5],
+      ['1000 atışta yaklaşık 650 kez dedim.', 5],
+      ['Deneme sayısı arttıkça tahminin güvenilir olacağını yazdım.', 5],
+    ],
+  },
+  {
+    outcome: 'MAT.9.7.2',
+    context: 'Bir torbada 3 kırmızı, 2 mavi ve 5 yeşil bilye vardır. Torbadan rastgele bir bilye çekiliyor.',
+    prompt: 'Çekilen bilyenin kırmızı, mavi ve yeşil olma olasılıklarını bulunuz. Bu olasılıkların toplamının neden 1 olduğunu açıklayınız. Torbaya kaç mavi bilye eklenirse mavi çekme olasılığı 1/2 olur?',
+    answer: 'P(kırmızı) = 3/10, P(mavi) = 2/10 = 1/5, P(yeşil) = 5/10 = 1/2.\nBir bilye mutlaka bu üç renkten biridir ve renkler aynı anda olamaz; bu yüzden toplam 1’dir.\n(2 + k) / (10 + k) = 1/2 ⇒ 4 + 2k = 10 + k ⇒ k = 6 mavi bilye.',
+    rubric: [
+      ['Üç olasılığı doğru buldum.', 6],
+      ['Toplamın 1 olduğunu açıkladım.', 3],
+      ['Eklenecek mavi bilye sayısını 6 buldum.', 6],
+    ],
+  },
+];
