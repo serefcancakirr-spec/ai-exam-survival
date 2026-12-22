@@ -47,7 +47,7 @@ export default function AboutPage() {
   const { t } = useI18n();
   const [deleteState, setDeleteState] = useState<DeleteState>('idle');
 
-  const privacyPoints: MessageKey[] = ['about.privacy1', 'about.privacy2', 'about.privacy3', 'about.privacy4', 'about.privacy5', 'about.privacy6'];
+  const privacyPoints: MessageKey[] = ['about.privacy1', 'about.privacy2', 'about.privacy3', 'about.privacy4', 'about.privacy5', 'about.privacy6', 'about.privacy7'];
   const contentPoints: MessageKey[] = ['about.content1', 'about.content2', 'about.content3'];
 
   function confirmDelete() {

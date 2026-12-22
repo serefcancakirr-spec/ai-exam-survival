@@ -9,7 +9,9 @@ const PREFIX = 'ai-exam-survival-';
 const APP_CACHE = `${PREFIX}app-${VERSION}`;
 const AUDIO_CACHE = `${PREFIX}audio-v1`;
 const FONT_CACHE = `${PREFIX}fonts-v1`;
-const KEEP = [APP_CACHE, AUDIO_CACHE, FONT_CACHE];
+// Stage 34: the on-device reading files (ocr/), kept after the first photo is read. New name when the library changes.
+const OCR_CACHE = `${PREFIX}ocr-5.1.1`;
+const KEEP = [APP_CACHE, AUDIO_CACHE, FONT_CACHE, OCR_CACHE];
 
 const scope = new URL(self.registration.scope);
 const SHELL = new URL('index.html', scope).href;
@@ -49,6 +51,17 @@ self.addEventListener('fetch', (event) => {
     }
     if (url.pathname.startsWith(`${scope.pathname}audio/`)) {
       event.respondWith(audio(request));
+      return;
+    }
+    if (url.pathname.startsWith(`${scope.pathname}ocr/`)) {
+      event.respondWith((async () => {
+        const cache = await caches.open(OCR_CACHE);
+        const saved = await cache.match(url.href);
+        if (saved) return saved;
+        const response = await fetch(request);
+        if (response.ok) await cache.put(url.href, response.clone());
+        return response;
+      })());
       return;
     }
     const href = url.origin + url.pathname;
