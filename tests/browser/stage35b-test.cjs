@@ -118,7 +118,7 @@ const keys = (page) => page.evaluate(() => Object.keys(localStorage).sort());
     await context.close();
   });
 
-  await check('[tr] links: home page box, phone menu, wide top bar; "Hakkında" in the footer', async () => {
+  await check('[tr] links: home page box, phone menu, top bar at 1024 and 1280; "Hakkında" in the footer', async () => {
     const { context, page } = await open(browser, { path: '/' });
     assert((await tid(page, 'link-tool-study-planner').count()) === 1 && (await page.locator('[data-testid^="link-tool-"]').count()) === 6, 'six tool cards stay');
     await tid(page, 'link-home-dictionary').click();
@@ -133,11 +133,18 @@ const keys = (page) => page.evaluate(() => Object.keys(localStorage).sort());
     assert((await phone.page.locator('h1').innerText()) === 'Sözlük', 'menu link');
     assert(await phone.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'phone: no sideways scrolling');
     await phone.context.close();
-    const wide = await open(browser, { path: '/about', viewport: { width: 1280, height: 800 } });
-    await tid(wide.page, 'link-nav-dictionary').click();
-    await wide.page.waitForTimeout(300);
-    assert((await wide.page.locator('h1').innerText()) === 'Sözlük', 'top bar link');
-    await wide.context.close();
+    // Teacher's choice: "Sözlük" in the top bar from 1024 px; "Araçları keşfet" is hidden on 1024–1279 px to make room.
+    for (const width of [1024, 1280]) {
+      const wide = await open(browser, { path: '/about', viewport: { width, height: 800 } });
+      assert((await tid(wide.page, 'link-explore-tools').isVisible()) === (width >= 1280), `${width}: explore button`);
+      const nav = await tid(wide.page, 'link-nav-all-tools').boundingBox();
+      const theme = await tid(wide.page, 'button-theme').boundingBox();
+      assert(nav.x + nav.width < theme.x, `${width}: top bar links overlap the buttons`);
+      await tid(wide.page, 'link-nav-dictionary').click();
+      await wide.page.waitForTimeout(300);
+      assert((await wide.page.locator('h1').innerText()) === 'Sözlük', `${width}: top bar link`);
+      await wide.context.close();
+    }
   });
 
   await check('[en] English mode: English texts; the deck is named "Words from my dictionary"', async () => {
