@@ -606,7 +606,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   31B (plan 1A 2A, samples approved): 31B-1 Matematik + Fen built and tested, backup tag `backup/before-stage-31b1` (local only); merged into `main` (PR #47), deployed, tested on the tablet and approved by the teacher.
   31B-2 Türkçe + İnkılap + Din (1A, samples approved): built and tested, backup tag `backup/before-stage-31b2` (local only); merged into `main` (PR #48), deployed, tested on the tablet and approved.
   31B-3 English per unit (1A, samples approved): built and tested, backup tag `backup/before-stage-31b3` (local only); merged into `main` (PR #49), deployed, tested on the tablet and approved by the teacher. Stage 31 is done.
-- Stage 32 ("Ünite karnem", grade 8 unit report; plan 1A 2A, samples approved): built and tested, backup tag `backup/before-stage-32` (local only).
+- Stage 32 ("Ünite karnem", grade 8 unit report; plan 1A 2A, samples approved): built and tested, backup tag `backup/before-stage-32` (local only); merged into `main` (PR #50), deployed, tested on the tablet and approved by the teacher ("Çalışıyor").
 - Next stage ideas proposed on 10 Dec 2026 (teacher chose 2, 3, 4): 1) grade 12 in Quiz Center from the
   existing TYT/AYT/YDT questions (recommended), 2) wrong-answer notebook (may need a new storage key, ask first), 3) back up / restore
   saved data as a file on the device, 4) dark mode (samples first, stage20 contrast test must stay green).
