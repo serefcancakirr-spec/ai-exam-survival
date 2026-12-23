@@ -168,6 +168,7 @@ async function answerWrong(page) {
     await tid(page, 'button-exam-finish').click();
     await tid(page, 'button-exam-finish-confirm').click();
     await tid(page, 'button-exam-new').click();
+    await tid(page, 'quiz-tabs').waitFor(); // the tab row comes back after the result closes
     await openQuizTab(page, 'defter');
     await tid(page, 'mistakes-notebook').waitFor();
     await openQuizTab(page, 'defter');
