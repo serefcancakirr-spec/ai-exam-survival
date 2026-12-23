@@ -1,6 +1,7 @@
 // Browser tests for Stage 7: Progress Tracker dashboard. Clock fixed at 5 Nov 2026, Istanbul.
 // Usage: node stage07-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 const F = require('./fixtures.cjs');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4179';
@@ -202,7 +203,7 @@ const titles = (page, id) => t(page, id).locator('[data-testid="topic-name"]').a
     });
     await check('average matches Quiz Center exactly', async () => {
       const mine = await tile(page, 'average');
-      await page.goto(BASE + '/quiz-center');
+      await page.goto(BASE + '/quiz-center#gecmis'); // Stage 36C: history is on the "Geçmiş" tab
       const label = page.locator('p', { hasText: /^\s*Average score\s*$/ }).first();
       const theirs = (await label.locator('xpath=following-sibling::p[1]').innerText()).trim();
       assert(mine === theirs, `tracker ${mine} vs Quiz Center ${theirs}`);

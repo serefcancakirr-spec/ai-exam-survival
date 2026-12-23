@@ -1,6 +1,7 @@
 // Automated browser tests for AI Exam Survival (Stage 1).
 // Usage: node stage01-test.cjs <baseUrl> <label>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4173';
 const LABEL = process.argv[3] || 'build';
@@ -305,10 +306,12 @@ const settle = (page) => page.waitForTimeout(900); // lets smooth scrolling fini
     });
     await check('Quiz Center: quiz history is saved after refresh', async () => {
       await page.reload();
+      await openQuizTab(page, 'gecmis'); // Stage 36C: history is on the "Geçmiş" tab
       const n = await page.locator('[data-testid="quiz-attempt"]').count();
       assert(n === 1, `expected 1 saved attempt, found ${n}`);
     });
     await check('Quiz Center: another subject and 10 questions work', async () => {
+      await openQuizTab(page, 'test');
       await page.locator('[data-testid="select-quiz-subject"]').selectOption('Biology');
       await page.locator('[data-testid="radio-quiz-count-10"]').check({ force: true });
       await page.locator('[data-testid="button-start-quiz"]').click();

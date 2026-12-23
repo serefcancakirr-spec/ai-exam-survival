@@ -48,6 +48,8 @@ import { FocusModeBox, useFocusMode } from '@/focus/focus-mode';
 import { UnitReport } from './unit-report';
 import { ExamPrep } from './exam-prep';
 import { QuizTabs } from './quiz-tabs';
+import { ReportButton } from '@/report/report-error';
+import { quizReportQuestion } from '@/report/quiz-report';
 import { hashOf, initialTab, shownTab, visibleTabs, type QuizTab } from './quiz-tabs-model';
 import { buildNotebook, notebookSize, readMistakes, MISTAKES_STORAGE_KEY } from './mistakes-model';
 import { EXAM_STORAGE_KEY, readExamData } from './exam-mode-data';
@@ -740,7 +742,7 @@ function OutcomeTag({ question }: { question: QuizQuestion }) {
 }
 
 function ReviewList({ items }: { items: QuizAnswerReview[] }) {
-  const { t, lang } = useI18n();
+  const { t, lang, subject } = useI18n();
   return (
     <div className="space-y-3">
       {items.map(({ question: savedQuestion, selectedOptionId }, index) => {
@@ -820,6 +822,10 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
               <span className="font-bold text-[#4d5c63]">{t('quiz.explanation')}</span>{' '}
               <span data-content="quiz">{question.explanation}</span>
             </p>
+            <ReportButton
+              number={index + 1}
+              question={quizReportQuestion(question, selectedOptionId, 'quiz', { subject: subject(question.subject), topic: topicName(question.topic, lang) })}
+            />
           </article>
         );
       })}

@@ -8,6 +8,7 @@ import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 import { SECTION_OF, TYT_LETTERS, type TytLetter, type TytQuestion, type TytSection, type TytSubject } from './tyt-bank';
 import { EXAM_BY_ID } from './exam-bank';
+import { ReportButton } from '@/report/report-error';
 import {
   EXAM_PLAN,
   EXAM_STORAGE_KEY,
@@ -577,6 +578,20 @@ function ExamResultView({ result, onBack, onNew }: { result: ExamResult; onBack:
               <p className="mt-2 text-[13px] leading-relaxed text-[#4d5b61]">
                 <span className="font-bold text-[#1a3e3f]">{t('exam.explanation')}</span> {q.explanation}
               </p>
+              <ReportButton
+                number={i + 1}
+                question={{
+                  id: q.id,
+                  place: 'exam',
+                  subject: t(SUBJECT_KEY[q.subject]),
+                  topic: q.topic,
+                  passage: q.passage || undefined,
+                  prompt: q.prompt,
+                  options: q.options.map((text, k) => ({ letter: TYT_LETTERS[k], text })),
+                  answer: q.answer,
+                  chosen: chosen ?? undefined,
+                }}
+              />
             </article>
           );
         })}

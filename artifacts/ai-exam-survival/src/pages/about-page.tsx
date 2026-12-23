@@ -15,7 +15,9 @@ import { APP_STORAGE_KEYS } from './about-shared';
 
 export { APP_STORAGE_KEYS, FooterAboutLink } from './about-shared';
 
-export const CONTACT_EMAIL = 'aiexamsurvival@gmail.com';
+// Stage 36D: the address lives in about-shared.tsx (the "Hata bildir" window needs it without this page).
+import { CONTACT_EMAIL } from './about-shared';
+export { CONTACT_EMAIL };
 
 /** Removes this app's saved data from this browser. Returns false when the browser does not allow it. */
 export function deleteAppData(storage: Pick<Storage, 'removeItem'>) {
@@ -33,7 +35,7 @@ export default function AboutPage() {
   const { t } = useI18n();
   const [deleteState, setDeleteState] = useState<DeleteState>('idle');
 
-  const privacyPoints: MessageKey[] = ['about.privacy1', 'about.privacy2', 'about.privacy3', 'about.privacy4', 'about.privacy5', 'about.privacy6', 'about.privacy7'];
+  const privacyPoints: MessageKey[] = ['about.privacy1', 'about.privacy2', 'about.privacy3', 'about.privacy4', 'about.privacy5', 'about.privacy6', 'about.privacy7', 'about.privacy8'];
   const contentPoints: MessageKey[] = ['about.content1', 'about.content2', 'about.content3'];
 
   function confirmDelete() {

@@ -9,6 +9,8 @@ import { localizeQuestion, topicName } from '@/i18n/content';
 import { splitYksPrompt } from './quiz-bank-yks12';
 import { PassageBlock } from './english-passage-view';
 import { TYT_LETTERS } from './tyt-bank';
+import { ReportButton } from '@/report/report-error';
+import { quizReportQuestion } from '@/report/quiz-report';
 import { EXAM_STORAGE_KEY, readExamData, type ExamResult } from './exam-mode-model';
 import {
   MISTAKES_ROUND_SIZE,
@@ -321,7 +323,7 @@ function RoundResult({
   onBack: () => void;
   label: (group: MistakeGroup) => string;
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const shown = useShown();
   const right = round.entries.filter((e) => isRight(e, answers[e.key])).length;
   const total = round.entries.length;
@@ -379,6 +381,14 @@ function RoundResult({
               <p className="mt-2 text-[13px] leading-relaxed text-[#4d5b61]">
                 <span className="font-bold text-[#1a3e3f]">{t('quiz.explanation')}</span> <span data-content="quiz">{q.explanation}</span>
               </p>
+              <ReportButton
+                number={i + 1}
+                question={
+                  entry.source === 'quiz'
+                    ? quizReportQuestion(localizeQuestion(entry.question, lang), chosen, 'notebook', { subject: label(round.group), topic: q.topic })
+                    : { id: entry.question.id, place: 'notebook', subject: label(round.group), topic: q.topic, passage: q.passage || undefined, prompt: q.prompt, options: q.options, answer: q.answer, chosen }
+                }
+              />
             </article>
           );
         })}
