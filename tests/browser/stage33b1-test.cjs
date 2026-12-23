@@ -2,6 +2,7 @@
 // "Ortak yazılı provası" with 7 questions / 40 minutes / 100 points, print). Clock fixed at 5 Nov 2026, Istanbul.
 // Usage: node stage33b1-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
 const LANG_KEY = 'ai-exam-survival:language:v1';
@@ -38,8 +39,11 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
   return { context, page };
 }
 const pick = async (page, grade, subject) => {
+  await openQuizTab(page, 'test');
   await page.selectOption('#quiz-grade', grade);
+  await openQuizTab(page, 'test');
   await page.selectOption('#quiz-subject', subject);
+  await openQuizTab(page, 'yazili');
 };
 const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const paperPoints = async (page) =>
@@ -52,22 +56,31 @@ const paperPoints = async (page) =>
     const { context, page } = await open(browser);
     const before = await snapshot(page);
     await pick(page, '9', 'Physics');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'exam-prep').waitFor();
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-title').innerText()).includes('Yazılıya hazırlık · Fizik'), 'title');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep').innerText()).includes('Yazılıya girecek temalarım'), 'themes heading');
+    await openQuizTab(page, 'yazili');
     const chips = page.locator('[data-testid^="button-prep-unit-"]');
     assert((await chips.count()) === 4, 'Fizik chips');
     assert((await chips.first().innerText()).includes('Fizik Bilimi ve Kariyer Keşfi'), 'first theme');
     for (const [subject, n] of [['Biology', 2], ['Literature', 4], ['English', 8], ['Religion', 5], ['Geography', 7]]) {
+      await openQuizTab(page, 'test');
       await page.selectOption('#quiz-subject', subject);
+      await openQuizTab(page, 'yazili');
       await page.waitForTimeout(100);
       assert((await chips.count()) === n, `${subject}: ${await chips.count()}`);
       if (subject === 'Religion') assert((await chips.first().innerText()).includes('Allah-İnsan'), 'religion theme');
     }
+    await openQuizTab(page, 'test');
     await page.selectOption('#quiz-subject', 'English');
+    await openQuizTab(page, 'yazili');
     assert((await chips.first().innerText()).includes('Okul Hayatı'), 'English theme in Turkish');
     await pick(page, '12', 'Physics');
     await page.waitForTimeout(200);
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep').count()) === 0, 'grade 12');
     assert((await snapshot(page)) === before, 'localStorage changed');
     await context.close();
@@ -76,17 +89,26 @@ const paperPoints = async (page) =>
   await check('[tr] one theme: Quiz Center test of that theme and its open-ended questions with the learning outcome; nothing saved in the round', async () => {
     const { context, page } = await open(browser);
     await pick(page, '9', 'Physics');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-3').click(); // Akışkanlar: 7 outcomes
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-open-count').innerText()).startsWith('7 açık uçlu'), 'open count');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-test-text').innerText()).includes('Quiz Center sorularından'), 'test text');
     const before = await snapshot(page);
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-open').click();
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-outcome').innerText()) === 'Öğrenme çıktısı: FİZ.9.3.1', 'outcome');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-prompt').innerText()).includes('(15 puan)'), 'points');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-timer').count()) === 0, 'no timer in the normal round');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'exam-prep-answer').fill('P = F / A');
     await tid(page, 'button-prep-show').click();
     await tid(page, 'prep-rubric-1').click();
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-question-score').innerText()) === '3 / 15 puan', 'score');
     assert((await snapshot(page)) === before, 'round wrote something');
     await context.close();
@@ -96,14 +118,19 @@ const paperPoints = async (page) =>
     const { context, page } = await open(browser);
     await pick(page, '9', 'Chemistry');
     await tid(page, 'button-prep-all').click();
+    await openQuizTab(page, 'yazili');
     await tid(page, 'exam-prep-paper').waitFor();
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-paper-text').innerText()).includes('7 açık uçlu soru, 40 dakika'), 'paper text');
     const points = await paperPoints(page);
     assert(JSON.stringify(points) === JSON.stringify([10, 15, 15, 15, 15, 15, 15]), 'points ' + points);
+    await openQuizTab(page, 'yazili');
     const list = await page.locator('[data-testid="exam-prep-paper-item"]').allInnerTexts();
     for (const theme of ['Etkileşim', 'Çeşitlilik', 'Sürdürülebilirlik']) assert(list.some((x) => x.includes(theme)), `theme ${theme}`);
     assert(list.every((x) => /KİM\.9\.\d+\.\d+/.test(x)), 'outcome codes in the list');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-paper-other').click();
+    await openQuizTab(page, 'yazili');
     const other = await page.locator('[data-testid="exam-prep-paper-item"]').allInnerTexts();
     assert(JSON.stringify(other) !== JSON.stringify(list), 'other paper');
     await context.close();
@@ -112,22 +139,31 @@ const paperPoints = async (page) =>
   await check('[tr] timed paper: 40:00 counts down, "Süre doldu" after 40 minutes, own score out of 100 at the end; nothing saved', async () => {
     const { context, page } = await open(browser);
     await pick(page, '9', 'Mathematics');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-1').click();
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-4').click();
     const before = await snapshot(page);
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-paper').click();
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-progress').innerText()).includes('Ortak yazılı provası · 40 dakika'), 'round title');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-timer').innerText()).includes('Kalan süre: 40:00'), 'timer start');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-prompt').innerText()).includes('(10 puan)'), 'first question 10 points');
     await page.clock.runFor(61_000);
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-timer').innerText()).includes('38:59'), 'timer runs: ' + (await tid(page, 'exam-prep-timer').innerText()));
     await page.clock.runFor(40 * 60_000);
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-timer').innerText()).includes('Süre doldu'), 'time up');
     for (let i = 0; i < 7; i += 1) {
       await tid(page, 'button-prep-show').click();
       await page.locator('[data-testid^="prep-rubric-"]').first().click();
       await tid(page, 'button-prep-next').click();
     }
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-score').innerText()).includes('/ 100'), 'score out of 100');
     assert((await snapshot(page)) === before, 'paper wrote something');
     await context.close();
@@ -136,10 +172,14 @@ const paperPoints = async (page) =>
   await check('[tr] test provası for grade 9: Kimya theme → its Quiz Center questions; İngilizce → a level A2 test, saved like any quiz', async () => {
     const { context, page } = await open(browser);
     await pick(page, '9', 'Chemistry');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-2').click(); // Çeşitlilik: 13 questions
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-test-text').innerText()).includes('10 soruluk'), 'test count');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-test').click();
     await page.waitForTimeout(200);
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep').count()) === 0, 'card hidden during the quiz');
     for (let i = 0; i < 10; i += 1) {
       await page.locator('[data-testid^="button-quiz-answer-"]').first().click();
@@ -154,8 +194,11 @@ const paperPoints = async (page) =>
 
     const second = await open(browser);
     await pick(second.page, '9', 'English');
+    await openQuizTab(second.page, 'yazili');
     await tid(second.page, 'button-prep-unit-1').click();
+    await openQuizTab(second.page, 'yazili');
     assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('temaların Quiz Center sorularından 10 soruluk'), 'English test text (Stage 35A: theme questions)');
+    await openQuizTab(second.page, 'yazili');
     await tid(second.page, 'button-prep-test').click();
     await second.page.waitForTimeout(200);
     assert((await second.page.locator('[data-testid^="button-quiz-answer-"]').count()) > 0, 'quiz started');
@@ -167,18 +210,26 @@ const paperPoints = async (page) =>
     await pick(page, '9', 'History');
     await tid(page, 'button-prep-all').click();
     await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed += 1; }; });
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-paper-print').click();
     assert((await page.evaluate(() => window.__printed)) === 1, 'print not called');
+    await openQuizTab(page, 'yazili');
     const sheet = tid(page, 'exam-prep-sheet');
     const text = await sheet.textContent();
     assert(text.includes('9. sınıf Tarih · Yazılı provası'), 'sheet title');
     assert(text.includes('Temalar:'), 'themes line');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-sheet-paper').textContent()).includes('40 dakika · 100 puan'), 'paper line');
+    await openQuizTab(page, 'yazili');
     assert((await page.locator('[data-testid="exam-prep-sheet-question"]').count()) === 7, 'seven questions');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-sheet-total').textContent()).includes('Toplam 100 puan'), 'total 100');
     assert(text.includes('Öğrenme çıktısı: TAR.9.'), 'outcomes on the sheet');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-print').click();
+    await openQuizTab(page, 'yazili');
     assert((await page.locator('[data-testid="exam-prep-sheet-question"]').count()) === 13, 'all 13 questions');
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-sheet-paper').count()) === 0, 'no paper line on the full sheet');
     await context.close();
   });
@@ -187,6 +238,7 @@ const paperPoints = async (page) =>
     const { context, page } = await open(browser, { lang: 'en' });
     await pick(page, '9', 'Geography');
     await tid(page, 'button-prep-all').click();
+    await openQuizTab(page, 'yazili');
     const card = await tid(page, 'exam-prep').innerText();
     assert(card.includes('Themes of my coming exam') && card.includes('Common written exam practice'), 'English card');
     await context.close();
@@ -195,6 +247,7 @@ const paperPoints = async (page) =>
     await tid(phone.page, 'button-prep-all').click();
     let wide = await phone.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert(!wide, 'card wider than the phone');
+    await openQuizTab(phone.page, 'yazili');
     await tid(phone.page, 'button-prep-paper').click();
     wide = await phone.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     assert(!wide, 'round wider than the phone');
@@ -225,6 +278,7 @@ const paperPoints = async (page) =>
       await tid(page, 'button-prep-all').click();
       let bad = await contrastProblems(page);
       assert(bad.length === 0, 'card: ' + bad.join('; '));
+      await openQuizTab(page, 'yazili');
       await tid(page, 'button-prep-paper').click();
       await tid(page, 'button-prep-show').click();
       await tid(page, 'prep-rubric-1').click();

@@ -3,6 +3,7 @@
 // Every page is checked for readable text (WCAG AA) in dark mode, like stage20 does for the light look. Clock fixed at 5 Nov 2026.
 // Usage: node stage29c-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 const F = require('./fixtures.cjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
@@ -205,6 +206,7 @@ function lowContrast(page) {
 
   await check('[tr] a quiz, its results and the Menti chat are easy to read in dark mode', async () => {
     let { context, page } = await open(browser, { items: [], path: '/quiz-center' });
+    await openQuizTab(page, 'test');
     await page.locator('[data-testid="button-start-quiz"]').click();
     await page.waitForTimeout(200);
     await page.locator('[data-testid^="button-quiz-answer-"]').first().click();
@@ -219,6 +221,7 @@ function lowContrast(page) {
       const ans = page.locator('[data-testid^="button-quiz-answer-"]');
       if (await ans.count()) { await ans.nth(1).click(); await page.waitForTimeout(80); }
     }
+    await openQuizTab(page, 'test');
     assert(await page.locator('[data-testid="button-retry-quiz"]').count() === 1, 'results page reached');
     bad = await lowContrast(page);
     assert(bad.length === 0, `results: ${bad.slice(0, 4).join(' || ')}`);
@@ -235,6 +238,7 @@ function lowContrast(page) {
     const fails = [];
     const note = async (page, what) => { const bad = await lowContrast(page); if (bad.length) fails.push(`${what}: ${bad.slice(0, 4).join(' || ')}`); };
     let { context, page } = await open(browser, { items: [], path: '/quiz-center' });
+    await openQuizTab(page, 'deneme');
     await page.locator('[data-testid="button-exam-start-mini"]').first().click();
     await page.locator('[data-testid="exam-question"]').waitFor();
     await page.locator('[data-testid="exam-option-B"]').click();
@@ -249,6 +253,7 @@ function lowContrast(page) {
     await note(page, 'exam result');
     await context.close();
     ({ context, page } = await open(browser, { path: '/quiz-center' }));
+    await openQuizTab(page, 'defter');
     await page.locator('[data-testid^="button-mistakes-start-"]').first().click();
     await page.locator('[data-testid="mistakes-question"]').waitFor();
     await page.locator('[data-testid^="button-mistakes-answer-"]').first().click();

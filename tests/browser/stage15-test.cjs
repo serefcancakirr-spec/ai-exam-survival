@@ -1,6 +1,7 @@
 // Browser tests for Stage 15 (A + B): grade 9 MEB (Maarif Modeli) questions for every subject except English.
 // Clock fixed at 5 Nov 2026, Istanbul. Usage: node stage15-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 const { EN, TR, QUESTIONS_TR, QUESTION_SEEDS, MEB9_SEEDS, MEB10_SEEDS, MEB11_SEEDS } = require('../out/dict.cjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
@@ -139,7 +140,9 @@ async function finish(page, count = 5) {
     }
     await page.reload();
     await page.waitForTimeout(150);
+    await openQuizTab(page, 'gecmis');
     assert((await tid(page, 'quiz-attempt').count()) === 1, 'attempt not kept after refresh');
+    await openQuizTab(page, 'gecmis');
     await page.locator('[data-testid^="button-review-attempt-"]').first().click();
     assert((await tid(page, 'quiz-meb-outcome').count()) === 5, 'outcomes in saved review');
     await context.close();
@@ -159,7 +162,9 @@ async function finish(page, count = 5) {
     };
     const raw = JSON.stringify([attempt]);
     const { context, page } = await open(browser, { items: [[QUIZ_KEY, raw]] });
+    await openQuizTab(page, 'gecmis');
     assert((await tid(page, 'quiz-attempt').count()) === 1, 'old attempt not listed');
+    await openQuizTab(page, 'gecmis');
     await page.locator('[data-testid^="button-review-attempt-"]').first().click();
     const text = await page.locator('[data-testid="quiz-review-question"]').first().innerText();
     assert(text.includes(QUESTIONS_TR.Mathematics[0][0]), `not Turkish: ${text.slice(0, 60)}`);

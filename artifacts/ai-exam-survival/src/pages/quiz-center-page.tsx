@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -47,6 +47,10 @@ import { MistakeNotebook } from './mistakes-notebook';
 import { FocusModeBox, useFocusMode } from '@/focus/focus-mode';
 import { UnitReport } from './unit-report';
 import { ExamPrep } from './exam-prep';
+import { QuizTabs } from './quiz-tabs';
+import { hashOf, initialTab, shownTab, visibleTabs, type QuizTab } from './quiz-tabs-model';
+import { buildNotebook, notebookSize, readMistakes, MISTAKES_STORAGE_KEY } from './mistakes-model';
+import { EXAM_STORAGE_KEY, readExamData } from './exam-mode-data';
 import { hasUnitReport } from './unit-report-model';
 import { isMaarifPrepGrade, maarifThemes } from './exam-prep-maarif';
 import { useI18n } from '@/i18n/i18n';
@@ -1133,6 +1137,15 @@ function QuizInfoSidebar({
 const hasExamPrep = (grade: QuizGrade, subject: QuizSubject) =>
   hasUnitReport(grade, subject) || (isMaarifPrepGrade(grade) && maarifThemes(grade, subject).length > 0);
 
+// Stage 36C: an unfinished practice exam keeps "Deneme sınavı" open (read only).
+function examInProgress() {
+  try {
+    return readExamData(window.localStorage.getItem(EXAM_STORAGE_KEY)).data.current !== null;
+  } catch {
+    return false;
+  }
+}
+
 export default function FunctionalQuizCenterPage() {
   const { t } = useI18n();
   const initialStorage = useRef<StorageLoadResult | null>(null);
@@ -1145,6 +1158,8 @@ export default function FunctionalQuizCenterPage() {
   // Stage 29A: while a notebook round is open, only the notebook is shown.
   const [notebookActive, setNotebookActive] = useState(false);
   const [prepActive, setPrepActive] = useState(false);
+  // Stage 36C: the open tab (from the address, e.g. #deneme; an unfinished practice exam opens "Deneme sınavı"). Not saved.
+  const [tab, setTab] = useState<QuizTab>(() => initialTab(window.location.hash, examInProgress()));
   const [activeQuestions, setActiveQuestions] = useState<QuizQuestion[] | null>(
     null,
   );
@@ -1223,6 +1238,7 @@ export default function FunctionalQuizCenterPage() {
 
   // Stage 32: "Bu üniteyi çalış" in the unit report chooses that unit (English units are under level A2) and shows the setup.
   function studyUnit(topic: string) {
+    chooseTab('test');
     changeSetup(setup.subject === 'English' ? { level: 'A2', topic } : { topic });
     window.setTimeout(() => {
       const select = document.getElementById('quiz-topic');
@@ -1231,10 +1247,29 @@ export default function FunctionalQuizCenterPage() {
     }, 0);
   }
 
+  // Stage 36C: a link to another tab of this page (e.g. #deneme) opens that tab.
+  useEffect(() => {
+    const onHash = () => setTab((current) => {
+      const next = initialTab(window.location.hash, examInProgress());
+      return next === current ? current : next;
+    });
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Stage 36C: open a tab and write it in the address (replaceState: the back button still leaves the page).
+  function chooseTab(next: QuizTab) {
+    setTab(next);
+    try {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + hashOf(next));
+    } catch {}
+  }
+
   // Stage 33A: "Test provası" of the exam prep card: the chosen units' questions in turn, saved like any quiz
   // (one unit = that unit as the topic, more units = all topics; English stays under level A2).
   function startPrepTest(topics: string[], questions: QuizQuestion[]) {
     if (!questions.length) return;
+    chooseTab('test');
     const config: QuizSetup = {
       ...setup,
       // Stage 35A: one grade 9 English theme is saved as its Quiz Center topic ("A2 · Grade 9 · <theme>").
@@ -1382,6 +1417,20 @@ export default function FunctionalQuizCenterPage() {
     ? activeQuestions.filter((question) => Boolean(answers[question.id])).length
     : 0;
 
+  // Stage 36C: which tabs are shown, the open one, and the number on "Yanlış defterim" (read only).
+  const tabs = visibleTabs({ prep: hasExamPrep(setup.grade, setup.subject), report: hasUnitReport(setup.grade, setup.subject) });
+  const openTab = shownTab(tab, tabs);
+  const mistakeCount = useMemo(() => {
+    try {
+      const exams = readExamData(window.localStorage.getItem(EXAM_STORAGE_KEY)).data.results;
+      const solved = readMistakes(window.localStorage.getItem(MISTAKES_STORAGE_KEY)).data.solved;
+      return notebookSize(buildNotebook(attempts, exams, solved));
+    } catch {
+      return 0;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempts, notebookActive, examActive]);
+
   return (
     <div className="page-shell min-h-[100dvh] bg-[#f2f9f7]">
       <main className="mx-auto max-w-[1240px] px-5 pb-16 pt-7 sm:px-8 sm:pb-24 sm:pt-10">
@@ -1429,70 +1478,93 @@ export default function FunctionalQuizCenterPage() {
         )}
 
         <div className="mt-4 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="space-y-5">
-            {examActive || notebookActive || prepActive ? null : submitted && latestAttempt ? (
-              <QuizResults
-                attempt={latestAttempt}
-                onRetry={retryQuiz}
-                onNewQuiz={startNewQuiz}
-              />
-            ) : activeQuestions && activeQuestion ? (
-              <QuizQuestionCard
-                question={activeQuestion}
-                index={currentIndex}
-                total={activeQuestions.length}
-                answeredCount={answeredCount}
-                selectedOptionId={answers[activeQuestion.id]}
-                notice={notice}
-                onSelect={selectAnswer}
-                onPrevious={() => {
-                  setCurrentIndex((index) => Math.max(0, index - 1));
-                  setNotice(null);
-                }}
-                onNext={() => {
-                  setCurrentIndex((index) =>
-                    Math.min(activeQuestions.length - 1, index + 1),
-                  );
-                  setNotice(null);
-                }}
-                onSubmit={submitQuiz}
-              />
-            ) : (
-              <QuizSetupCard
-                setup={setup}
-                onChange={changeSetup}
-                onStart={startQuiz}
-                notice={notice}
-              />
+          <div className="min-w-0 space-y-5">
+            {/* Stage 36C: tabs; hidden while a quiz, a practice exam or a notebook / exam prep round is open */}
+            {!examActive && !notebookActive && !prepActive && !(activeQuestions && !submitted) && (
+              <QuizTabs tabs={tabs} active={openTab} mistakes={mistakeCount} onChange={chooseTab} />
             )}
 
-            {/* Stage 33A: grade 8 written exam preparation (units → practice test or open-ended round; the round saves nothing) */}
-            {!examActive && !notebookActive && !activeQuestions && !latestAttempt && hasExamPrep(setup.grade, setup.subject) && (
-              <ExamPrep grade={setup.grade} subject={setup.subject} onStartTest={startPrepTest} onActiveChange={setPrepActive} />
+            {openTab === 'test' && (
+              <div id="quiz-panel-test" role="tabpanel" className="space-y-5">
+                {submitted && latestAttempt ? (
+                  <QuizResults
+                    attempt={latestAttempt}
+                    onRetry={retryQuiz}
+                    onNewQuiz={startNewQuiz}
+                  />
+                ) : activeQuestions && activeQuestion ? (
+                  <QuizQuestionCard
+                    question={activeQuestion}
+                    index={currentIndex}
+                    total={activeQuestions.length}
+                    answeredCount={answeredCount}
+                    selectedOptionId={answers[activeQuestion.id]}
+                    notice={notice}
+                    onSelect={selectAnswer}
+                    onPrevious={() => {
+                      setCurrentIndex((index) => Math.max(0, index - 1));
+                      setNotice(null);
+                    }}
+                    onNext={() => {
+                      setCurrentIndex((index) =>
+                        Math.min(activeQuestions.length - 1, index + 1),
+                      );
+                      setNotice(null);
+                    }}
+                    onSubmit={submitQuiz}
+                  />
+                ) : (
+                  <QuizSetupCard
+                    setup={setup}
+                    onChange={changeSetup}
+                    onStart={startQuiz}
+                    notice={notice}
+                  />
+                )}
+              </div>
             )}
 
-            {/* Stage 32: grade 8 unit report, shown with the quiz setup (read only) */}
-            {!examActive && !notebookActive && !prepActive && !activeQuestions && !latestAttempt && hasUnitReport(setup.grade, setup.subject) && (
-              <UnitReport subject={setup.subject} attempts={attempts} onStudy={studyUnit} />
+            {/* Stage 22A: YKS and LGS practice exams; while an exam or its result is open, only the exam is shown */}
+            {openTab === 'deneme' && (
+              <div id="quiz-panel-deneme" role="tabpanel">
+                <ExamMode onActiveChange={setExamActive} />
+              </div>
             )}
 
-            {/* Stage 29A: wrong-answer notebook, shown with the quiz setup (not during a quiz or an exam) */}
-            {!examActive && !prepActive && !activeQuestions && (
-              <MistakeNotebook attempts={attempts} onActiveChange={setNotebookActive} />
+            {/* Stage 33A/33B: written exam preparation (units → practice test or open-ended round; the round saves nothing) */}
+            {openTab === 'yazili' && (
+              <div id="quiz-panel-yazili" role="tabpanel">
+                <ExamPrep grade={setup.grade} subject={setup.subject} onStartTest={startPrepTest} onActiveChange={setPrepActive} />
+              </div>
             )}
 
-            {/* Stage 22A: YKS exam mode (TYT); while an exam or its result is open, only the exam is shown */}
-            {!notebookActive && !prepActive && <ExamMode onActiveChange={setExamActive} />}
+            {/* Stage 32: grade 8 unit report (read only) */}
+            {openTab === 'karne' && (
+              <div id="quiz-panel-karne" role="tabpanel">
+                <UnitReport subject={setup.subject} attempts={attempts} onStudy={studyUnit} />
+              </div>
+            )}
 
-            {!examActive && !notebookActive && !prepActive && <QuizHistory
-              attempts={attempts}
-              expandedAttemptId={expandedAttemptId}
-              onToggle={(id) =>
-                setExpandedAttemptId((current) =>
-                  current === id ? null : id,
-                )
-              }
-            />}
+            {/* Stage 29A: wrong-answer notebook */}
+            {openTab === 'defter' && (
+              <div id="quiz-panel-defter" role="tabpanel">
+                <MistakeNotebook attempts={attempts} onActiveChange={setNotebookActive} />
+              </div>
+            )}
+
+            {openTab === 'gecmis' && (
+              <div id="quiz-panel-gecmis" role="tabpanel">
+                <QuizHistory
+                  attempts={attempts}
+                  expandedAttemptId={expandedAttemptId}
+                  onToggle={(id) =>
+                    setExpandedAttemptId((current) =>
+                      current === id ? null : id,
+                    )
+                  }
+                />
+              </div>
+            )}
           </div>
 
           <QuizInfoSidebar

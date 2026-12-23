@@ -1,6 +1,7 @@
 // Browser tests for Stage 11: quiz questions, topics and starter flashcards in Turkish (display only).
 // Clock fixed at 5 Nov 2026, Istanbul. Usage: node stage11-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 const F = require('./fixtures.cjs');
 const { QUESTIONS_TR, TOPICS_TR, STARTER_CARDS_TR, STARTER_DECK_NAMES_TR, QUESTION_SEEDS } = require('../out/dict.cjs');
 
@@ -74,6 +75,7 @@ function savedAttempt(subject) {
 async function openSaved(browser, subject, lang = 'tr') {
   const raw = JSON.stringify(savedAttempt(subject));
   const opened = await open(browser, { items: [[QUIZ_KEY, raw]], lang, path: '/quiz-center' });
+  await openQuizTab(opened.page, 'gecmis');
   await tid(opened.page, `button-review-attempt-old-${subject}`).click();
   await opened.page.waitForTimeout(100);
   return { ...opened, raw };
@@ -170,6 +172,7 @@ async function answerAll(page, pick) {
   await check('[tr] old saved results (questions the bank no longer has) are shown exactly as saved', async () => {
     const items = [[F.KEYS.quiz, JSON.stringify(F.quizHistory())]];
     const { context, page } = await open(browser, { items, path: '/quiz-center' });
+    await openQuizTab(page, 'gecmis');
     await page.locator('[data-testid^="button-review-attempt-"]').first().click();
     const text = await page.locator('[data-testid="quiz-review-question"]').first().innerText();
     assert(/Question \d+/.test(text), `saved question changed: ${text.slice(0, 60)}`);

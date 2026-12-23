@@ -36,7 +36,7 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
   }, [LANG_KEY, lang]);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  await page.goto(BASE + '/quiz-center');
+  await page.goto(BASE + '/quiz-center#deneme');
   await page.waitForTimeout(300);
   return { context, page };
 }
@@ -93,7 +93,7 @@ const seedOldResult = (page) => page.evaluate((key) => {
       await tid(page, 'button-exam-finish').click();
       await tid(page, 'button-exam-finish-confirm').click();
       await page.waitForTimeout(150);
-      await page.goto(BASE + '/quiz-center');
+      await page.reload(); // Stage 36C: the address already ends in #deneme, so open the page again
       await page.waitForTimeout(200);
     }
     assert(topics[0].includes('Cloze test'), 'first mini: cloze at 9–13');
