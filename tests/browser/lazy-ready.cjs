@@ -1,4 +1,4 @@
-// Stage 36B: pages are downloaded when opened ("Yükleniyor…" for a moment), so after page.goto / page.reload the browser
+// Stage 36B: pages are downloaded when opened ("Yükleniyor…" for a moment), so after goto / reload / waitForURL / a fixed wait the browser
 // tests wait until the page itself is on screen before checking it, as a student would. Loaded with NODE_OPTIONS --require
 // for every browser test (see run-tests.sh). It changes nothing in the app and writes nothing.
 const pw = require('playwright');
@@ -11,7 +11,15 @@ const ready = (page) =>
 function wrapPage(page) {
   if (page.__lazyReady) return page;
   page.__lazyReady = true;
-  for (const name of ['goto', 'reload', 'goBack', 'goForward']) {
+  // After a tap, tests wait a fixed moment; when a page is still loading then, wait until it is on screen too.
+  const pause = page.waitForTimeout.bind(page);
+  page.waitForTimeout = async (ms) => {
+    await pause(ms);
+    await page
+      .waitForFunction(() => !document.querySelector('[data-testid="page-loading"]'), null, { timeout: 15000 })
+      .catch(() => {});
+  };
+  for (const name of ['goto', 'reload', 'goBack', 'goForward', 'waitForURL']) {
     const original = page[name].bind(page);
     page[name] = async (...args) => {
       const response = await original(...args);

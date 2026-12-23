@@ -57,6 +57,8 @@ const keys = (page) => page.evaluate(() => Object.keys(localStorage).sort());
     const box = tid(page, 'focus-mode-box-timer');
     assert((await box.innerText()).includes('Odak modu'), 'box');
     await tid(page, 'focus-pinning-guide-timer').locator('summary').click();
+    // The steps are drawn once the box is open (Stage 35C fix), so wait for them.
+    await tid(page, 'focus-pinning-guide-timer').locator('ol, ul').first().waitFor({ timeout: 5000 }).catch(() => {});
     const guide = await tid(page, 'focus-pinning-guide-timer').innerText();
     for (const part of ['Tableti tamamen kilitlemek ister misin?', 'Bir web sitesi tableti kilitleyemez', 'Ayarlar → Güvenlik', 'Sabitle', 'Geri ve Genel bakış']) assert(guide.includes(part), `${part}: ${guide}`);
     assert((await tid(page, 'focus-mode-bar').count()) === 0, 'no bar before start');
