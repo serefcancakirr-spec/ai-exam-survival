@@ -7,29 +7,10 @@ import { LGS8_ENGLISH_UNITS, lgsEnglishUnitTopic } from './quiz-bank-lgs8-units-
 import { YKS12_BANK, YDT_LEVEL, isYdtTopic } from './quiz-bank-yks12';
 import { MEB9_ENGLISH_UNITS } from './quiz-bank-meb9-english-units';
 
-// Stage 27A: grade 8 (LGS-style questions only; no shared high-school samples).
-export const QUIZ_GRADES = ['8', '9', '10', '11', '12'] as const;
+import { QUIZ_GRADES, QUIZ_QUESTION_COUNTS, QUIZ_SUBJECTS, type QuizGrade, type QuizQuestionCount, type QuizSubject } from './quiz-constants';
 
-export const QUIZ_SUBJECTS = [
-  'English',
-  'Mathematics',
-  'Biology',
-  'Chemistry',
-  'Physics',
-  'History',
-  'Geography',
-  'Literature',
-  // Stage 22B-2b (MEB questions only; Felsefe in grades 10–11, Din Kültürü in grades 9–12)
-  'Philosophy',
-  'Religion',
-  // Stage 27A (grade 8 LGS questions only): Türkçe, Fen Bilimleri, T.C. İnkılap Tarihi ve Atatürkçülük
-  'Turkish',
-  'Science',
-  'Revolution History',
-] as const;
+export * from './quiz-constants';
 
-export type QuizGrade = (typeof QUIZ_GRADES)[number];
-export type QuizSubject = (typeof QUIZ_SUBJECTS)[number];
 export type QuizDifficulty = 'easy' | 'medium' | 'hard';
 export type QuizOptionId = 'A' | 'B' | 'C' | 'D';
 
@@ -418,8 +399,6 @@ export function getQuizLevels(grade: QuizGrade): QuizLevel[] {
 export function getQuizSubjects(grade: QuizGrade): QuizSubject[] {
   return QUIZ_SUBJECTS.filter((subject) => QUIZ_QUESTION_BANK.some((item) => item.grade === grade && item.subject === subject));
 }
-export const QUIZ_QUESTION_COUNTS = [5, 10, 20] as const;
-export type QuizQuestionCount = (typeof QUIZ_QUESTION_COUNTS)[number];
 
 export function getQuizTopics(grade: QuizGrade, subject: QuizSubject, level?: QuizLevel) {
   return Array.from(

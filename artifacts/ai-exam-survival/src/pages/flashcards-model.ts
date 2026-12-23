@@ -6,7 +6,7 @@ import {
   QUIZ_SUBJECTS,
   type QuizGrade,
   type QuizSubject,
-} from './quiz-question-bank';
+} from './quiz-constants';
 import { STARTER_DECKS } from './flashcards-starter-decks';
 
 export const FLASHCARDS_STORAGE_KEY = 'ai-exam-survival:flashcards:v1';

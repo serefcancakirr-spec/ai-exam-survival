@@ -10,7 +10,7 @@ import { Link } from 'wouter';
 import { CheckSquare, ClipboardList, FileText, ListChecks, PenLine, Printer, Shuffle, Square, Timer } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import { topicName } from '@/i18n/content';
-import type { QuizGrade, QuizSubject } from './quiz-question-bank';
+import type { QuizGrade, QuizSubject } from './quiz-constants';
 import { SUGGESTED_LEVEL } from './quiz-bank-english';
 import { unitsOf } from './unit-report-model';
 import { openQuestionsFor, pointsOf, prepTestQuestions, type OpenQuestion } from './exam-prep-grade8';

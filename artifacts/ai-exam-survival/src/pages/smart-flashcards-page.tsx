@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'wouter';
-import { FooterAboutLink } from './about-page';
+import { FooterAboutLink } from './about-shared';
 import {
   FLASHCARDS_STORAGE_KEY,
   FLASHCARD_GRADES,

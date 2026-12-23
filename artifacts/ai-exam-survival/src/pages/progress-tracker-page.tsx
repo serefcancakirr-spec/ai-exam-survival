@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AlertTriangle, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, Flame, Minus } from 'lucide-react';
 import { Link } from 'wouter';
-import { FooterAboutLink } from './about-page';
+import { FooterAboutLink } from './about-shared';
 import { formatExamDate, getCountdown, getTodayKey } from './exam-calendar-model';
 import { ActivityLegend, QuizScoreChart, WeeklyActivityChart } from './progress-charts';
 import {

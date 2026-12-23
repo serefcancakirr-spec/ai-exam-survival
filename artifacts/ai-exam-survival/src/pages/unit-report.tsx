@@ -6,7 +6,7 @@ import { ClipboardList, Play } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 import { topicName } from '@/i18n/content';
-import type { QuizSubject } from './quiz-question-bank';
+import type { QuizSubject } from './quiz-constants';
 import { EXAM_STORAGE_KEY, readExamData, type ExamResult } from './exam-mode-model';
 import { NEEDS_WORK_BELOW, STRONG_AT, TOPIC_MIN_ANSWERS } from './progress-tracker-model';
 import { buildUnitReport, type ReportAttempt, type UnitRow } from './unit-report-model';

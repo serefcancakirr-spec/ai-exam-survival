@@ -7,27 +7,13 @@ import { Menti } from '@/components/menti';
 import { useI18n } from '@/i18n/i18n';
 import { InstallAppHelp } from '@/pwa/pwa-ui';
 import { GuideButton } from '@/guide/usage-guide';
-import { GUIDE_KEY } from '@/guide/guide-model';
 import { BackupPanel } from '@/backup/backup-ui';
 import type { MessageKey } from '@/i18n/translations-en';
 
-/** Every key this app saves in the browser (see CLAUDE.md "Saved data"). */
-export const APP_STORAGE_KEYS = [
-  'ai-exam-survival:study-planner:v1',
-  'ai-exam-survival:quiz-center:v1',
-  'ai-exam-survival:flashcards:v1',
-  'ai-exam-survival:exam-calendar:v1',
-  'ai-exam-survival:exam-prep:v1',
-  'ai-exam-survival:study-coach:v1',
-  'ai-exam-survival:focus:v1',
-  'ai-exam-survival:language:v1',
-  'ai-exam-survival:exam-mode:v1',
-  GUIDE_KEY,
-  // Stage 29A: questions solved again in the wrong-answer notebook
-  'ai-exam-survival:mistakes:v1',
-  // Stage 29C: light / dark choice
-  'ai-exam-survival:theme:v1',
-] as const;
+// Stage 36B: the key list and the footer link live in about-shared.tsx (the home page needs them without this page).
+import { APP_STORAGE_KEYS } from './about-shared';
+
+export { APP_STORAGE_KEYS, FooterAboutLink } from './about-shared';
 
 export const CONTACT_EMAIL = 'aiexamsurvival@gmail.com';
 
@@ -225,14 +211,3 @@ function Panel({ eyebrow, title, children, testId, icon }: { eyebrow: string; ti
 }
 
 /** Small link added to every page's footer text. */
-export function FooterAboutLink() {
-  const { t } = useI18n();
-  return (
-    <>
-      {' · '}
-      <Link href="/about" className="font-bold text-[#26726d] underline-offset-2 hover:underline" data-testid="link-footer-about">
-        {t('about.footerLink')}
-      </Link>
-    </>
-  );
-}

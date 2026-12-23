@@ -7,7 +7,7 @@ import { MEB10_THEMES } from './quiz-bank-meb10';
 import { MEB11_THEMES } from './quiz-bank-meb11';
 import { FEL_DKAB_THEMES } from './quiz-bank-felsefe-din';
 import { ENGLISH_GRADE_THEMES } from './flashcards-grade-english';
-import type { QuizSubject } from './quiz-question-bank';
+import type { QuizSubject } from './quiz-constants';
 import type { OpenQuestion, RubricItem } from './exam-prep-grade8';
 import { MATH9_OPEN } from './exam-prep-grade9-math';
 import { PHYSICS9_OPEN } from './exam-prep-grade9-physics';

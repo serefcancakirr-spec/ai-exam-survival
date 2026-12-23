@@ -13,7 +13,7 @@ import {
   Target,
 } from 'lucide-react';
 import { Link } from 'wouter';
-import { FooterAboutLink } from './about-page';
+import { FooterAboutLink } from './about-shared';
 import {
   ALL_QUIZ_TOPICS,
   getQuizQuestionPool,
