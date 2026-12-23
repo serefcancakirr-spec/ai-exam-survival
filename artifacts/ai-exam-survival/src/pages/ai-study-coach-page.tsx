@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Check, Clipboard, Lightbulb, RotateCcw, Sparkles, Target } from 'lucide-react';
 import { Link } from 'wouter';
-import { FooterAboutLink } from './about-page';
+import { FooterAboutLink } from './about-shared';
 import { formatExamDate, getCountdown, getTodayKey } from './exam-calendar-model';
 import {
   COACH_DIFFICULTIES,

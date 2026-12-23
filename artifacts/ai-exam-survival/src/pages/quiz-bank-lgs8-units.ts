@@ -7,7 +7,7 @@
 // "all/none of the above"). Not approved by MEB. Explanations never name an option by its letter (options move).
 //
 // In each question below the FIRST option is the correct one; the bank moves it to a different letter.
-import type { QuizSubject } from './quiz-question-bank';
+import type { QuizSubject } from './quiz-constants';
 import type { Lgs8Seed } from './quiz-bank-lgs8';
 import { TURKISH_UNITS, HISTORY_UNITS, RELIGION_UNITS } from './quiz-bank-lgs8-units-verbal';
 import { ENGLISH_UNITS } from './quiz-bank-lgs8-units-english';

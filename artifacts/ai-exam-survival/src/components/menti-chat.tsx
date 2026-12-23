@@ -7,6 +7,7 @@ import { openGuide } from '@/guide/usage-guide';
 import { MentiArt } from '@/components/menti';
 import { scrollToSectionSoon } from '@/components/scroll-manager';
 import { useI18n } from '@/i18n/i18n';
+import { MentiChatButton } from './menti-chat-launcher';
 import { learningName } from '@/i18n/content';
 import { getTodayDateKey } from '@/pages/study-planner-model';
 import {
@@ -55,7 +56,7 @@ function readFacts() {
   return factsFromStorage(storage, getTodayDateKey());
 }
 
-export function MentiChat() {
+export function MentiChat({ startOpen = false }: { startOpen?: boolean } = {}) {
   const { lang, subject } = useI18n();
   const [, navigate] = useLocation();
   const [open, setOpen] = useState(false);
@@ -109,6 +110,15 @@ export function MentiChat() {
     }
   }
 
+  // Stage 36B: loaded by the first tap on the button (menti-chat-launcher.tsx), so it opens right away.
+  const started = useRef(false);
+  useEffect(() => {
+    if (!startOpen || started.current) return;
+    started.current = true;
+    openChat();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     titleRef.current?.focus();
@@ -128,21 +138,7 @@ export function MentiChat() {
 
   return (
     <>
-      {!open && (
-        <button
-          ref={buttonRef}
-          type="button"
-          onClick={openChat}
-          aria-label={ui.open}
-          title={ui.open}
-          className="fixed bottom-4 right-4 z-40 grid h-[56px] w-[56px] place-items-center overflow-hidden rounded-full border-2 border-white bg-[#e2f8f5] shadow-[0_10px_28px_rgba(15,61,58,.25)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#3dbeb6]/50 sm:bottom-6 sm:right-6"
-          data-testid="menti-chat-button"
-        >
-          <span className="block h-[46px] w-[46px]" aria-hidden="true">
-            <MentiArt pose="wave" faceOnly />
-          </span>
-        </button>
-      )}
+      {!open && <MentiChatButton ref={buttonRef} onClick={openChat} />}
 
       {open && (
         <div

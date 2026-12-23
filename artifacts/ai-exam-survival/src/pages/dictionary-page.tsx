@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Plus, Search, X } from 'lucide-react';
 import { useI18n } from '@/i18n/i18n';
-import { FooterAboutLink } from './about-page';
+import { FooterAboutLink } from './about-shared';
 import {
   DICTIONARY,
   DICTIONARY_DECK_ID,

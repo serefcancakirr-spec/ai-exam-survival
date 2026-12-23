@@ -1,15 +1,14 @@
-import { type ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import AboutPage, { FooterAboutLink } from '@/pages/about-page';
-import DictionaryPage from '@/pages/dictionary-page';
+import { FooterAboutLink } from '@/pages/about-shared';
 import { FocusModeProvider } from '@/focus/focus-mode';
 import { PageTitle } from '@/seo/page-title-ui';
 import { StorageKeeper } from '@/storage/persist-ui';
-import { MentiChat } from '@/components/menti-chat';
+import { MentiChatLauncher } from '@/components/menti-chat-launcher';
 import { InstallAppButton, UpdateNotice } from '@/pwa/pwa-ui';
 import { GuideButton, UsageGuide } from '@/guide/usage-guide';
 import SiteHeader from '@/components/site-header';
@@ -21,8 +20,11 @@ import { dayPart, type DayPart } from '@/components/menti-moods';
 import { LanguageProvider, useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 import {
+  AboutPage,
   AiStudyCoachPage,
+  DictionaryPage,
   ExamCalendarPage,
+  PageLoading,
   ProgressTrackerPage,
   QuizCenterPage,
   SmartFlashcardsPage,
@@ -315,6 +317,7 @@ function ToolCard({ id, title, eyebrow, description, icon, tone, note }: ToolCar
 function Router() {
   return (
     <RoutedErrorBoundary>
+      <Suspense fallback={<PageLoading />}>
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/study-planner" component={StudyPlannerPage} />
@@ -327,6 +330,7 @@ function Router() {
         <Route path="/dictionary" component={DictionaryPage} />
         <Route component={NotFound} />
       </Switch>
+      </Suspense>
     </RoutedErrorBoundary>
   );
 }
@@ -346,7 +350,7 @@ function App() {
           <ScrollManager />
           <SiteHeader />
           <Router />
-          <MentiChat />
+          <MentiChatLauncher />
           <UpdateNotice />
           <UsageGuide />
           <PageTitle />

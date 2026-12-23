@@ -46,6 +46,8 @@ const lastReply = (page) => page.locator('[data-testid="menti-chat-reply"]').las
 const storageDump = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 async function openChat(page) {
   await tid(page, 'menti-chat-button').click();
+  // Stage 36B: the chat is downloaded on the first tap, so wait until it is on screen.
+  await tid(page, 'menti-chat').waitFor({ timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(100);
 }
 async function say(page, text) {
@@ -119,6 +121,8 @@ async function say(page, text) {
     await lastReply(page).locator('[data-testid="menti-chat-link"]').first().click();
     await page.waitForTimeout(400);
     assert(new URL(page.url()).pathname === '/study-planner', 'not on planner');
+    // Stage 36B: the planner page is downloaded first, then the page scrolls smoothly to the timer.
+    await page.waitForFunction(() => { const e = document.getElementById('focus-timer'); const r = e && e.getBoundingClientRect(); return r && r.top < 844 && r.top + 40 > 0; }, null, { timeout: 6000 }).catch(() => {});
     const box = await tid(page, 'focus-timer').boundingBox();
     assert(box && box.y < 844 && box.y + 40 > 0, `focus timer not on screen (y=${box && box.y})`);
     await context.close();

@@ -5,7 +5,7 @@
 // exam preparation steps, Exam Calendar and exam mode). Nothing new is saved and nothing is estimated.
 
 import { daysBetween, isSavedExamCalendarData, type Exam } from './exam-calendar-model';
-import { EXAM_STORAGE_KEY, readExamData } from './exam-mode-model';
+import { EXAM_STORAGE_KEY, readExamData } from './exam-mode-data';
 import { buildActivity, localDateOf, readAllSources, SOURCE_KEYS, type SourceName } from './progress-tracker-model';
 
 /**

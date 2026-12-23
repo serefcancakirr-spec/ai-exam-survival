@@ -4,7 +4,7 @@
 // text (or parsed data) as input and returns numbers, so it can be tested on its own.
 // Nothing here is estimated: when there is not enough data, it says so.
 
-import { QUIZ_GRADES, QUIZ_QUESTION_COUNTS, QUIZ_SUBJECTS } from './quiz-question-bank';
+import { QUIZ_GRADES, QUIZ_QUESTION_COUNTS, QUIZ_SUBJECTS } from './quiz-constants';
 import { isSavedStudyPlannerData, type StudyPlannerData } from './study-planner-model';
 import { isSavedFlashcardsData, getCardStatus, type FlashcardsData } from './flashcards-model';
 import { addDays, daysBetween, isSavedExamCalendarData, splitExams, toDateKey, type Exam, type ExamCalendarData } from './exam-calendar-model';

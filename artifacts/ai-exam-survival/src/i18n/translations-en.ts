@@ -30,6 +30,7 @@ export const EN = {
   'title.notFound': 'Page not found',
   'backup.keptNote': 'This browser keeps your saved data even when the device runs low on space. A backup now and then is still a good idea.',
   'backup.notKeptNote': 'This browser may delete your saved data when the device runs low on space (Safari also after 7 days without a visit). We suggest making a backup regularly.',
+  'common.loading': 'Loading…',
   'nav.browseAll': 'Browse all tools',
 
   // ---------- homepage ----------

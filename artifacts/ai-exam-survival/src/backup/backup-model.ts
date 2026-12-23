@@ -1,7 +1,7 @@
 // Stage 29B: back up all saved data to a file on the device and restore it (teacher chose 1B, 2A: the backup replaces
 // the data on this device after a warning). Pure logic, tested in tests/model/stage29b-model.test.ts.
 // The file keeps every saved value exactly as it is stored (raw text), so shapes never change. Nothing is sent anywhere.
-import { APP_STORAGE_KEYS } from '@/pages/about-page';
+import { APP_STORAGE_KEYS } from '@/pages/about-shared';
 
 export const BACKUP_APP = 'ai-exam-survival';
 /** Larger files are not read (all saved data together is far smaller). */

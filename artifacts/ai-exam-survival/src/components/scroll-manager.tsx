@@ -18,9 +18,26 @@ export function scrollToSection(id: string) {
  * This also works when the visitor is already on that page.
  */
 export function scrollToSectionSoon(id: string) {
-  window.requestAnimationFrame(() => {
-    scrollToSection(id);
-  });
+  scrollWhenReady(id);
+}
+
+/**
+ * Stage 36B: a page is downloaded the first time it is opened ("Yükleniyor…"), so its section may appear a moment later.
+ * Tries once per frame for up to 5 seconds; calls onMissing when the section never appears. Returns a cancel function.
+ */
+export function scrollWhenReady(id: string, onMissing?: () => void) {
+  const until = Date.now() + 5000;
+  let frame = 0;
+  const attempt = () => {
+    if (scrollToSection(id)) return;
+    if (Date.now() > until) {
+      onMissing?.();
+      return;
+    }
+    frame = window.requestAnimationFrame(attempt);
+  };
+  frame = window.requestAnimationFrame(attempt);
+  return () => window.cancelAnimationFrame(frame);
 }
 
 /**
@@ -44,12 +61,10 @@ export default function ScrollManager() {
       return;
     }
 
-    const frame = window.requestAnimationFrame(() => {
-      const sectionId = decodeURIComponent(window.location.hash.slice(1));
-      if (sectionId && scrollToSection(sectionId)) return;
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    });
-
+    const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const sectionId = decodeURIComponent(window.location.hash.slice(1));
+    if (sectionId) return scrollWhenReady(sectionId, toTop);
+    const frame = window.requestAnimationFrame(toTop);
     return () => window.cancelAnimationFrame(frame);
   }, [location]);
 

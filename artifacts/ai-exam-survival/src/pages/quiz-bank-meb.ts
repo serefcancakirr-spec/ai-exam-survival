@@ -1,7 +1,7 @@
 // Stages 15–19: the MEB (Türkiye Yüzyılı Maarif Modeli) questions of every grade that has them.
 // Grade 9: quiz-bank-meb9.ts, grade 10: quiz-bank-meb10.ts, grade 11: quiz-bank-meb11.ts; Felsefe and Din Kültürü (all grades):
 // quiz-bank-felsefe-din.ts (Stage 22B-2b). Other grades/subjects use the shared sample bank.
-import type { QuizSubject } from './quiz-question-bank';
+import type { QuizSubject } from './quiz-constants';
 import { MEB9_SEEDS, type MebSeed } from './quiz-bank-meb9';
 import { MEB10_SEEDS } from './quiz-bank-meb10';
 import { MEB11_SEEDS } from './quiz-bank-meb11';

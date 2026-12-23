@@ -3,8 +3,9 @@
 // practice exams (last 20). A question is in the notebook when the latest time it was answered was wrong (or, in a practice
 // exam, left blank). Its own key (teacher approved, choice 1A) only remembers which questions were later solved correctly
 // in the notebook: `{version: 1, solved: {"quiz:<id>" | "exam:<id>": ISO date}}`.
-import type { QuizGrade, QuizOptionId, QuizQuestion, QuizSubject } from './quiz-question-bank';
-import { QUIZ_GRADES, QUIZ_SUBJECTS } from './quiz-question-bank';
+import type { QuizOptionId, QuizQuestion } from './quiz-question-bank';
+import type { QuizGrade, QuizSubject } from './quiz-constants';
+import { QUIZ_GRADES, QUIZ_SUBJECTS } from './quiz-constants';
 import { SECTION_OF, type TytLetter, type TytQuestion, type TytSection } from './tyt-bank';
 import { EXAM_BY_ID } from './exam-bank';
 import { SECTION_ORDER, type ExamResult } from './exam-mode-model';
