@@ -7,11 +7,11 @@
 :root.theme-dark .bg-\[\#0f2f30\]\/40 { background-color: color-mix(in oklab, #0f2f30 40%, transparent); }
 :root.theme-dark .bg-\[\#132f2f\]\/55 { background-color: color-mix(in oklab, #132f2f 55%, transparent); }
 :root.theme-dark .bg-\[\#3f9a6c\] { background-color: #224130; }
+:root.theme-dark .bg-\[\#7fcfc6\] { background-color: #234d49; }
 :root.theme-dark .bg-\[\#9fb3b0\] { background-color: #374543; }
 :root.theme-dark .bg-\[\#9fb9b7\] { background-color: #354746; }
 :root.theme-dark .bg-\[\#ad5a2a\]\/80 { background-color: color-mix(in oklab, #ad5a2a 80%, transparent); }
 :root.theme-dark .bg-\[\#c0e4d2\] { background-color: #0d241a; }
-:root.theme-dark .bg-\[\#c8efea\] { background-color: #092724; }
 :root.theme-dark .bg-\[\#cbf2ed\] { background-color: #0a2725; }
 :root.theme-dark .bg-\[\#cfe5e2\] { background-color: #082523; }
 :root.theme-dark .bg-\[\#d0ece8\] { background-color: #092624; }
@@ -125,7 +125,6 @@
 :root.theme-dark .border-l-\[\#2a7f7a\] { border-left-color: #026863; }
 :root.theme-dark .border-t-\[\#2b807a\] { border-top-color: #026862; }
 :root.theme-dark .border-white { border-color: #424242; }
-:root.theme-dark .border-white\/10 { border-color: color-mix(in oklab, #424242 10%, transparent); }
 :root.theme-dark .border-white\/15 { border-color: color-mix(in oklab, #424242 15%, transparent); }
 :root.theme-dark .border-white\/30 { border-color: color-mix(in oklab, #424242 30%, transparent); }
 :root.theme-dark .border-white\/80 { border-color: color-mix(in oklab, #424242 80%, transparent); }

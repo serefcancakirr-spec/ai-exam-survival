@@ -18,8 +18,8 @@ const TONE_POSE: Record<StreakTone, 'wave' | 'cheer' | 'encourage' | 'comfort'> 
 
 const card = 'rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]';
 
-export function HomeToday() {
-  const { t, subject, locale } = useI18n();
+/** Today's date and the saved text of every tool, read again on a new day, focus or a return to the tab (read only). */
+export function useHomeTodayData() {
   const [today, setToday] = useState(getTodayKey);
   const [raw, setRaw] = useState(() => readHomeTodayRaw(typeof window === 'undefined' ? null : window.localStorage));
 
@@ -38,6 +38,12 @@ export function HomeToday() {
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
+  return { today, raw };
+}
+
+export function HomeToday() {
+  const { t, subject, locale } = useI18n();
+  const { today, raw } = useHomeTodayData();
 
   const countdowns = useMemo(() => bigExamCountdowns(today), [today]);
   const nextExam = useMemo(() => nearestCalendarExam(raw.calendar, today), [raw, today]);
