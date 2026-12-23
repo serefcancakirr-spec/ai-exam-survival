@@ -63,6 +63,8 @@ const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localS
 const withoutLang = (snap) => JSON.stringify(JSON.parse(snap).filter(([k]) => k !== LANG_KEY));
 async function nav(page, path) {
   await page.evaluate((p) => { history.pushState(null, '', p); dispatchEvent(new PopStateEvent('popstate')); }, path);
+  // Stage 36B: a page is downloaded the first time it opens ("Yükleniyor…"), so wait until it is on screen.
+  await page.waitForFunction(() => !document.querySelector('[data-testid="page-loading"]'), null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(150);
 }
 

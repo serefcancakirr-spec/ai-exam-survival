@@ -57,6 +57,8 @@ const seeded = () => Object.entries(F.realisticRaw()).map(([k, v]) => [F.KEYS[k]
 async function nav(page, path) {
   // Client-side navigation through the app, like tapping a link.
   await page.evaluate((p) => { history.pushState(null, '', p); dispatchEvent(new PopStateEvent('popstate')); }, path);
+  // Stage 36B: a page is downloaded the first time it opens ("Yükleniyor…"), so wait until it is on screen.
+  await page.waitForFunction(() => !document.querySelector('[data-testid="page-loading"]'), null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(120);
 }
 
