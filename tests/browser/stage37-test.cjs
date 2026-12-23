@@ -58,6 +58,9 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
     assert(await btn.isVisible(), 'button');
     assert((await btn.getAttribute('aria-pressed')) === 'true' && (await btn.getAttribute('aria-label')) === 'Yılbaşı temasını kapat', 'label');
     assert((await saved(page)) === null, 'saved on a visit');
+    const hero = await page.locator('main section').first().evaluate((e) => getComputedStyle(e).backgroundColor);
+    assert(hero === 'rgb(102, 41, 39)', `hero ${hero}`);
+    assert((await page.locator('meta[name="theme-color"]').getAttribute('content')) === '#662927', 'phone bar colour');
     await context.close();
   });
 
@@ -78,6 +81,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
     assert(!(await hatShown(page, '[data-testid="menti-home"]')), 'hat');
     assert(!(await greeting(page)).includes('Yeni yıla'), 'countdown greeting');
     assert((await saved(page)) === 'off', 'not saved');
+    assert((await page.locator('main section').first().evaluate((e) => getComputedStyle(e).backgroundColor)) === 'rgb(29, 71, 72)', 'teal again');
     assert((await tid(page, 'button-season').getAttribute('aria-label')) === 'Yılbaşı temasını aç', 'label');
     await page.reload();
     await page.waitForSelector('header');
@@ -110,6 +114,8 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
       assert((await tid(page, 'button-season').count()) === 0, `${date} button`);
       assert((await tid(page, 'season-snow').count()) === 0, `${date} snow`);
       assert(!(await hatShown(page, '[data-testid="menti-home"]')), `${date} hat`);
+      const hero = await page.locator('main section').first().evaluate((e) => getComputedStyle(e).backgroundColor);
+      assert(hero === 'rgb(29, 71, 72)', `${date} hero ${hero}`);
       await context.close();
     }
   });

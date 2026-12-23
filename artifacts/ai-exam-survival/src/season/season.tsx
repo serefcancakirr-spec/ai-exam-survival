@@ -7,6 +7,9 @@ import { useI18n } from '@/i18n/i18n';
 import { getTodayKey } from '@/pages/exam-calendar-model';
 import { isNewYearSeason, saveSeasonChoice, SEASON_CLASS, seasonActive, seasonChoice, seasonGreeting, yearWithDe, type SeasonChoice } from './season-model';
 
+/** The deep teal #1d4748 of the home hero, in the season's red (season-colors.css). */
+export const SEASON_THEME_COLOR = '#662927';
+
 const storage = () => {
   try {
     return window.localStorage;
@@ -30,6 +33,8 @@ export function SeasonProvider({ children }: { children: ReactNode }) {
   const active = seasonActive(today, choice);
   useEffect(() => {
     document.documentElement.classList.toggle(SEASON_CLASS, active);
+    // The phone's top bar follows the site: deep red in the season, the usual deep teal otherwise.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', active ? SEASON_THEME_COLOR : '#1d4748');
   }, [active]);
 
   const value = useMemo<SeasonState>(
@@ -107,7 +112,7 @@ export function SeasonSnow() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true" data-testid="season-snow">
       <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="absolute left-0 top-0 h-[34px] w-full">
-        <path d="M0 6 Q75 30 150 6 T300 6 T450 6 T600 6 T750 6 T900 6 T1050 6 T1200 6" fill="none" stroke="#7fbfb8" strokeWidth="2" opacity=".7" />
+        <path d="M0 6 Q75 30 150 6 T300 6 T450 6 T600 6 T750 6 T900 6 T1050 6 T1200 6" fill="none" stroke="#f6e7e6" strokeWidth="2" opacity=".7" />
         {Array.from({ length: 16 }, (_, i) => (
           <ellipse key={i} cx={37.5 + i * 75} cy={(i % 2 ? 9 : 20) + 6} rx={5} ry={7} fill={BULBS[i % 4]} />
         ))}

@@ -1,5 +1,9 @@
 // Stage 37: New Year theme (teacher chose 1A = by date 20 Dec – 3 Jan, 2A = ❄ choice remembered, 3A = snow on the home page only).
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import {
   daysToNewYear, isNewYearDay, isNewYearSeason, newYear, saveSeasonChoice, SEASON_KEY, seasonActive, seasonChoice, seasonGreeting, yearWithDe,
@@ -63,4 +67,20 @@ test('the key is deleted with "delete all my data", is a setting for the backup 
   assert.equal(hasData(ok!), false, 'a setting alone is nothing to back up');
   assert.equal(parseBackup(file('maybe')), null);
   assert.equal(shouldAutoOpen(store({ [SEASON_KEY]: 'off' }) as unknown as Storage, '/'), true, 'the ❄ choice alone is still a new student');
+});
+
+const ROOT = join(__dirname, '../..');
+test('season-colors.css is up to date; teal becomes red of the same lightness, only with the season class', () => {
+  const out = join(mkdtempSync(join(tmpdir(), 's37-')), 'season.css');
+  execFileSync(process.execPath, [join(ROOT, 'scripts/theme/make-season-css.mjs'), `--out=${out}`]);
+  const saved = readFileSync(join(ROOT, 'artifacts/ai-exam-survival/src/season/season-colors.css'), 'utf8');
+  assert.equal(saved, readFileSync(out, 'utf8'), 'run: node scripts/theme/make-season-css.mjs');
+  const rules = saved.split('\n').filter((l) => l.includes('{') && !l.startsWith('/*'));
+  assert.ok(rules.length > 100);
+  rules.forEach((l) => assert.ok(l.includes(':root.season-newyear:not(.theme-dark)') || l.includes(':root.theme-dark.season-newyear'), l));
+  assert.ok(saved.includes(':root.season-newyear:not(.theme-dark) .bg-\\[\\#1d4748\\] { background-color: #662927; }'), 'hero red');
+  assert.ok(!saved.includes('.bg-\\[\\#318058\\]'), 'green "done" stays green');
+  assert.ok(!saved.includes('.bg-\\[\\#a35325\\]'), 'orange stays orange');
+  const main = readFileSync(join(ROOT, 'artifacts/ai-exam-survival/src/main.tsx'), 'utf8');
+  assert.ok(main.indexOf('dark-colors.css') < main.indexOf('season-colors.css'), 'season colours load last');
 });
