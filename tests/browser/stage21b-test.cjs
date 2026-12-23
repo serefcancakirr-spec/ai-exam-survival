@@ -143,6 +143,7 @@ async function finishQuiz(page) {
     assert(saved[0].review.every((r) => /^9-english-c1-listen-\d-\d$/.test(r.question.id)), 'ids carry the text');
     await page.reload();
     await page.waitForTimeout(300);
+    await openQuizTab(page, 'gecmis');
     assert((await page.locator('body').innerText()).includes('C1 · Dinleme'), 'history shows the Turkish topic name');
     await context.close();
   });

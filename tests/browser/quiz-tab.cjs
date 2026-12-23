@@ -4,8 +4,10 @@
 async function openQuizTab(page, tab) {
   if (!(await page.locator('[data-testid="quiz-tabs"]').count())) return;
   const button = page.locator(`[data-testid="button-quiz-tab-${tab}"]`);
-  if (!(await button.count()) || (await button.getAttribute('aria-selected')) === 'true') return;
-  await button.click();
+  // The row can close a moment later (a round starting), so look only briefly.
+  const selected = await button.getAttribute('aria-selected', { timeout: 1000 }).catch(() => 'gone');
+  if (selected !== 'false') return;
+  await button.click({ timeout: 5000 });
   await page.waitForTimeout(50);
 }
 module.exports = { openQuizTab };

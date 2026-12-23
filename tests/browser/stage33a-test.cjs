@@ -44,6 +44,7 @@ const pick = async (page, grade, subject) => {
   await page.selectOption('#quiz-grade', grade);
   await openQuizTab(page, 'test');
   await page.selectOption('#quiz-subject', subject);
+  await openQuizTab(page, 'yazili');
 };
 const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 

@@ -43,6 +43,7 @@ const pick = async (page, grade, subject) => {
   await page.selectOption('#quiz-grade', grade);
   await openQuizTab(page, 'test');
   await page.selectOption('#quiz-subject', subject);
+  await openQuizTab(page, 'yazili');
 };
 const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const paperPoints = async (page) =>
@@ -68,12 +69,14 @@ const paperPoints = async (page) =>
     ]) {
       await openQuizTab(page, 'test');
       await page.selectOption('#quiz-subject', subject);
+      await openQuizTab(page, 'yazili');
       await page.waitForTimeout(100);
       assert((await chips.count()) === n, `${subject}: ${await chips.count()}`);
       assert((await chips.first().innerText()).includes(first), `${subject} first theme: ${await chips.first().innerText()}`);
     }
     await openQuizTab(page, 'test');
     await page.selectOption('#quiz-subject', 'English');
+    await openQuizTab(page, 'yazili');
     await page.waitForTimeout(200);
     await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep').count()) === 0, 'grade 11 English');

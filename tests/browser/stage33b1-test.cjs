@@ -43,6 +43,7 @@ const pick = async (page, grade, subject) => {
   await page.selectOption('#quiz-grade', grade);
   await openQuizTab(page, 'test');
   await page.selectOption('#quiz-subject', subject);
+  await openQuizTab(page, 'yazili');
 };
 const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])));
 const paperPoints = async (page) =>
@@ -68,12 +69,14 @@ const paperPoints = async (page) =>
     for (const [subject, n] of [['Biology', 2], ['Literature', 4], ['English', 8], ['Religion', 5], ['Geography', 7]]) {
       await openQuizTab(page, 'test');
       await page.selectOption('#quiz-subject', subject);
+      await openQuizTab(page, 'yazili');
       await page.waitForTimeout(100);
       assert((await chips.count()) === n, `${subject}: ${await chips.count()}`);
       if (subject === 'Religion') assert((await chips.first().innerText()).includes('Allah-İnsan'), 'religion theme');
     }
     await openQuizTab(page, 'test');
     await page.selectOption('#quiz-subject', 'English');
+    await openQuizTab(page, 'yazili');
     assert((await chips.first().innerText()).includes('Okul Hayatı'), 'English theme in Turkish');
     await pick(page, '12', 'Physics');
     await page.waitForTimeout(200);
