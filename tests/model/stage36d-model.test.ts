@@ -1,12 +1,12 @@
 // Stage 36D: "Hata bildir" — the ready e-mail for one question (pure, nothing saved, nothing sent by the site).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildReport, copyText, cut, KIND_TR, mailtoHref, NOTE_MAX, REPORT_KINDS, type ReportQuestion } from '@/report/report-model';
-import { quizReportQuestion } from '@/report/quiz-report';
-import { CONTACT_EMAIL } from '@/pages/about-shared';
-import { EN } from '@/i18n/translations-en';
-import { TR } from '@/i18n/translations-tr';
-import { QUIZ_QUESTION_BANK } from '@/pages/quiz-question-bank';
+import { buildReport, copyText, cut, KIND_TR, mailtoHref, NOTE_MAX, REPORT_KINDS, type ReportQuestion } from '../../artifacts/ai-exam-survival/src/report/report-model';
+import { quizReportQuestion } from '../../artifacts/ai-exam-survival/src/report/quiz-report';
+import { CONTACT_EMAIL } from '../../artifacts/ai-exam-survival/src/pages/about-shared';
+import { EN } from '../../artifacts/ai-exam-survival/src/i18n/translations-en';
+import { TR } from '../../artifacts/ai-exam-survival/src/i18n/translations-tr';
+import { QUIZ_QUESTION_BANK } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
 const getQuizQuestions = (grade: string, subject: string) => QUIZ_QUESTION_BANK.filter((q) => q.grade === grade && q.subject === subject);
 
 const Q: ReportQuestion = {
