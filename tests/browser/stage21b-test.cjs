@@ -1,6 +1,7 @@
 // Browser tests for Stage 21B: English reading and listening in Quiz Center (recorded listening texts).
 // Clock fixed at 5 Nov 2026, Istanbul. Usage: node stage21b-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
 const LANG_KEY = 'ai-exam-survival:language:v1';
@@ -36,9 +37,12 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
   return { context, page };
 }
 async function start(page, level, topic, count) {
+  await openQuizTab(page, 'test');
   await tid(page, `button-quiz-level-${level}`).click();
+  await openQuizTab(page, 'test');
   await tid(page, 'select-quiz-topic').selectOption(topic);
   if (count) await tid(page, `radio-quiz-count-${count}`).check();
+  await openQuizTab(page, 'test');
   await tid(page, 'button-start-quiz').click();
   await page.waitForTimeout(150);
 }
@@ -57,7 +61,9 @@ async function finishQuiz(page) {
 
   await check('[tr] B1 has four topics: Dilbilgisi, Kelime, Okuma, Dinleme', async () => {
     const { context, page } = await open(browser);
+    await openQuizTab(page, 'test');
     await tid(page, 'button-quiz-level-b1').click();
+    await openQuizTab(page, 'test');
     const labels = await tid(page, 'select-quiz-topic').locator('option').allInnerTexts();
     assert(JSON.stringify(labels) === JSON.stringify(['Tüm konular', 'B1 · Dilbilgisi', 'B1 · Kelime', 'B1 · Okuma', 'B1 · Dinleme']), labels.join(','));
     await context.close();
@@ -145,6 +151,7 @@ async function finishQuiz(page) {
     const { context, page } = await open(browser, { lang: 'en' });
     await start(page, 'a2', 'A2 · Reading', 5);
     assert((await tid(page, 'english-passage-reading').innerText()).includes('Reading text · Level A2'), 'reading label');
+    await openQuizTab(page, 'test');
     await tid(page, 'button-new-quiz').click().catch(() => {});
     await page.goto(BASE + '/quiz-center');
     await page.waitForTimeout(200);

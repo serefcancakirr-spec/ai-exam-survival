@@ -2,6 +2,7 @@
 // in the focus timer, a quiz in progress and a practice exam. Nothing is saved. Clock fixed at 5 Nov 2026, Istanbul.
 // Usage: node stage35c-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
 const LANG_KEY = 'ai-exam-survival:language:v1';
@@ -110,6 +111,7 @@ const keys = (page) => page.evaluate(() => Object.keys(localStorage).sort());
   await check('[tr] Quiz Center: focus mode during a quiz; handing in ends it with "Test bitti …"', async () => {
     const { context, page } = await open(browser, { path: '/quiz-center' });
     assert((await tid(page, 'button-focus-mode-start-quiz').count()) === 0, 'not before a quiz');
+    await openQuizTab(page, 'test');
     await tid(page, 'button-start-quiz').click();
     await tid(page, 'button-focus-mode-start-quiz').click();
     await leaveAndComeBack(page);
@@ -127,6 +129,7 @@ const keys = (page) => page.evaluate(() => Object.keys(localStorage).sort());
 
   await check('[tr] practice exam: focus mode during the exam; finishing ends it with "Deneme bitti …"', async () => {
     const { context, page } = await open(browser, { path: '/quiz-center' });
+    await openQuizTab(page, 'deneme');
     await tid(page, 'button-exam-start-mini').click();
     await page.waitForTimeout(200);
     await tid(page, 'button-focus-mode-start-exam').click();

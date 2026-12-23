@@ -1,6 +1,7 @@
 // Browser tests for Stage 8A: Turkish / English language system. Clock fixed at 5 Nov 2026, Istanbul.
 // Usage: node stage08a-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 const F = require('./fixtures.cjs');
 const { EN, TR } = require('../out/dict.cjs');
 
@@ -222,6 +223,7 @@ async function noOverflow(page) {
     await tid(page, 'button-submit-quiz').click();
     left = await leftoverEnglish(page, { allowContent: true });
     assert(left.length === 0, `results: ${left.join(' | ')}`);
+    await openQuizTab(page, 'gecmis');
     await page.locator('[data-testid^="button-review-attempt-"]').first().click();
     left = await leftoverEnglish(page, { allowContent: true });
     assert(left.length === 0, `history: ${left.join(' | ')}`);
@@ -278,6 +280,7 @@ async function noOverflow(page) {
 
   await check('Quiz history dates follow the language; same average in both languages', async () => {
     const { context, page } = await open(browser, { path: '/quiz-center', items: [[F.KEYS.quiz, F.realisticRaw().quiz]] });
+    await openQuizTab(page, 'gecmis');
     const tr = await page.locator('[data-testid="quiz-attempt"]').first().innerText();
     assert(tr.includes('4 Kas 2026') && tr.includes('14:00') && tr.includes('Biyoloji · 9. sınıf'), `TR: ${tr}`);
     const avgTr = (await bodyText(page)).match(/Ortalama puan\s*(\d+)%/i);

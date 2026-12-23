@@ -2,6 +2,7 @@
 // and the written exam prep "Test provası" with the theme's questions.
 // Clock fixed at 5 Nov 2026, Istanbul. Usage: node stage35a-test.cjs <baseUrl>
 const { chromium } = require('playwright');
+const { openQuizTab } = require('./quiz-tab.cjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4180').replace(/\/$/, '');
 const LANG_KEY = 'ai-exam-survival:language:v1';
@@ -42,7 +43,9 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
   return { context, page };
 }
 const pick = async (page, grade, subject, topicValue) => {
+  await openQuizTab(page, 'test');
   await page.selectOption('#quiz-grade', grade);
+  await openQuizTab(page, 'test');
   await page.selectOption('#quiz-subject', subject);
   if (topicValue) await page.selectOption('#quiz-topic', topicValue);
 };
@@ -54,20 +57,25 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
   await check('[tr] 9. sınıf İngilizce, A2: the 8 MEB themes are topics (Turkish names), each with 10 questions; B1 and grade 10 have none', async () => {
     const { context, page } = await open(browser);
     await pick(page, '9', 'English');
+    await openQuizTab(page, 'test');
     assert((await tid(page, 'button-quiz-level-a2').getAttribute('aria-pressed')) === 'true', 'A2 not suggested');
     const values = await optionValues(page, 'select-quiz-topic');
     for (const theme of THEMES) assert(values.includes(topic(theme)), `${theme} missing: ${values.join(', ')}`);
     assert(values.includes('A2 · Grammar'), 'A2 Grammar still there');
+    await openQuizTab(page, 'test');
     const labels = await tid(page, 'select-quiz-topic').locator('option').allInnerTexts();
     for (const name of THEMES_TR) assert(labels.some((l) => l.includes(`A2 · 9. sınıf · ${name}`)), `${name}: ${labels.join(', ')}`);
     for (const theme of THEMES) {
+      await openQuizTab(page, 'test');
       await page.selectOption('#quiz-topic', topic(theme));
       const text = await poolText(page);
       assert(text.includes('10 farklı örnek soru'), `${theme}: ${text.slice(-200)}`);
     }
+    await openQuizTab(page, 'test');
     await tid(page, 'button-quiz-level-b1').click();
     assert(!(await optionValues(page, 'select-quiz-topic')).some((v) => v.includes('Grade 9')), 'themes under B1');
     await pick(page, '10', 'English');
+    await openQuizTab(page, 'test');
     await tid(page, 'button-quiz-level-a2').click();
     assert(!(await optionValues(page, 'select-quiz-topic')).some((v) => v.includes('Grade 9')), 'themes in grade 10');
     await context.close();
@@ -75,7 +83,9 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
 
   const runTheme = async (page, theme, needle) => {
     await pick(page, '9', 'English', topic(theme));
+    await openQuizTab(page, 'test');
     await tid(page, 'radio-quiz-count-10').check();
+    await openQuizTab(page, 'test');
     await tid(page, 'button-start-quiz').click();
     assert((await tid(page, 'quiz-progress').getAttribute('aria-valuemax')) === '10', 'not 10 questions');
     const prompts = [];
@@ -117,8 +127,11 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
   await check('[tr] Yazılıya hazırlık (3A): one English theme → "Test provası" of its 10 questions, saved as that theme', async () => {
     const { context, page } = await open(browser);
     await pick(page, '9', 'English');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-4').click(); // Aile Hayatı
+    await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-test-text').innerText()).includes('temaların Quiz Center sorularından 10 soruluk'), 'test text');
+    await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-test').click();
     await page.waitForTimeout(200);
     for (let i = 0; i < 10; i += 1) {
@@ -136,12 +149,15 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
   await check('[en] English mode: theme topics in English; phone: a theme quiz fits the screen', async () => {
     const { context, page } = await open(browser, { lang: 'en' });
     await pick(page, '9', 'English', topic('Life in the Universe & Future'));
+    await openQuizTab(page, 'test');
     const labels = await tid(page, 'select-quiz-topic').locator('option').allInnerTexts();
     assert(labels.some((l) => l.includes('A2 · Grade 9 · Life in the Universe & Future')), labels.join(', '));
     await context.close();
     const phone = await open(browser, { viewport: { width: 360, height: 760 } });
     await pick(phone.page, '9', 'English', topic('Classroom Life'));
+    await openQuizTab(phone.page, 'test');
     await tid(phone.page, 'radio-quiz-count-10').check();
+    await openQuizTab(phone.page, 'test');
     await tid(phone.page, 'button-start-quiz').click();
     for (let i = 0; i < 10; i += 1) {
       const wide = await phone.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

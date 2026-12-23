@@ -21,7 +21,7 @@ const assert = (c, m) => {
 };
 const tid = (page, id) => page.locator(`[data-testid="${id}"]`);
 
-async function open(browser, { lang = 'tr', viewport = { width: 800, height: 1280 }, path = '/quiz-center' } = {}) {
+async function open(browser, { lang = 'tr', viewport = { width: 800, height: 1280 }, path = '/quiz-center#deneme' } = {}) {
   const context = await browser.newContext({ viewport, timezoneId: 'Europe/Istanbul', locale: 'tr-TR', reducedMotion: 'reduce' });
   await context.clock.install({ time: new Date('2026-11-05T10:00:00+03:00') });
   await context.addInitScript(([key, value]) => {
@@ -132,6 +132,9 @@ const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) 
     await tid(page, 'button-exam-back').click();
     await page.waitForTimeout(200);
     assert((await tid(page, 'exam-history-item').count()) === 1, 'history item');
+    // Stage 36C: the tabs are back; the normal quiz is on "Test çöz"
+    assert(await tid(page, 'quiz-tabs').isVisible(), 'tabs back');
+    await tid(page, 'button-quiz-tab-test').click();
     assert((await tid(page, 'button-start-quiz').count()) === 1, 'normal quiz back');
     await context.close();
   });
@@ -150,7 +153,7 @@ const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) 
     await tid(page, 'button-exam-start-mini').click();
     await page.goto('about:blank');
     await page.clock.runFor(45 * 60_000);
-    await page.goto(BASE + '/quiz-center');
+    await page.goto(BASE + '/quiz-center#deneme');
     await page.waitForTimeout(300);
     data = await saved(page);
     assert(data.results.length === 2 && data.results[0].timedOut === true && data.current === null, 'finished on the next visit');

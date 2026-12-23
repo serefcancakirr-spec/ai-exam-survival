@@ -36,7 +36,7 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
   }, [LANG_KEY, lang]);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  await page.goto(BASE + '/quiz-center');
+  await page.goto(BASE + '/quiz-center#deneme');
   await page.waitForTimeout(300);
   return { context, page };
 }
