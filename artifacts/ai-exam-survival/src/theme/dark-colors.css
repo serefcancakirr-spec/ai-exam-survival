@@ -160,6 +160,7 @@
 :root.theme-dark .hover\:bg-white:hover { background-color: #1f292a; }
 :root.theme-dark .hover\:bg-white\/10:hover { background-color: color-mix(in oklab, #1f292a 10%, transparent); }
 :root.theme-dark .hover\:border-\[\#2a7f7a\]:hover { border-color: #026863; }
+:root.theme-dark .hover\:border-\[\#2b807a\]:hover { border-color: #026862; }
 :root.theme-dark .hover\:border-\[\#49c2ba\]:hover { border-color: #247a75; }
 :root.theme-dark .hover\:border-\[\#72c29a\]:hover { border-color: #3d7a5d; }
 :root.theme-dark .hover\:border-\[\#7fd4ce\]:hover { border-color: #243b3a; }

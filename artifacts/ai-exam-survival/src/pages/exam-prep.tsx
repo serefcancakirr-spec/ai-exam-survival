@@ -15,6 +15,7 @@ import { SUGGESTED_LEVEL } from './quiz-bank-english';
 import { unitsOf } from './unit-report-model';
 import { openQuestionsFor, pointsOf, prepTestQuestions, type OpenQuestion } from './exam-prep-grade8';
 import { commonPaper, englishThemeTr, maarifThemes, PAPER_MINUTES } from './exam-prep-maarif';
+import { ReportButton } from '@/report/report-error';
 
 const card =
   'rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]';
@@ -287,7 +288,7 @@ function PrintSheet({
 }
 
 function OpenRound({ round, setRound }: { round: Round; setRound: (r: Round | null) => void }) {
-  const { t } = useI18n();
+  const { t, lang, subject: subjectName } = useI18n();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!round.endsAt || round.done) return;
@@ -371,6 +372,20 @@ function OpenRound({ round, setRound }: { round: Round; setRound: (r: Round | nu
           <div className="rounded-[12px] border border-[#cdeadf] bg-[#f0faf5] px-4 py-3" data-testid="exam-prep-model">
             <p className="text-[13px] font-bold text-[#2b714e]">{t('prep.model')}</p>
             <p className="mt-1 whitespace-pre-line text-[14px] leading-relaxed text-[#1f4b4c]">{q.answer}</p>
+            <ReportButton
+              number={round.index + 1}
+              question={{
+                id: q.id,
+                place: 'prep',
+                grade: q.grade ?? '8',
+                subject: subjectName(q.subject),
+                topic: topicName(q.topic, lang),
+                outcome: q.outcome,
+                passage: q.context || undefined,
+                prompt: q.prompt,
+                modelAnswer: q.answer,
+              }}
+            />
           </div>
           <div>
             <p className="text-[13px] font-bold text-[#1f4b4c]">{t('prep.key')}</p>

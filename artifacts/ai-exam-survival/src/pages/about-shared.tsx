@@ -4,6 +4,9 @@ import { Link } from 'wouter';
 import { useI18n } from '@/i18n/i18n';
 import { GUIDE_KEY } from '@/guide/guide-model';
 
+/** Contact address (teacher approved, Stage 17). */
+export const CONTACT_EMAIL = 'aiexamsurvival@gmail.com';
+
 /** Every key this app saves in the browser (see CLAUDE.md "Saved data"). */
 export const APP_STORAGE_KEYS = [
   'ai-exam-survival:study-planner:v1',
