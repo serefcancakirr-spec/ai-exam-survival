@@ -15,6 +15,7 @@ import SiteHeader from '@/components/site-header';
 import ScrollManager from '@/components/scroll-manager';
 import { Menti } from '@/components/menti';
 import { HomeToday } from '@/pages/home-today';
+import { HomeWeekCard } from '@/pages/home-week';
 import { VisitTotal, VisitTracker } from '@/analytics/visit-counter-ui';
 import { dayPart, type DayPart } from '@/components/menti-moods';
 import { LanguageProvider, useI18n } from '@/i18n/i18n';
@@ -47,7 +48,6 @@ import {
   Layers3,
   MessageCircle,
   NotebookPen,
-  Sparkles,
 } from 'lucide-react';
 import {
   Link,
@@ -110,7 +110,6 @@ function Home() {
             </div>
 
             <div className="relative mx-auto w-full max-w-[530px] pb-7 pt-2 sm:py-6 lg:ml-auto">
-              <div className="absolute -left-2 top-10 hidden h-20 w-20 rounded-[16px] border border-white/10 sm:block" />
               <Menti
                 pose={part === 'night' ? 'sleepy' : 'wave'}
                 size={116}
@@ -120,47 +119,9 @@ function Home() {
                 className="rise-in rise-delay-2 relative z-20 -mb-[18px] justify-start pr-1 sm:pr-4"
               />
               <div className="float-card relative z-10 rounded-[16px] border border-white/15 bg-[#fafbfd] p-4 text-[#1f4b4c] sm:p-5">
-                <div className="flex items-center justify-between border-b border-[#e2f0ef] pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-10 w-10 place-items-center rounded-[12px] bg-[#e0f7f4] text-[#26726d]"><NotebookPen size={19} /></div>
-                    <div>
-                      <p className="text-[13px] font-extrabold tracking-[-.02em]">{t('home.cardWeek')}</p>
-                      <p className="mt-0.5 text-[10px] font-medium text-[#596a72]">{t('home.cardWeekSub')}</p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#e7f5ee] px-2.5 py-1.5 text-[11px] font-bold text-[#317352]">{t('home.cardPreview')}</span>
-                </div>
-                <div className="grid grid-cols-[1fr_1.1fr] gap-3 pt-4">
-                  <div className="rounded-[16px] bg-[#eff7f5] p-3.5 sm:p-4">
-                    <div className="flex items-center justify-between text-[10px] font-bold text-[#596a72]"><span>{t('home.cardThisWeek')}</span><CalendarDays size={14} /></div>
-                    <div className="mt-4 grid grid-cols-5 gap-1 text-center text-[9px] font-semibold text-[#586871]">
-                      {t('home.cardDays').split(',').map((day, i) => <span key={`${day}${i}`} className="py-1">{day}</span>)}
-                      {['12', '13', '14', '15', '16'].map((day, i) => <span key={day} className={`grid h-7 place-items-center rounded-full ${i === 2 ? 'bg-[#2b807a] text-white' : 'text-[#516068]'}`}>{day}</span>)}
-                    </div>
-                    <div className="mt-4 border-t border-[#d5e9e5] pt-3">
-                      <p className="text-[11px] font-bold text-[#586871]">{t('home.cardNextUp')}</p>
-                      <div className="mt-2 flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#318058]" /><span className="text-[10px] font-bold">{t('home.cardNextTask')}</span></div>
-                    </div>
-                  </div>
-                  <div className="rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-3.5 sm:p-4 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#596a72]">{t('home.cardRhythm')}</span>
-                      <span className="grid h-6 w-6 place-items-center rounded-full bg-[#eafaf8] text-[#26726d]"><BarChart3 size={13} /></span>
-                    </div>
-                    <div className="mt-3 flex h-[74px] items-end gap-2 border-b border-[#e9f3f1] pb-2">
-                      {[33, 48, 40, 66, 53, 81, 61].map((height, i) => <span key={i} className={`w-full rounded-t-[5px] ${i === 5 ? 'bg-[#297f7a]' : i === 3 ? 'bg-[#37815c]' : 'bg-[#c8efea]'}`} style={{ height: `${height}%` }} />)}
-                    </div>
-                    <p className="mt-2.5 text-[9px] font-medium text-[#586871]">{t('home.cardSmall')}</p>
-                    <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-[#f0fbfa] px-2.5 py-2 text-[9px] font-bold text-[#26716c]"><CheckCircle2 size={12} /> {t('home.cardBlocks')}</div>
-                  </div>
-                </div>
-                <div className="mt-3 flex items-center gap-3 rounded-[16px] bg-[#235556] px-4 py-3 text-white">
-                  <span className="grid h-8 w-8 place-items-center rounded-[16px] bg-white/10 text-[#9d5227]"><Sparkles size={16} /></span>
-                  <p className="text-[10px] font-medium leading-relaxed text-white/80"><span className="block text-[11px] font-bold text-white">{t('home.cardNotAll')}</span>{t('home.cardOneStep')}</p>
-                  <ArrowUpRight className="ml-auto text-[#dfa37f]" size={16} />
-                </div>
+                <HomeWeekCard />
               </div>
-              <div className="float-card-late absolute -bottom-1 -left-3 z-20 flex items-center gap-2.5 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-3.5 py-3 sm:-left-8 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
+              <div className="float-card-late absolute -bottom-1 -left-3 z-20 hidden items-center sm:flex gap-2.5 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-3.5 py-3 sm:-left-8 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
                 <span className="grid h-9 w-9 place-items-center rounded-[12px] bg-[#e7f5ee] text-[#2b724e]"><Check size={18} strokeWidth={2.5} /></span>
                 <span><span className="block text-[10px] font-bold text-[#1f4b4c]">{t('home.oneThing')}</span><span className="mt-0.5 block text-[9px] text-[#586871]">{t('home.yourPace')}</span></span>
               </div>
