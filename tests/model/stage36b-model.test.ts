@@ -26,7 +26,7 @@ test('the light files hold the same lists as before (re-exported where they used
   assert.equal(examData.EXAM_STORAGE_KEY, 'ai-exam-survival:exam-mode:v1');
   assert.equal(examData.EXAM_KINDS.length, 16);
   assert.equal(aboutPage.APP_STORAGE_KEYS, aboutShared.APP_STORAGE_KEYS);
-  assert.equal(aboutShared.APP_STORAGE_KEYS.length, 12);
+  assert.equal(aboutShared.APP_STORAGE_KEYS.length, 13); // Stage 37 added the New Year theme choice
 });
 
 test('saved practice-exam data is read exactly as before (unreadable data is never overwritten)', () => {

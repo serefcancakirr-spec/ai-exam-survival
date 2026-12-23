@@ -380,6 +380,7 @@ export function MentiArt({ pose = 'wave', title, faceOnly = false }: { pose?: Me
             {/* scarf */}
             <path
               d="M84 162 Q120 182 156 162 L158 172 Q120 194 82 172 Z"
+              className="menti-scarf"
               fill={C.scarf}
               stroke={C.line}
               strokeWidth={3}
@@ -394,6 +395,7 @@ export function MentiArt({ pose = 'wave', title, faceOnly = false }: { pose?: Me
             />
             <path
               d="M152 164 l18 -8 l-4 14 z M152 168 l20 6 l-12 8 z"
+              className="menti-scarf"
               fill={C.scarf}
               stroke={C.line}
               strokeWidth={2.6}
@@ -492,6 +494,12 @@ export function MentiArt({ pose = 'wave', title, faceOnly = false }: { pose?: Me
           strokeWidth={2.6}
           strokeLinejoin="round"
         />
+        {/* Stage 37: New Year hat, shown only while html has the class season-newyear (index.css) */}
+        <g className="menti-season-hat">
+          <path d="M94 44 C98 20 120 2 150 -4 C160 -6 168 0 166 8 C150 8 146 24 148 44 Z" fill="#d9534f" stroke={C.line} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M84 50 C100 36 140 36 158 50 L156 60 C138 48 104 48 86 60 Z" fill={C.white} stroke={C.line} strokeWidth={3} strokeLinejoin="round" />
+          <circle cx={168} cy={6} r={10} fill={C.white} stroke={C.line} strokeWidth={3} />
+        </g>
         <Brows pose={pose} />
         <Eyes pose={pose} />
         {/* muzzle */}

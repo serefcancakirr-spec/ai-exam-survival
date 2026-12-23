@@ -23,6 +23,8 @@ export const APP_STORAGE_KEYS = [
   'ai-exam-survival:mistakes:v1',
   // Stage 29C: light / dark choice
   'ai-exam-survival:theme:v1',
+  // Stage 37: New Year theme turned off / on with the ❄ button
+  'ai-exam-survival:season:v1',
 ] as const;
 
 export function FooterAboutLink() {

@@ -16,6 +16,7 @@ import ScrollManager from '@/components/scroll-manager';
 import { Menti } from '@/components/menti';
 import { HomeToday } from '@/pages/home-today';
 import { HomeWeekCard } from '@/pages/home-week';
+import { SeasonProvider, SeasonSnow, useSeasonGreeting } from '@/season/season';
 import { VisitTotal, VisitTracker } from '@/analytics/visit-counter-ui';
 import { dayPart, type DayPart } from '@/components/menti-moods';
 import { LanguageProvider, useI18n } from '@/i18n/i18n';
@@ -70,11 +71,15 @@ const GREETING: Record<DayPart, MessageKey> = {
 function Home() {
   const { t } = useI18n();
   const part = dayPart(new Date().getHours());
+  // Stage 37: in the New Year season Menti counts down (not at night, when it says to rest).
+  const seasonHello = useSeasonGreeting();
+  const hello = seasonHello && part !== 'night' ? seasonHello : t(GREETING[part]);
   return (
     <div className="page-shell min-h-[100dvh] bg-[#f2f9f7]">
       <main id="top">
         <section className="relative isolate overflow-hidden bg-[#1d4748] text-white">
           <div className="hero-grid absolute inset-0 -z-10 opacity-50" />
+          <SeasonSnow />
           <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20 lg:min-h-[630px] lg:grid-cols-[1.04fr_.96fr] lg:gap-10 lg:py-[78px]">
             <div className="relative z-10 max-w-[610px]">
               <div className="rise-in mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] px-3.5 py-2 text-[13px] font-bold text-[#efcfbc]">
@@ -114,7 +119,7 @@ function Home() {
                 pose={part === 'night' ? 'sleepy' : 'wave'}
                 size={116}
                 bubble="left"
-                message={t(GREETING[part])}
+                message={hello}
                 testId="menti-home"
                 className="rise-in rise-delay-2 relative z-20 -mb-[18px] justify-start pr-1 sm:pr-4"
               />
@@ -305,6 +310,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
+      <SeasonProvider>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
           <FocusModeProvider>
@@ -321,6 +327,7 @@ function App() {
         </WouterRouter>
         <Toaster />
       </TooltipProvider>
+      </SeasonProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );
