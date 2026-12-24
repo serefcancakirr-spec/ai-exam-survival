@@ -2,6 +2,7 @@
 // the data on this device after a warning). Pure logic, tested in tests/model/stage29b-model.test.ts.
 // The file keeps every saved value exactly as it is stored (raw text), so shapes never change. Nothing is sent anywhere.
 import { APP_STORAGE_KEYS } from '@/pages/about-shared';
+import { readReminderSettings, REMINDER_KEY } from '../reminders/reminder-model';
 
 export const BACKUP_APP = 'ai-exam-survival';
 /** Larger files are not read (all saved data together is far smaller). */
@@ -28,7 +29,7 @@ export function makeBackup(storage: Reader, now: Date): Backup {
 
 /** Only the language choice or the guide note is not worth a backup file. */
 // Settings alone (language, light/dark theme, New Year theme, the guide note) are not something to back up.
-const SETTING_KEYS = [LANGUAGE_KEY, 'ai-exam-survival:guide:v1', 'ai-exam-survival:theme:v1', 'ai-exam-survival:season:v1'];
+const SETTING_KEYS = [LANGUAGE_KEY, 'ai-exam-survival:guide:v1', 'ai-exam-survival:theme:v1', 'ai-exam-survival:season:v1', 'ai-exam-survival:reminders:v1'];
 export const hasData = (backup: Backup) => Object.keys(backup.data).some((key) => !SETTING_KEYS.includes(key));
 
 /** "ai-exam-survival-yedek-2026-12-11.json" (the device's own date). */
@@ -42,6 +43,7 @@ function validValue(key: string, value: unknown) {
   if (key === LANGUAGE_KEY) return value === 'tr' || value === 'en';
   if (key === 'ai-exam-survival:theme:v1') return value === 'light' || value === 'dark'; // Stage 29C: plain text, not JSON
   if (key === 'ai-exam-survival:season:v1') return value === 'on' || value === 'off'; // Stage 37: plain text, not JSON
+  if (key === REMINDER_KEY) return readReminderSettings(value).readable; // Stage 38: only a readable setting
   try {
     JSON.parse(value);
     return true;

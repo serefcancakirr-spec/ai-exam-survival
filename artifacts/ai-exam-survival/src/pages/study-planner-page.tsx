@@ -37,6 +37,7 @@ import {
 import { Menti } from '@/components/menti';
 import { weekComplete } from '@/components/menti-moods';
 import { FocusTimerCard } from './focus-timer';
+import { ReminderBox } from '@/reminders/reminders';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 
@@ -829,6 +830,8 @@ export default function StudyPlannerPage() {
         )}
 
         <FocusTimerCard />
+
+        <ReminderBox />
 
         <PlannerCard
           eyebrow={

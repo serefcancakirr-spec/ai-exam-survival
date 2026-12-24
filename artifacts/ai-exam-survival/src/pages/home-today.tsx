@@ -6,6 +6,7 @@ import { Link } from 'wouter';
 import { ArrowRight, CalendarDays, Flame, Hourglass } from 'lucide-react';
 import { MentiArt } from '@/components/menti';
 import { useI18n } from '@/i18n/i18n';
+import { ReminderCard } from '@/reminders/reminders';
 import { getTodayKey, parseDateKey } from './exam-calendar-model';
 import { bigExamCountdowns, buildStreak, nearestCalendarExam, readHomeTodayRaw, type StreakTone } from './home-today-model';
 
@@ -56,6 +57,7 @@ export function HomeToday() {
 
   return (
     <section className="mx-auto max-w-[1240px] px-5 pt-10 sm:px-8 sm:pt-12" data-testid="home-today">
+      <ReminderCard today={today} raw={raw} />
       <div className="grid gap-4 md:grid-cols-2">
         <div className={`${card} min-w-0`} data-testid="home-countdown">
           <div className="flex items-center gap-3">

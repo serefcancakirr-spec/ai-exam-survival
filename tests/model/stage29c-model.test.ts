@@ -67,7 +67,7 @@ test('a tap saves only "light" or "dark" under the theme key and nothing else', 
 
 test('"Delete my data" and backups know the theme key; it is a setting like the language', () => {
   assert.ok((APP_STORAGE_KEYS as readonly string[]).includes(THEME_KEY));
-  assert.equal(APP_STORAGE_KEYS.length, 13); // Stage 37 added the New Year theme choice
+  assert.equal(APP_STORAGE_KEYS.length, 14); // Stage 37 added the New Year theme choice, Stage 38 the reminder setting
   const only = makeBackup(new Store({ [THEME_KEY]: 'dark', 'ai-exam-survival:language:v1': 'en' }), new Date('2026-12-11T10:00:00Z'));
   assert.equal(hasData(only), false, 'a theme choice alone is nothing to back up');
   const full = makeBackup(new Store({ [THEME_KEY]: 'dark', 'ai-exam-survival:quiz-center:v1': '[]' }), new Date('2026-12-11T10:00:00Z'));

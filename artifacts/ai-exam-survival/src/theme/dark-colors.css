@@ -73,6 +73,7 @@
 :root.theme-dark .bg-white\/10 { background-color: color-mix(in oklab, #1f292a 10%, transparent); }
 :root.theme-dark .bg-white\/75 { background-color: color-mix(in oklab, #1f292a 75%, transparent); }
 :root.theme-dark .border-\[\#1d4748\] { border-color: #487172; }
+:root.theme-dark .border-\[\#1f6f6a\] { border-color: #1a6c67; }
 :root.theme-dark .border-\[\#225253\] { border-color: #406f70; }
 :root.theme-dark .border-\[\#2a7f7a\] { border-color: #026863; }
 :root.theme-dark .border-\[\#2b807a\] { border-color: #026862; }
@@ -119,6 +120,7 @@
 :root.theme-dark .border-\[\#ecd5d5\] { border-color: #483636; }
 :root.theme-dark .border-\[\#f0c1a5\] { border-color: #45342a; }
 :root.theme-dark .border-\[\#f0ccb7\] { border-color: #47362c; }
+:root.theme-dark .border-\[\#f0d6bd\] { border-color: #46382b; }
 :root.theme-dark .border-\[\#f1d6c7\] { border-color: #49372d; }
 :root.theme-dark .border-\[\#f1d9c6\] { border-color: #48382c; }
 :root.theme-dark .border-\[\#f4d3bf\] { border-color: #48372d; }
@@ -149,8 +151,10 @@
 :root.theme-dark .hover\:bg-\[\#eafaf8\]:hover { background-color: #0f2a28; }
 :root.theme-dark .hover\:bg-\[\#ebfaf8\]:hover { background-color: #112a27; }
 :root.theme-dark .hover\:bg-\[\#eef6f4\]:hover { background-color: #16282a; }
+:root.theme-dark .hover\:bg-\[\#eff7f5\]:hover { background-color: #16282a; }
 :root.theme-dark .hover\:bg-\[\#f0fbfa\]:hover { background-color: #152928; }
 :root.theme-dark .hover\:bg-\[\#f2f9f7\]:hover { background-color: #17282a; }
+:root.theme-dark .hover\:bg-\[\#f6e3d0\]:hover { background-color: #2d1e0e; }
 :root.theme-dark .hover\:bg-\[\#fcebda\]:hover { background-color: #2e2010; }
 :root.theme-dark .hover\:bg-\[\#fcfdfe\]:hover { background-color: #1d292a; }
 :root.theme-dark .hover\:bg-\[\#fdf1e5\]:hover { background-color: #2f2111; }
@@ -163,6 +167,7 @@
 :root.theme-dark .hover\:border-\[\#49c2ba\]:hover { border-color: #247a75; }
 :root.theme-dark .hover\:border-\[\#72c29a\]:hover { border-color: #3d7a5d; }
 :root.theme-dark .hover\:border-\[\#7fd4ce\]:hover { border-color: #243b3a; }
+:root.theme-dark .hover\:border-\[\#9fcfc9\]:hover { border-color: #243c39; }
 :root.theme-dark .hover\:border-\[\#a6e1de\]:hover { border-color: #273f3e; }
 :root.theme-dark .hover\:border-\[\#b0e5de\]:hover { border-color: #28403d; }
 :root.theme-dark .hover\:border-\[\#e7f3f0\]:hover { border-color: #38423f; }
@@ -190,6 +195,7 @@
 :root.theme-dark .text-\[\#225253\] { color: #9fc9ca; }
 :root.theme-dark .text-\[\#235355\] { color: #9fc8ca; }
 :root.theme-dark .text-\[\#236e49\] { color: #86c39f; }
+:root.theme-dark .text-\[\#24613f\] { color: #94c8a6; }
 :root.theme-dark .text-\[\#24716c\] { color: #80bdb7; }
 :root.theme-dark .text-\[\#24726c\] { color: #7fbcb6; }
 :root.theme-dark .text-\[\#256f6b\] { color: #82bdb9; }
@@ -226,6 +232,7 @@
 :root.theme-dark .text-\[\#8a3d12\] { color: #eda381; }
 :root.theme-dark .text-\[\#8a4520\] { color: #e5a383; }
 :root.theme-dark .text-\[\#8a4822\] { color: #e2a382; }
+:root.theme-dark .text-\[\#8a4a1c\] { color: #e1a47e; }
 :root.theme-dark .text-\[\#8a4a22\] { color: #e0a381; }
 :root.theme-dark .text-\[\#8a4a2a\] { color: #e0a386; }
 :root.theme-dark .text-\[\#8f5252\] { color: #d79d9b; }
@@ -236,6 +243,7 @@
 :root.theme-dark .text-\[\#9e5024\] { color: #e19874; }
 :root.theme-dark .text-\[\#9f5328\] { color: #de9874; }
 :root.theme-dark .text-\[\#a05326\] { color: #df9872; }
+:root.theme-dark .text-\[\#a35325\] { color: #df9670; }
 :root.theme-dark .text-gray-600 { color: #b0bac7; }
 :root.theme-dark .text-gray-800 { color: #ccd8e7; }
 :root.theme-dark .text-gray-900 { color: #dae3f5; }
