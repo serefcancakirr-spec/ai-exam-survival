@@ -18,6 +18,7 @@ import { HomeToday } from '@/pages/home-today';
 import { HomeWeekCard } from '@/pages/home-week';
 import { SeasonProvider, SeasonSnow, useSeasonGreeting } from '@/season/season';
 import { VisitTotal, VisitTracker } from '@/analytics/visit-counter-ui';
+import { ReminderKeeper } from '@/reminders/reminders';
 import { dayPart, type DayPart } from '@/components/menti-moods';
 import { LanguageProvider, useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
@@ -323,6 +324,7 @@ function App() {
           <PageTitle />
           <StorageKeeper />
           <VisitTracker />
+          <ReminderKeeper />
           </FocusModeProvider>
         </WouterRouter>
         <Toaster />
