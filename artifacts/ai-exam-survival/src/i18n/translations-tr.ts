@@ -785,7 +785,7 @@ export const TR: Record<MessageKey, string> = {
   "reminder.hour": "Saat",
   "reminder.turnOn": "Hatırlatmaları aç",
   "reminder.turnOff": "Hatırlatmaları kapat",
-  "reminder.onBadge": "Açık · {hour}’{suffix} sonra",
+  "reminder.onBadge": "Açık · {hour} sonra",
   "reminder.whenTitle": "Ne zaman hatırlatırım?",
   "reminder.when1": "O gün henüz çalışmadıysan",
   "reminder.when2": "Çalışma serin bozulmak üzereyse",

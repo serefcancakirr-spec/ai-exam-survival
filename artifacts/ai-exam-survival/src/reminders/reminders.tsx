@@ -191,7 +191,7 @@ export function ReminderBox() {
               {on ? (
                 <p className="mt-2">
                   <span className="inline-block rounded-full bg-[#e7f5ee] px-3 py-1 text-[13px] font-bold text-[#24613f]" data-testid="reminder-on">
-                    {t('reminder.onBadge', { hour: hourLabel(read.settings.hour), suffix: HOUR_SUFFIX_TR[read.settings.hour] })}
+                    {t('reminder.onBadge', { hour: lang === 'tr' ? `${hourLabel(read.settings.hour)}’${HOUR_SUFFIX_TR[read.settings.hour]}` : hourLabel(read.settings.hour) })}
                   </span>
                 </p>
               ) : (
