@@ -226,3 +226,26 @@ body { word-spacing: .05em; }
     font-size: 16px !important;
   }
 }
+
+/* Stage 37: New Year theme (html.season-newyear, 20 Dec – 3 Jan unless turned off with ❄).
+   Menti gets a red hat and a red scarf; the home hero gets light snow (behind the text). */
+.menti-season-hat { display: none; }
+html.season-newyear .menti-season-hat { display: inline; }
+html.season-newyear .menti-scarf { fill: #d9534f; }
+.season-flake {
+  position: absolute;
+  border-radius: 9999px;
+  background: #ffffff;
+  opacity: .55;
+  animation: season-fall 11s linear infinite;
+}
+.season-flake-slow { animation-duration: 16s; }
+@keyframes season-fall {
+  0% { transform: translateY(-70px); opacity: 0; }
+  15% { opacity: .75; }
+  85% { opacity: .75; }
+  100% { transform: translateY(170px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-flake { animation: none; }
+}

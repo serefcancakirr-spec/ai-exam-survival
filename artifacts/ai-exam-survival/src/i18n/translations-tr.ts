@@ -772,6 +772,13 @@ export const TR: Record<MessageKey, string> = {
   "backup.progressRestore": "Yedeği geri yüklemek için:",
   "backup.progressRestoreLink": "Hakkında ve Gizlilik sayfası",
   // ---------- Stage 29C: dark mode ----------
+  "season.happy": "Mutlu yıllar! {year} de birlikte çalışalım.",
+  "season.countdown": "Merhaba, ben Menti! Yeni yıla {count} gün kaldı; bugün kısa bir çalışma yapalım mı?",
+  "season.turnOff": "Yılbaşı temasını kapat",
+  "season.turnOn": "Yılbaşı temasını aç",
+  "season.label": "Yılbaşı teması",
+  "season.isOn": "Açık",
+  "season.isOff": "Kapalı",
   "theme.toDark": "Karanlık moda geç",
   "theme.toLight": "Açık moda geç",
   'quiz.yksNote': '12. sınıf soruları, bu sayfanın aşağısındaki deneme sınavlarında bulunan özgün TYT, AYT ve YDT sorularıdır. Burada 4 seçeneklidir (sınavdaki 5 seçenekten yanlış bir seçenek çıkarıldı). ÖSYM tarafından hazırlanmış veya onaylanmış değildir.',

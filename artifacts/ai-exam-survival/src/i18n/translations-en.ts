@@ -773,6 +773,13 @@ export const EN = {
   "backup.progressRestore": "To restore a backup:",
   "backup.progressRestoreLink": "About and Privacy page",
   // ---------- Stage 29C: dark mode ----------
+  "season.happy": "Happy New Year! Let’s keep studying together in {year}.",
+  "season.countdown": "Hi, I’m Menti! {count} days to the New Year; how about a short study session today?",
+  "season.turnOff": "Turn off the New Year theme",
+  "season.turnOn": "Turn on the New Year theme",
+  "season.label": "New Year theme",
+  "season.isOn": "On",
+  "season.isOff": "Off",
   "theme.toDark": "Switch to dark mode",
   "theme.toLight": "Switch to light mode",
   'quiz.yksNote': 'Grade 12 questions are the original TYT, AYT and YDT questions of the practice exams further down this page. Here they have 4 options (one wrong option of the 5 in the exam is left out). They are not made or approved by ÖSYM.',

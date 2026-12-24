@@ -10,6 +10,7 @@ import { Link, useLocation } from 'wouter';
 import { scrollToSectionSoon } from '@/components/scroll-manager';
 import LanguageSwitch from '@/components/language-switch';
 import ThemeSwitch from '@/theme/theme-switch';
+import { SeasonButton } from '@/season/season';
 import { useI18n } from '@/i18n/i18n';
 import type { MessageKey } from '@/i18n/translations-en';
 
@@ -87,6 +88,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <SeasonButton />
           <ThemeSwitch />
           <LanguageSwitch />
           <Link
@@ -137,6 +139,7 @@ export default function SiteHeader() {
               {t(item.label)} <ArrowUpRight size={16} />
             </Link>
           ))}
+          <SeasonButton variant="menu" />
           <Link
             href="/#all-tools"
             onClick={goToAllTools}

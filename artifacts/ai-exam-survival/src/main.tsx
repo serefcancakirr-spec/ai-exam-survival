@@ -7,6 +7,7 @@ import { startPwa } from '@/pwa/pwa';
 import './index.css';
 // Stage 29C: dark mode colours (generated; used only while <html> has the class theme-dark)
 import './theme/dark-colors.css';
+import './season/season-colors.css';
 
 startPwa();
 
