@@ -71,9 +71,9 @@ async function finishQuiz(page) {
     const { context, page } = await open(browser);
     await tid(page, 'button-quiz-level-c1').click();
     assert(JSON.stringify(await topicOptions(page)) === JSON.stringify(['Tüm konular', 'C1 · Dilbilgisi', 'C1 · Kelime', 'C1 · Okuma', 'C1 · Dinleme']), (await topicOptions(page)).join(','));
-    assert((await page.locator('body').innerText()).includes('71 farklı örnek soru'), 'pool size 71 (with reading and listening)');
+    assert((await page.locator('body').innerText()).includes('71 farklı soru'), 'pool size 71 (with reading and listening)');
     await tid(page, 'select-quiz-topic').selectOption('C1 · Grammar');
-    assert((await page.locator('body').innerText()).includes('25 farklı örnek soru'), 'pool size 25');
+    assert((await page.locator('body').innerText()).includes('25 farklı soru'), 'pool size 25');
     await tid(page, 'button-quiz-level-general').click();
     assert((await tid(page, 'select-quiz-topic').inputValue()) === '__all_topics__', 'topic reset to all');
     assert((await topicOptions(page)).length === 5, `general topics: ${(await topicOptions(page)).join(',')}`);

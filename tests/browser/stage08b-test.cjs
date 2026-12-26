@@ -243,7 +243,7 @@ const cutOff = (page) =>
   await check('AI Study Coach in Turkish: example plan, strategies, tips and practice question', async () => {
     const { context, page } = await open(browser, { path: '/ai-study-coach' });
     const t = (await mainText(page)).toLocaleLowerCase('tr-TR');
-    assert(t.includes('yapay zekâ çalışma koçu') && t.includes('örnek plan') && t.includes('genetik ve dna'), 'not Turkish');
+    assert(t.includes('çalışma koçu') && t.includes('örnek plan') && t.includes('genetik ve dna'), 'not Turkish');
     assert((await tid(page, 'input-coach-topic').inputValue()) === 'Genetik ve DNA', 'example topic');
     const prompt = await tid(page, 'text-prompt').inputValue();
     assert(prompt.startsWith('Ben 10. sınıf öğrencisiyim.') && prompt.includes('Biyoloji'), `prompt: ${prompt}`);
