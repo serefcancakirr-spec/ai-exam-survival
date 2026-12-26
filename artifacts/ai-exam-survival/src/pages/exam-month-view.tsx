@@ -68,7 +68,7 @@ export default function ExamMonthView({
             <h3 className="font-display text-[19px] font-extrabold tracking-[-.015em] text-[#1f4b4c]" data-testid="text-month-label" aria-live="polite">
               {monthLabel}
             </h3>
-            <p className="text-[10px] font-semibold text-[#596a72]" data-testid="text-month-count">
+            <p className="text-[12px] font-semibold text-[#596a72]" data-testid="text-month-count">
               {tx(examsThisMonth === 1 ? '{count} exam this month' : '{count} exams this month', { count: examsThisMonth })}
             </p>
           </div>
@@ -85,7 +85,7 @@ export default function ExamMonthView({
             <button
               type="button"
               onClick={() => onChangeMonth('today')}
-              className="inline-flex min-h-10 items-center rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3.5 text-[11px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]"
+              className="inline-flex min-h-10 items-center rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3.5 text-[12px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]"
               data-testid="button-month-today"
             >
               {tx('Today')}
@@ -105,7 +105,7 @@ export default function ExamMonthView({
         <div className="mt-4" data-testid="month-grid">
           <div className="grid grid-cols-7 gap-1 sm:gap-1.5" aria-hidden="true">
             {(lang === 'tr' ? WEEKDAY_LABELS_TR : WEEKDAY_LABELS).map((label) => (
-              <span key={label} className="pb-1 text-center text-[11px] font-semibold text-[#596a72]">
+              <span key={label} className="pb-1 text-center text-[12px] font-semibold text-[#596a72]">
                 {label}
               </span>
             ))}
@@ -141,7 +141,7 @@ export default function ExamMonthView({
                       data-today={isToday}
                     >
                       <span
-                        className={`grid h-6 w-6 place-items-center rounded-full text-[11px] font-extrabold tabular-nums md:self-start ${
+                        className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-extrabold tabular-nums md:self-start ${
                           isToday ? 'bg-[#2b807a] text-white' : day.inMonth ? 'text-[#20605c]' : 'text-[#62747c]'
                         }`}
                       >
@@ -158,13 +158,13 @@ export default function ExamMonthView({
                             {dayExams.slice(0, 2).map((exam) => (
                               <span
                                 key={exam.id}
-                                className={`truncate rounded-[10px] px-1.5 py-0.5 text-[9px] font-bold ${CHIP_STYLES[getCountdown(exam.date, today).tone]}`}
+                                className={`truncate rounded-[10px] px-1.5 py-0.5 text-[12px] font-bold ${CHIP_STYLES[getCountdown(exam.date, today).tone]}`}
                               >
                                 {exam.title}
                               </span>
                             ))}
                             {dayExams.length > 2 && (
-                              <span className="px-1.5 text-[9px] font-bold text-[#596a72]">{tx('+{count} more', { count: dayExams.length - 2 })}</span>
+                              <span className="px-1.5 text-[12px] font-bold text-[#596a72]">{tx('+{count} more', { count: dayExams.length - 2 })}</span>
                             )}
                           </span>
                         </>
@@ -186,7 +186,7 @@ export default function ExamMonthView({
           {selected.long}
         </h3>
         {selectedExams.length === 0 ? (
-          <p className="mt-3 text-[11px] leading-relaxed text-[#596a72]" data-testid="day-no-exams">
+          <p className="mt-3 text-[12px] leading-relaxed text-[#596a72]" data-testid="day-no-exams">
             {tx('No exams on this day.')}
           </p>
         ) : (
@@ -196,18 +196,18 @@ export default function ExamMonthView({
               return (
                 <li key={exam.id} className="rounded-[12px] border border-[#dee8e5] bg-[#ffffff] p-3" data-testid="day-exam">
                   <p className="break-words text-[12px] font-extrabold text-[#235355]">{exam.title}</p>
-                  <p className="mt-0.5 text-[10px] font-semibold text-[#586871]">
+                  <p className="mt-0.5 text-[12px] font-semibold text-[#586871]">
                     {subjectLabel(exam.subject)} · {t('common.grade', { grade: exam.grade })}
                   </p>
                   {exam.time && (
-                    <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-[#586871]">
+                    <p className="mt-1 inline-flex items-center gap-1 text-[12px] text-[#586871]">
                       <Clock3 size={11} /> {formatExamTime(exam.time, lang === 'tr')}
                     </p>
                   )}
                   <button
                     type="button"
                     onClick={() => onOpenPrep(exam)}
-                    className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#e5f8f6] px-3 text-[11px] font-extrabold text-[#26726d] transition-colors hover:bg-[#d3f4f0]"
+                    className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#e5f8f6] px-3 text-[12px] font-extrabold text-[#26726d] transition-colors hover:bg-[#d3f4f0]"
                     data-testid={`button-day-prepare-${exam.id}`}
                   >
                     <ListChecks size={14} /> {tx('Preparation')} {progress.total > 0 ? `· ${progress.done}/${progress.total}` : ''}
@@ -220,7 +220,7 @@ export default function ExamMonthView({
         <button
           type="button"
           onClick={() => onAddOnDate(selectedDate)}
-          className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[11px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]"
+          className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[12px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]"
           data-testid="button-add-on-date"
         >
           <Plus size={14} /> {tx('Add an exam on this day')}

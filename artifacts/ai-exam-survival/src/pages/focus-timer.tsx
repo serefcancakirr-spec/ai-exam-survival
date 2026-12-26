@@ -44,7 +44,7 @@ const PHASE_LABEL: Record<Timer['phase'], MessageKey> = {
 };
 
 const chip =
-  'inline-flex min-h-10 items-center justify-center rounded-[10px] border px-4 text-[11px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex min-h-10 items-center justify-center rounded-[10px] border px-4 text-[12px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 const chipOn = 'border-[#2f8e87] bg-[#2b807a] text-white';
 const chipOff = 'border-[#dee8e5] bg-[#ffffff] text-[#26726d] hover:bg-[#f0fbfa]';
 
@@ -175,7 +175,7 @@ export function FocusTimerCard() {
       </h2>
 
       {!canSave && (
-        <p role="alert" className="mt-3 rounded-[12px] border border-[#f4d3bf] bg-[#ffffff] px-4 py-3 text-[11px] text-[#824420]" data-testid="focus-storage-locked">
+        <p role="alert" className="mt-3 rounded-[12px] border border-[#f4d3bf] bg-[#ffffff] px-4 py-3 text-[12px] text-[#824420]" data-testid="focus-storage-locked">
           {t('focus.storageLocked')}
         </p>
       )}
@@ -204,7 +204,7 @@ export function FocusTimerCard() {
               <span key={i} className={`h-2.5 w-2.5 rounded-full ${i < timer.completedWorks ? 'bg-[#2b807a]' : 'bg-[#d0ece8]'}`} />
             ))}
           </div>
-          <p className="text-[10px] font-semibold text-[#596a72]" data-testid="focus-set-progress">
+          <p className="text-[12px] font-semibold text-[#596a72]" data-testid="focus-set-progress">
             {t('focus.setProgress', { done: timer.completedWorks })}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
@@ -230,7 +230,7 @@ export function FocusTimerCard() {
           <Menti pose={mentiPose} size={82} message={mentiText} testId="menti-focus" />
 
           <div>
-            <p className="text-[11px] font-bold text-[#4d5c63]">{t('focus.length')}</p>
+            <p className="text-[12px] font-bold text-[#4d5c63]">{t('focus.length')}</p>
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('focus.length')}>
               {FOCUS_WORK_OPTIONS.map((minutes) => (
                 <button
@@ -246,11 +246,11 @@ export function FocusTimerCard() {
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-[10px] text-[#596a72]">{t('focus.breakInfo')}</p>
+            <p className="mt-1.5 text-[12px] text-[#596a72]">{t('focus.breakInfo')}</p>
           </div>
 
           <div>
-            <p className="text-[11px] font-bold text-[#4d5c63]">{t('focus.sound')}</p>
+            <p className="text-[12px] font-bold text-[#4d5c63]">{t('focus.sound')}</p>
             <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('focus.sound')}>
               {FOCUS_SOUNDS.map((kind) => (
                 <button
@@ -269,7 +269,7 @@ export function FocusTimerCard() {
                 {playing ? t('focus.soundStop') : t('focus.soundPlay')}
               </button>
             </div>
-            <label className="mt-3 flex items-center gap-3 text-[11px] font-bold text-[#4d5c63]">
+            <label className="mt-3 flex items-center gap-3 text-[12px] font-bold text-[#4d5c63]">
               {t('focus.volume')}
               <input
                 type="range"
@@ -282,7 +282,7 @@ export function FocusTimerCard() {
                 data-testid="focus-volume"
               />
             </label>
-            <label className="mt-3 flex min-h-10 items-center gap-2 text-[11px] font-bold text-[#4d5c63]">
+            <label className="mt-3 flex min-h-10 items-center gap-2 text-[12px] font-bold text-[#4d5c63]">
               <input
                 type="checkbox"
                 checked={settings.chime}
@@ -304,7 +304,7 @@ export function FocusTimerCard() {
         }}
       />
 
-      <p className="mt-4 text-[10px] leading-relaxed text-[#596a72]">{t('focus.note')}</p>
+      <p className="mt-4 text-[12px] leading-relaxed text-[#596a72]">{t('focus.note')}</p>
     </section>
   );
 }

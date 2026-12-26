@@ -90,14 +90,14 @@ export function UnitReport({
                     <span className="text-[12px] font-semibold text-[#1a3e3f]" data-testid={`unit-report-counts-${i + 1}`}>
                       {t('report.counts', { total: row.total, correct: row.correct, rate: row.rate })}
                     </span>
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${CHIP[row.status as keyof typeof CHIP]}`} data-testid={`unit-report-status-${i + 1}`}>
+                    <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${CHIP[row.status as keyof typeof CHIP]}`} data-testid={`unit-report-status-${i + 1}`}>
                       {t(`report.status.${row.status}` as MessageKey)}
                     </span>
                   </div>
                   <div className="mt-2 h-1.5 w-full max-w-[260px] overflow-hidden rounded-full bg-[#e9f3f1]" aria-hidden="true">
                     <div className={`h-full rounded-full ${BAR[row.status as keyof typeof BAR]}`} style={{ width: `${row.rate}%` }} />
                   </div>
-                  {row.lastAt && <p className="mt-1 text-[11px] text-[#586871]">{t('report.last', { date: date(row.lastAt) })}</p>}
+                  {row.lastAt && <p className="mt-1 text-[12px] text-[#586871]">{t('report.last', { date: date(row.lastAt) })}</p>}
                 </>
               )}
             </div>

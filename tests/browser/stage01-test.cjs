@@ -12,7 +12,7 @@ const TOOLS = [
   { path: '/study-planner', h1: 'Study Planner' },
   { path: '/quiz-center', h1: 'Quiz Center' },
   { path: '/smart-flashcards', h1: 'Smart Flashcards' },
-  { path: '/ai-study-coach', h1: 'AI Study Coach' },
+  { path: '/ai-study-coach', h1: 'Study Coach' },
   { path: '/progress-tracker', h1: 'Progress Tracker' },
   { path: '/exam-calendar', h1: 'Exam Calendar' },
 ];

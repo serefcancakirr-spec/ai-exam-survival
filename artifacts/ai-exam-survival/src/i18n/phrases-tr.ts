@@ -377,12 +377,12 @@ const COACH: Record<string, string> = {
   ...COACH_PRACTICE_BOTH,
   // page
   'A supportive place to get unstuck': 'Takıldığın yerde destek alacağın bir yer',
-  'AI Study Coach': 'Yapay Zekâ Çalışma Koçu',
+  'Study Coach': 'Çalışma Koçu',
   'Tell the coach your grade, subject, topic and exam date. You get a short, practical study plan with strategies that fit how hard the topic feels.':
     'Koça sınıfını, dersini, konunu ve sınav tarihini söyle. Konunun sana ne kadar zor geldiğine uygun stratejilerle kısa ve uygulanabilir bir çalışma planı al.',
   'Rule-based study advice · no live AI · nothing leaves this device':
     'Kurala dayalı çalışma önerileri · canlı yapay zekâ yok · hiçbir bilgi bu cihazdan çıkmaz',
-  'AI Exam Survival · AI Study Coach': 'AI Exam Survival · Yapay Zekâ Çalışma Koçu',
+  'AI Exam Survival · Study Coach': 'AI Exam Survival · Çalışma Koçu',
   'Tell the coach': 'Koça anlat',
   'What are you studying?': 'Ne çalışıyorsun?',
   'Start from one of my exams': 'Sınavlarımdan biriyle başla',

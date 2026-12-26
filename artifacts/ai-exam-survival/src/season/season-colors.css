@@ -21,8 +21,6 @@
 :root.theme-dark.season-newyear .bg-\[\#235556\] { background-color: #7a322f; }
 :root.season-newyear:not(.theme-dark) .bg-\[\#297f7a\] { background-color: #b84340; }
 :root.theme-dark.season-newyear .bg-\[\#297f7a\] { background-color: #b84340; }
-:root.season-newyear:not(.theme-dark) .bg-\[\#2a7d78\] { background-color: #b54340; }
-:root.theme-dark.season-newyear .bg-\[\#2a7d78\] { background-color: #b54340; }
 :root.season-newyear:not(.theme-dark) .bg-\[\#2a7e79\] { background-color: #b74340; }
 :root.theme-dark.season-newyear .bg-\[\#2a7e79\] { background-color: #b74340; }
 :root.season-newyear:not(.theme-dark) .bg-\[\#2a7f7a\] { background-color: #b84340; }

@@ -106,10 +106,10 @@ function ProgressFrame({ children }: { children: ReactNode }) {
           </div>
         </section>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-semibold text-[#596a72]" data-testid="text-progress-status">
+          <p className="text-[12px] font-semibold text-[#596a72]" data-testid="text-progress-status">
             {tx('Read only · reads your saved data and never changes it')}
           </p>
-          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">{tx('From this device')}</span>
+          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">{tx('From this device')}</span>
         </div>
         <div className="mt-4 space-y-5 sm:space-y-6">
           {children}
@@ -119,8 +119,8 @@ function ProgressFrame({ children }: { children: ReactNode }) {
       </main>
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">{tx('AI Exam Survival · Progress Tracker')}<FooterAboutLink /></p>
-          <Link href="/" className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-home">
+          <p className="text-[12px] text-[#596a72]">{tx('AI Exam Survival · Progress Tracker')}<FooterAboutLink /></p>
+          <Link href="/" className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-home">
             <ArrowLeft size={13} /> {tx('Return to the homepage')}
           </Link>
         </div>
@@ -148,7 +148,7 @@ function EmptyState({ text, href, label, testId }: { text: string; href: string;
   return (
     <div className="rounded-[16px] border border-dashed border-[#d3e7e4] bg-[#fbfcfd] px-5 py-6 text-center" data-testid={testId}>
       <p className="text-[12px] leading-relaxed text-[#586871]">{text}</p>
-      <Link href={href} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-[10px] bg-[#e5f8f6] px-4 text-[11px] font-extrabold text-[#26726d] hover:bg-[#d3f4f0]">
+      <Link href={href} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-[10px] bg-[#e5f8f6] px-4 text-[12px] font-extrabold text-[#26726d] hover:bg-[#d3f4f0]">
         {label} <ArrowRight size={13} />
       </Link>
     </div>
@@ -162,7 +162,7 @@ function Tile({ label, value, note, testId }: { label: string; value: string; no
       <p className="font-display mt-2 text-[28px] font-extrabold leading-none tracking-[-.015em] text-[#1f4b4c] tabular-nums" data-testid={`${testId}-value`}>
         {value}
       </p>
-      <p className="mt-2 text-[10px] leading-snug text-[#596a72]">{note}</p>
+      <p className="mt-2 text-[12px] leading-snug text-[#596a72]">{note}</p>
     </div>
   );
 }
@@ -219,7 +219,7 @@ function TrendIcon({ trend }: { trend: 'up' | 'down' | 'steady' | null }) {
     steady: { icon: <Minus size={13} />, text: 'Steady', cls: 'text-[#596a72]' },
   }[trend];
   return (
-    <span className={`inline-flex items-center gap-0.5 text-[10px] font-bold ${map.cls}`} data-testid="subject-trend">
+    <span className={`inline-flex items-center gap-0.5 text-[12px] font-bold ${map.cls}`} data-testid="subject-trend">
       {map.icon} {tx(map.text)}
     </span>
   );
@@ -234,7 +234,7 @@ function SubjectRowView({ row }: { row: SubjectRow }) {
   const { t, tx, phrase, subject: subjectLabel, locale } = useI18n();
   const cell = (label: string, content: ReactNode, testId: string) => (
     <div className="min-w-0" data-testid={testId}>
-      <p className="text-[11px] font-semibold text-[#596a72] md:hidden">{label}</p>
+      <p className="text-[12px] font-semibold text-[#596a72] md:hidden">{label}</p>
       <div className="mt-0.5 text-[12px] font-bold text-[#20605c] md:mt-0">{content}</div>
     </div>
   );
@@ -244,19 +244,19 @@ function SubjectRowView({ row }: { row: SubjectRow }) {
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-[13px] font-extrabold text-[#1f4b4c]">{subjectLabel(row.label)}</p>
           {row.classification && (
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${CLASS_STYLES[row.classification].chip}`} data-testid="subject-class">
+            <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${CLASS_STYLES[row.classification].chip}`} data-testid="subject-class">
               {tx(CLASS_STYLES[row.classification].label)}
             </span>
           )}
         </div>
-        <p className="mt-0.5 text-[10px] text-[#596a72]">{phrase(row.sourcesNote)}</p>
+        <p className="mt-0.5 text-[12px] text-[#596a72]">{phrase(row.sourcesNote)}</p>
       </div>
       {cell(
         tx('Quiz average'),
         row.quiz ? (
           <span className="flex flex-wrap items-center gap-x-2">
             <span data-testid="subject-quiz-average">{row.quiz.average}%</span>
-            <span className="text-[10px] font-semibold text-[#596a72]">
+            <span className="text-[12px] font-semibold text-[#596a72]">
               {tx(row.quiz.count === 1 ? '{count} quiz' : '{count} quizzes', { count: row.quiz.count })}
             </span>
             <TrendIcon trend={row.quiz.trend} />
@@ -271,7 +271,7 @@ function SubjectRowView({ row }: { row: SubjectRow }) {
         row.quiz ? (
           <span>
             <span data-testid="subject-accuracy">{row.quiz.accuracy}%</span>{' '}
-            <span className="text-[10px] font-semibold text-[#596a72]">
+            <span className="text-[12px] font-semibold text-[#596a72]">
               {tx('{done} of {total}', { done: row.quiz.correct, total: row.quiz.answered })}
             </span>
           </span>
@@ -297,13 +297,13 @@ function SubjectRowView({ row }: { row: SubjectRow }) {
           <span data-testid="subject-sessions">
             {tx('{done} of {total}', { done: row.planner.done, total: row.planner.planned })}
             {row.upcomingExams > 0 && (
-              <span className="ml-1.5 text-[10px] font-semibold text-[#596a72]">
+              <span className="ml-1.5 text-[12px] font-semibold text-[#596a72]">
                 · {tx(row.upcomingExams === 1 ? '{count} exam ahead' : '{count} exams ahead', { count: row.upcomingExams })}
               </span>
             )}
           </span>
         ) : row.upcomingExams > 0 ? (
-          <span className="text-[11px] font-semibold text-[#596a72]">
+          <span className="text-[12px] font-semibold text-[#596a72]">
             {tx(row.upcomingExams === 1 ? '{count} exam ahead' : '{count} exams ahead', { count: row.upcomingExams })}
           </span>
         ) : (
@@ -324,7 +324,7 @@ function TopicItem({ topic }: { topic: TopicResult }) {
           <p className="break-words text-[12px] font-extrabold text-[#235355]" data-testid="topic-name" data-content="topic">
             {learningName(topic.topic, lang)}
           </p>
-          <p className="text-[10px] text-[#596a72]">
+          <p className="text-[12px] text-[#596a72]">
             {subjectLabel(topic.subject)} ·{' '}
             {tx(topic.source === 'quiz' ? '{good} of {total} quiz answers right' : '{good} of {total} reviewed cards known', {
               good: topic.good,
@@ -338,7 +338,7 @@ function TopicItem({ topic }: { topic: TopicResult }) {
       </div>
       <ul className="mt-2 space-y-1.5">
         {recommendFor({ ...topic, topic: learningName(topic.topic, lang), deckName: topic.deckName && learningName(topic.deckName, lang) }).map((rec) => (
-          <li key={rec.text} className="text-[11px] leading-relaxed text-[#5a6b73]">
+          <li key={rec.text} className="text-[12px] leading-relaxed text-[#5a6b73]">
             {phrase(rec.text)}{' '}
             <Link href={rec.link.href} className="inline-flex min-h-8 items-center gap-0.5 font-extrabold text-[#26726d] hover:text-[#20605c]" data-testid="topic-link">
               {tx(rec.link.label)} <ArrowRight size={12} />
@@ -416,7 +416,7 @@ export default function ProgressTrackerPage() {
             return (
               <li
                 key={name}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold ${
                   status === 'damaged' ? 'bg-[#fdf1e5] text-[#9d5227]' : status === 'ok' ? 'bg-[#e4f5ec] text-[#2b714e]' : 'bg-[#f1f8f6] text-[#596a72]'
                 }`}
                 data-testid={`source-${name}`}
@@ -429,7 +429,7 @@ export default function ProgressTrackerPage() {
           })}
         </ul>
         {damaged.length > 0 && (
-          <p role="alert" className="mt-3 rounded-[12px] bg-[#ffffff] px-3 py-2 text-[11px] leading-relaxed text-[#824420]" data-testid="message-damaged">
+          <p role="alert" className="mt-3 rounded-[12px] bg-[#ffffff] px-3 py-2 text-[12px] leading-relaxed text-[#824420]" data-testid="message-damaged">
             {tx('Some saved data could not be read ({names}). It was left untouched and is not counted below. Everything else is shown normally.', {
               names: damaged.map((n) => tx(SOURCE_LABELS[n].name)).join(', '),
             })}
@@ -446,7 +446,7 @@ export default function ProgressTrackerPage() {
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {(['quiz', 'flashcards', 'planner', 'calendar'] as SourceName[]).map((name) => (
-              <Link key={name} href={SOURCE_LABELS[name].href} className="inline-flex min-h-10 items-center gap-1 rounded-[10px] bg-[#ffffff] px-3.5 text-[11px] font-extrabold text-[#26726d] hover:text-[#20605c]">
+              <Link key={name} href={SOURCE_LABELS[name].href} className="inline-flex min-h-10 items-center gap-1 rounded-[10px] bg-[#ffffff] px-3.5 text-[12px] font-extrabold text-[#26726d] hover:text-[#20605c]">
                 {tx(SOURCE_LABELS[name].name)} <ArrowRight size={12} />
               </Link>
             ))}
@@ -467,7 +467,7 @@ export default function ProgressTrackerPage() {
       <div className="grid gap-5 lg:grid-cols-[1.25fr_.75fr]">
         <Panel eyebrow={tx('Last 7 days')} title={tx('Weekly study activity')} testId="panel-week" trailing={<ActivityLegend />}>
           <WeeklyActivityChart week={activity.week} today={today} />
-          <p className="mt-3 text-[10px] leading-relaxed text-[#596a72]" data-testid="text-activity-note">
+          <p className="mt-3 text-[12px] leading-relaxed text-[#596a72]" data-testid="text-activity-note">
             {tx('Planner sessions count on their planned day once you tick them (an approximation, because the planner does not record when you ticked). Flashcards count each card’s most recent review only, so earlier reviews are not shown.')}
           </p>
         </Panel>
@@ -489,15 +489,15 @@ export default function ProgressTrackerPage() {
               </p>
             </div>
           </div>
-          <p className="mt-2 text-[10px] leading-relaxed text-[#596a72]">
+          <p className="mt-2 text-[12px] leading-relaxed text-[#596a72]">
             {tx('A streak counts days in a row with saved activity, up to today or yesterday.')}
           </p>
 
           <div className="mt-4 border-t border-[#e7f3f0] pt-4" data-testid="planner-week">
-            <p className="text-[11px] font-extrabold text-[#20605c]">{tx('Planned vs completed')}</p>
+            <p className="text-[12px] font-extrabold text-[#20605c]">{tx('Planned vs completed')}</p>
             {plannerWeek ? (
               <>
-                <p className="mt-1 text-[10px] text-[#596a72]">
+                <p className="mt-1 text-[12px] text-[#596a72]">
                   {tx('Study Planner week: {from} – {to}', { from: shortDate(plannerWeek.weekStart), to: shortDate(plannerWeek.weekEnd) })}
                 </p>
                 <p className="font-display mt-2 text-[20px] font-extrabold tracking-[-.015em] text-[#1f4b4c]" data-testid="planner-done">
@@ -506,7 +506,7 @@ export default function ProgressTrackerPage() {
                 <div className="mt-2">
                   <Bar value={plannerWeek.done} max={plannerWeek.planned} label={tx('Planner sessions completed')} color="bg-[#297f7a]" />
                 </div>
-                <p className="mt-2 text-[10px] leading-relaxed text-[#596a72]" data-testid="planner-due">
+                <p className="mt-2 text-[12px] leading-relaxed text-[#596a72]" data-testid="planner-due">
                   {tx('{done} of {due} sessions due so far are done · {minutes} of {planned} minutes', {
                     done: plannerWeek.doneOfDue,
                     due: plannerWeek.dueSoFar,
@@ -516,7 +516,7 @@ export default function ProgressTrackerPage() {
                 </p>
               </>
             ) : (
-              <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]" data-testid="planner-none">
+              <p className="mt-1 text-[12px] leading-relaxed text-[#596a72]" data-testid="planner-none">
                 {tx('No Study Planner week yet.')}{' '}
                 <Link href="/study-planner" className="font-extrabold text-[#26726d]">
                   {tx('Plan a week')}
@@ -561,7 +561,7 @@ export default function ProgressTrackerPage() {
                 </p>
               </div>
             </div>
-            <p className="mt-2 text-[10px] leading-relaxed text-[#596a72]">
+            <p className="mt-2 text-[12px] leading-relaxed text-[#596a72]">
               {tx('Based on quiz answers: strong at {strong}% or more correct, needs work below {weak}%. A subject needs at least {quizzes} quizzes or {answers} answers before it is rated.', {
                 strong: STRONG_AT,
                 weak: NEEDS_WORK_BELOW,
@@ -570,7 +570,7 @@ export default function ProgressTrackerPage() {
               })}
             </p>
 
-            <div className="mt-4 hidden grid-cols-[1.5fr_1fr_1fr_.9fr_.9fr] gap-3 px-1 text-[11px] font-semibold text-[#596a72] md:grid" aria-hidden="true">
+            <div className="mt-4 hidden grid-cols-[1.5fr_1fr_1fr_.9fr_.9fr] gap-3 px-1 text-[12px] font-semibold text-[#596a72] md:grid" aria-hidden="true">
               <span>{tx('Subject')}</span>
               <span>{tx('Quiz average')}</span>
               <span>{tx('Answers correct')}</span>
@@ -627,7 +627,7 @@ export default function ProgressTrackerPage() {
         </Panel>
       </div>
       {topics.length > 0 && (
-        <p className="-mt-2 text-[10px] leading-relaxed text-[#596a72]" data-testid="topics-note">
+        <p className="-mt-2 text-[12px] leading-relaxed text-[#596a72]" data-testid="topics-note">
           {tx(betweenTopics === 1 ? '{count} topic is between {weak}% and {top}%,' : '{count} topics are between {weak}% and {top}%,', {
             count: betweenTopics,
             weak: NEEDS_WORK_BELOW,
@@ -651,15 +651,15 @@ export default function ProgressTrackerPage() {
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="break-words text-[13px] font-extrabold text-[#235355]">{facts.exam.title}</p>
-                      <p className="text-[10px] font-semibold text-[#586871]">
+                      <p className="text-[12px] font-semibold text-[#586871]">
                         {subjectLabel(facts.exam.subject)} · {t('common.grade', { grade: facts.exam.grade })} · {formatExamDate(facts.exam.date, locale ?? 'en').long}
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#e5f8f6] px-3 py-1.5 text-[10px] font-extrabold text-[#26726d]" data-testid="exam-countdown">
+                    <span className="rounded-full bg-[#e5f8f6] px-3 py-1.5 text-[12px] font-extrabold text-[#26726d]" data-testid="exam-countdown">
                       {phrase(getCountdown(facts.exam.date, today).label)}
                     </span>
                   </div>
-                  <dl className="mt-3 space-y-2.5 text-[11px]">
+                  <dl className="mt-3 space-y-2.5 text-[12px]">
                     <div data-testid="exam-prep">
                       <dt className="font-bold text-[#586871]">{tx('Preparation steps')}</dt>
                       <dd className="mt-1 text-[#20605c]">
@@ -699,7 +699,7 @@ export default function ProgressTrackerPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[10px] leading-relaxed text-[#596a72]">
+            <p className="mt-3 text-[12px] leading-relaxed text-[#596a72]">
               {tx('These are separate facts, not a readiness score. Quiz results are only linked when the subject name is the same in both tools.')}
             </p>
           </>

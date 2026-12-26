@@ -19,9 +19,9 @@ import { englishFromTurkish, translatePhrase, useI18n } from '@/i18n/i18n';
 const inputClassName =
   'mt-1.5 w-full rounded-[12px] border border-[#dee8e5] bg-[#ffffff] px-3.5 py-2.5 text-[13px] text-[#235355] outline-none transition placeholder:text-[#a6b3b9] focus:border-[#37aea6] focus:ring-2 focus:ring-[#37aea6]/10';
 const smallButton =
-  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[11px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d] disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[12px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d] disabled:cursor-not-allowed disabled:opacity-50';
 const primarySmall =
-  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] bg-[#2b807a] px-4 text-[11px] font-extrabold text-white transition-colors hover:bg-[#297a75]';
+  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] bg-[#2b807a] px-4 text-[12px] font-extrabold text-white transition-colors hover:bg-[#297a75]';
 
 type Props = {
   exam: Exam;
@@ -122,7 +122,7 @@ export default function ExamPrepPanel({
     <div className="mt-3 rounded-[16px] border border-[#d6f0ec] bg-[#fbfcfe] p-4" data-testid={`prep-panel-${exam.id}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[12px] font-extrabold text-[#235355]">{tx('Preparation steps')}</p>
-        <p className="text-[11px] font-bold text-[#26726d]" data-testid="prep-progress-text">
+        <p className="text-[12px] font-bold text-[#26726d]" data-testid="prep-progress-text">
           {progress.total === 0
             ? tx('No steps yet')
             : tx('{done} of {total} done · {percent}%', { done: progress.done, total: progress.total, percent: progress.percent })}
@@ -133,7 +133,7 @@ export default function ExamPrepPanel({
       </div>
 
       {steps.length === 0 ? (
-        <p className="mt-3 text-[11px] leading-relaxed text-[#596a72]" data-testid="prep-empty">
+        <p className="mt-3 text-[12px] leading-relaxed text-[#596a72]" data-testid="prep-empty">
           {tx('Add your own step below, or pick from the suggestions.')}
         </p>
       ) : (
@@ -144,11 +144,11 @@ export default function ExamPrepPanel({
                 <li key={step.id} className="rounded-[12px] border border-[#dee8e5] bg-[#ffffff] p-3" data-testid="prep-step">
                   <form onSubmit={submitEdit} noValidate data-testid="form-edit-step">
                     {editing.errors.length > 0 && (
-                      <p role="alert" className="mb-2 text-[11px] font-bold text-[#865454]">
+                      <p role="alert" className="mb-2 text-[12px] font-bold text-[#865454]">
                         {editing.errors.map(phrase).join(' ')}
                       </p>
                     )}
-                    <label className="block text-[10px] font-bold text-[#586871]" htmlFor={`${idBase}-edit-text`}>
+                    <label className="block text-[12px] font-bold text-[#586871]" htmlFor={`${idBase}-edit-text`}>
                       {tx('Step')}
                       <input
                         id={`${idBase}-edit-text`}
@@ -159,7 +159,7 @@ export default function ExamPrepPanel({
                         data-testid="input-edit-step-text"
                       />
                     </label>
-                    <label className="mt-2 block text-[10px] font-bold text-[#586871]" htmlFor={`${idBase}-edit-due`}>
+                    <label className="mt-2 block text-[12px] font-bold text-[#586871]" htmlFor={`${idBase}-edit-due`}>
                       {tx('Due date')} <span className="font-semibold text-[#596a72]">{tx('(optional)')}</span>
                       <input
                         id={`${idBase}-edit-due`}
@@ -203,7 +203,7 @@ export default function ExamPrepPanel({
                         {shownStep(step)}
                       </span>
                       {due && (
-                        <span className={`mt-0.5 block text-[10px] font-bold ${overdue ? 'text-[#9d5227]' : 'text-[#596a72]'}`} data-testid="step-due">
+                        <span className={`mt-0.5 block text-[12px] font-bold ${overdue ? 'text-[#9d5227]' : 'text-[#596a72]'}`} data-testid="step-due">
                           {phrase(due)}
                         </span>
                       )}
@@ -237,14 +237,14 @@ export default function ExamPrepPanel({
       )}
 
       <form onSubmit={submitOwn} noValidate className="mt-4 border-t border-[#e7f3f0] pt-3" data-testid="form-add-step">
-        <p className="text-[11px] font-extrabold text-[#20605c]">{tx('Add your own step')}</p>
+        <p className="text-[12px] font-extrabold text-[#20605c]">{tx('Add your own step')}</p>
         {errors.length > 0 && (
-          <p role="alert" className="mt-1.5 text-[11px] font-bold text-[#865454]" data-testid="add-step-error">
+          <p role="alert" className="mt-1.5 text-[12px] font-bold text-[#865454]" data-testid="add-step-error">
             {errors.map(phrase).join(' ')}
           </p>
         )}
         <div className="mt-1 grid gap-2 sm:grid-cols-[1fr_170px_auto] sm:items-end">
-          <label className="block text-[10px] font-bold text-[#586871]" htmlFor={`${idBase}-text`}>
+          <label className="block text-[12px] font-bold text-[#586871]" htmlFor={`${idBase}-text`}>
             {tx('Step')}
             <input
               id={`${idBase}-text`}
@@ -259,7 +259,7 @@ export default function ExamPrepPanel({
               data-testid="input-step-text"
             />
           </label>
-          <label className="block text-[10px] font-bold text-[#586871]" htmlFor={`${idBase}-due`}>
+          <label className="block text-[12px] font-bold text-[#586871]" htmlFor={`${idBase}-due`}>
             {tx('Due date')} <span className="font-semibold text-[#596a72]">{tx('(optional)')}</span>
             <input
               id={`${idBase}-due`}
@@ -281,11 +281,11 @@ export default function ExamPrepPanel({
 
       <div className="mt-4 border-t border-[#e7f3f0] pt-3" data-testid="prep-suggestions">
         {band === 'past' ? (
-          <p className="text-[11px] text-[#596a72]">{tx('This exam has passed, so there are no new suggestions.')}</p>
+          <p className="text-[12px] text-[#596a72]">{tx('This exam has passed, so there are no new suggestions.')}</p>
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#20605c]">
+              <p className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#20605c]">
                 <Sparkles size={13} className="text-[#26716c]" /> {phrase(bandHeading(exam.date, today))}
               </p>
               <button
@@ -304,10 +304,10 @@ export default function ExamPrepPanel({
                 return (
                   <li key={suggestion.text} className="flex items-center justify-between gap-2 rounded-[16px] bg-[#ffffff] px-3 py-2" data-testid="suggestion">
                     <span className="min-w-0">
-                      <span className="block break-words text-[11px] font-semibold text-[#4d5b61]" data-testid="suggestion-text">
+                      <span className="block break-words text-[12px] font-semibold text-[#4d5b61]" data-testid="suggestion-text">
                         {phrase(suggestion.text)}
                       </span>
-                      <span className="block text-[10px] text-[#596a72]">{phrase(getDueLabel({ dueDate: suggestion.dueDate, done: false }, today))}</span>
+                      <span className="block text-[12px] text-[#596a72]">{phrase(getDueLabel({ dueDate: suggestion.dueDate, done: false }, today))}</span>
                     </span>
                     <button
                       type="button"
@@ -328,7 +328,7 @@ export default function ExamPrepPanel({
       </div>
 
       <div className="mt-4 flex flex-col gap-2 rounded-[12px] bg-[#f2f9f7] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between" data-testid="prep-planner">
-        <p className="flex items-start gap-2 text-[11px] leading-relaxed text-[#2e6c4d]">
+        <p className="flex items-start gap-2 text-[12px] leading-relaxed text-[#2e6c4d]">
           <NotebookPen size={14} className="mt-0.5 shrink-0" />
           <span data-testid="prep-planner-text">
             {plannerSummary.status === 'sessions'
@@ -344,7 +344,7 @@ export default function ExamPrepPanel({
         </p>
         <Link
           href="/study-planner"
-          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3.5 text-[11px] font-bold text-[#2b714e] transition-colors hover:border-[#72c29a]"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3.5 text-[12px] font-bold text-[#2b714e] transition-colors hover:border-[#72c29a]"
           data-testid="link-open-planner"
         >
           {tx('Open Study Planner')}

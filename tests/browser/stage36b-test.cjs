@@ -21,7 +21,7 @@ const assert = (c, m) => {
 const tid = (page, id) => page.locator(`[data-testid="${id}"]`);
 const PAGES = {
   '/study-planner': 'Çalışma Planlayıcı', '/quiz-center': 'Test Merkezi', '/smart-flashcards': 'Akıllı Bilgi Kartları',
-  '/exam-calendar': 'Sınav Takvimi', '/ai-study-coach': 'Yapay Zekâ Çalışma Koçu', '/progress-tracker': 'İlerleme Takibi',
+  '/exam-calendar': 'Sınav Takvimi', '/ai-study-coach': 'Çalışma Koçu', '/progress-tracker': 'İlerleme Takibi',
   '/dictionary': 'Sözlük', '/about': 'Hakkında ve gizlilik',
 };
 
