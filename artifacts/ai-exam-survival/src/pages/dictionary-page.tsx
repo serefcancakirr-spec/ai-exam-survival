@@ -176,7 +176,7 @@ export default function DictionaryPage() {
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="min-w-0">
                             <h2 className="font-display text-[19px] font-extrabold text-[#1f4b4c]" lang="en">{entry.word}</h2>
-                            {via === 'tr' && <p className="text-[11px] font-semibold text-[#586871]">{t('dict.viaTr')}</p>}
+                            {via === 'tr' && <p className="text-[12px] font-semibold text-[#586871]">{t('dict.viaTr')}</p>}
                           </div>
                           {canAdd && (
                             <button
@@ -198,7 +198,7 @@ export default function DictionaryPage() {
                             </li>
                           ))}
                         </ol>
-                        <p className="mt-2 text-[11px] leading-relaxed text-[#586871]" data-testid={`dict-sources-${slug}`}>
+                        <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid={`dict-sources-${slug}`}>
                           {t('dict.sources')} {entry.sources.map((s) => sourceLabel(s, lang)).join(' · ')}
                         </p>
                       </li>
@@ -247,8 +247,8 @@ export default function DictionaryPage() {
       </main>
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">{t('dict.footer')}<FooterAboutLink /></p>
-          <Link href="/" className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-home">
+          <p className="text-[12px] text-[#596a72]">{t('dict.footer')}<FooterAboutLink /></p>
+          <Link href="/" className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-home">
             <ArrowLeft size={13} /> {t('common.returnHome')}
           </Link>
         </div>

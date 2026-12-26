@@ -354,7 +354,7 @@ function OpenRound({ round, setRound }: { round: Round; setRound: (r: Round | nu
         <span className="whitespace-pre-line">{q.prompt}</span> <span className="whitespace-nowrap font-semibold text-[#586871]">({t('prep.max', { points: pointsOf(q) })})</span>
       </p>
       {q.outcome && (
-        <p className="mt-1 text-[11px] font-bold text-[#2f6e4f]" data-testid="exam-prep-outcome">{t('quiz.mebOutcome', { code: q.outcome })}</p>
+        <p className="mt-1 text-[12px] font-bold text-[#2f6e4f]" data-testid="exam-prep-outcome">{t('quiz.mebOutcome', { code: q.outcome })}</p>
       )}
       <label className="mt-3 block text-[13px] font-semibold text-[#1f4b4c]" htmlFor="prep-answer">{t('prep.yourAnswer')}</label>
       <textarea

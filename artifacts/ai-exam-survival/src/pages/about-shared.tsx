@@ -33,7 +33,7 @@ export function FooterAboutLink() {
   return (
     <>
       {' · '}
-      <Link href="/about" className="font-bold text-[#26726d] underline-offset-2 hover:underline" data-testid="link-footer-about">
+      <Link href="/about" className="inline-block py-1 font-bold text-[#26726d] underline-offset-2 hover:underline" data-testid="link-footer-about">
         {t('about.footerLink')}
       </Link>
     </>

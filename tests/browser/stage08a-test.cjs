@@ -130,14 +130,14 @@ async function noOverflow(page) {
   await check('chosen language stays the same across all seven pages and after refresh on each', async () => {
     const { context, page } = await open(browser);
     await tid(page, 'button-lang-en').click();
-    for (const [path, word] of [['/study-planner', 'Generate my week'], ['/quiz-center', 'Start sample quiz'], ['/smart-flashcards', 'Explore the tools'], ['/ai-study-coach', 'Explore the tools'], ['/progress-tracker', 'Explore the tools'], ['/exam-calendar', 'Explore the tools']]) {
+    for (const [path, word] of [['/study-planner', 'Generate my week'], ['/quiz-center', 'Start quiz'], ['/smart-flashcards', 'Explore the tools'], ['/ai-study-coach', 'Explore the tools'], ['/progress-tracker', 'Explore the tools'], ['/exam-calendar', 'Explore the tools']]) {
       await nav(page, path);
       assert((await bodyText(page)).includes(word), `${path}: English missing after navigation`);
       await page.reload();
       assert((await bodyText(page)).includes(word), `${path}: English missing after refresh`);
     }
     await tid(page, 'button-lang-tr').click();
-    for (const [path, word] of [['/study-planner', 'Haftamı oluştur'], ['/quiz-center', 'Örnek testi başlat'], ['/', 'Sıradaki adımını bul']]) {
+    for (const [path, word] of [['/study-planner', 'Haftamı oluştur'], ['/quiz-center', 'Testi başlat'], ['/', 'Sıradaki adımını bul']]) {
       await nav(page, path);
       assert((await bodyText(page)).includes(word), `${path}: Turkish missing after navigation`);
       await page.reload();
@@ -151,7 +151,7 @@ async function noOverflow(page) {
     assert(await tid(page, 'language-switch').isVisible(), 'switch hidden on phone');
     await tid(page, 'button-mobile-menu').click();
     const menu = await page.locator('#mobile-navigation').innerText();
-    for (const w of ['Ana sayfa', 'Çalışma Planlayıcı', 'Test Merkezi', 'Akıllı Bilgi Kartları', 'Yapay Zekâ Çalışma Koçu', 'İlerleme Takibi', 'Sınav Takvimi', 'Tüm araçlara göz at']) assert(menu.includes(w), `menu missing ${w}`);
+    for (const w of ['Ana sayfa', 'Çalışma Planlayıcı', 'Test Merkezi', 'Akıllı Bilgi Kartları', 'Çalışma Koçu', 'İlerleme Takibi', 'Sınav Takvimi', 'Tüm araçlara göz at']) assert(menu.includes(w), `menu missing ${w}`);
     assert((await tid(page, 'button-mobile-menu').getAttribute('aria-label')) === 'Menüyü kapat', 'menu button label not Turkish');
     await tid(page, 'button-lang-en').click();
     assert((await page.locator('#mobile-navigation').innerText()).includes('Smart Flashcards'), 'menu did not switch to English');

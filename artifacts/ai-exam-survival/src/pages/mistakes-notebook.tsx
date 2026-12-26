@@ -259,7 +259,7 @@ function RoundQuestion({
             {t('mistakes.questionOf', { number: index + 1, total })}
           </h2>
         </div>
-        <span className="rounded-full bg-[#fdf3e8] px-3 py-1.5 text-[11px] font-bold text-[#9d5227]" data-testid="mistakes-was">
+        <span className="rounded-full bg-[#fdf3e8] px-3 py-1.5 text-[12px] font-bold text-[#9d5227]" data-testid="mistakes-was">
           {entry.status === 'blank' ? t('mistakes.wasBlank') : t('mistakes.wasWrong')}
         </span>
       </div>
@@ -281,7 +281,7 @@ function RoundQuestion({
               }`}
               data-testid={`button-mistakes-answer-${o.letter}`}
             >
-              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${selected ? 'bg-[#2b807a] text-white' : 'bg-[#eff7f6] text-[#58676f]'}`}>
+              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-extrabold ${selected ? 'bg-[#2b807a] text-white' : 'bg-[#eff7f6] text-[#58676f]'}`}>
                 {o.letter}
               </span>
               <span data-content="quiz">{o.text}</span>
@@ -346,7 +346,7 @@ function RoundResult({
             <article key={entry.key} className="rounded-[12px] border border-[#dee8e5] p-4" data-testid="mistakes-review-item">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[12px] font-semibold text-[#26716c]">{t('mistakes.questionOf', { number: i + 1, total })} · {q.topic}</p>
-                <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${ok ? 'bg-[#e9f6f0] text-[#236e49]' : 'bg-[#fdf3e8] text-[#9d5227]'}`}>
+                <span className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${ok ? 'bg-[#e9f6f0] text-[#236e49]' : 'bg-[#fdf3e8] text-[#9d5227]'}`}>
                   {ok ? t('mistakes.correctNow') : t('mistakes.stillWrong')}
                 </span>
               </div>

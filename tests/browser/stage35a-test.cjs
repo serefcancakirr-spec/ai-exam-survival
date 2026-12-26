@@ -69,7 +69,7 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
       await openQuizTab(page, 'test');
       await page.selectOption('#quiz-topic', topic(theme));
       const text = await poolText(page);
-      assert(text.includes('10 farklı örnek soru'), `${theme}: ${text.slice(-200)}`);
+      assert(text.includes('10 farklı soru'), `${theme}: ${text.slice(-200)}`);
     }
     await openQuizTab(page, 'test');
     await tid(page, 'button-quiz-level-b1').click();

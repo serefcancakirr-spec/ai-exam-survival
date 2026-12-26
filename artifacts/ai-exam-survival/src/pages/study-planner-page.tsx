@@ -135,12 +135,12 @@ function PlannerFrame({ children, storageUnavailable }: PageFrameProps) {
         </section>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-semibold text-[#596a72]">
+          <p className="text-[12px] font-semibold text-[#596a72]">
             {storageUnavailable
               ? t('planner.savingUnavailable')
               : t('planner.savingLocal')}
           </p>
-          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">
+          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">
             {t('planner.ruleBased')}
           </span>
         </div>
@@ -150,12 +150,12 @@ function PlannerFrame({ children, storageUnavailable }: PageFrameProps) {
 
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">
+          <p className="text-[12px] text-[#596a72]">
             {t('planner.footer')}<FooterAboutLink />
           </p>
           <Link
             href="/"
-            className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]"
+            className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]"
             data-testid="link-footer-home"
           >
             <ArrowLeft size={13} /> {t('common.returnHome')}
@@ -514,7 +514,7 @@ export default function StudyPlannerPage() {
             <button
               type="button"
               onClick={loadSampleInputs}
-              className="inline-flex min-h-9 items-center gap-2 rounded-[10px] border border-[#caebe7] bg-[#f1fcfa] px-3.5 text-[11px] font-bold text-[#26726d] transition-colors hover:bg-[#e7f8f6]"
+              className="inline-flex min-h-9 items-center gap-2 rounded-[10px] border border-[#caebe7] bg-[#f1fcfa] px-3.5 text-[12px] font-bold text-[#26726d] transition-colors hover:bg-[#e7f8f6]"
               data-testid="button-load-sample"
             >
               <Sparkles size={14} /> {t('planner.useSample')}
@@ -565,7 +565,7 @@ export default function StudyPlannerPage() {
             data-testid="form-study-planner"
           >
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-[11px] font-bold text-[#20605c]">
+              <label className="block text-[12px] font-bold text-[#20605c]">
                 {t('planner.gradeLevel')}
                 <select
                   value={planner.grade}
@@ -584,7 +584,7 @@ export default function StudyPlannerPage() {
                 </select>
               </label>
 
-              <label className="block text-[11px] font-bold text-[#20605c]">
+              <label className="block text-[12px] font-bold text-[#20605c]">
                 {t('planner.dailyTime')}
                 <select
                   value={planner.dailyMinutes}
@@ -608,20 +608,20 @@ export default function StudyPlannerPage() {
             <div className="mt-6 border-t border-[#e7f3f0] pt-5">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-extrabold text-[#235355]">
+                  <p className="text-[12px] font-extrabold text-[#235355]">
                     {t('planner.subjectsHeading')}
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[#596a72]">
+                  <p className="mt-1 text-[12px] leading-relaxed text-[#596a72]">
                     {t('planner.subjectsHelp')}
                   </p>
                 </div>
-                <span className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[10px] font-bold text-[#586871]">
+                <span className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[12px] font-bold text-[#586871]">
                   {tn('planner.subjectCount', planner.subjects.length)}
                 </span>
               </div>
 
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <label className="min-w-0 flex-1 text-[11px] font-bold text-[#20605c]">
+                <label className="min-w-0 flex-1 text-[12px] font-bold text-[#20605c]">
                   {t('planner.chooseSubject')}
                   <select
                     value={
@@ -651,7 +651,7 @@ export default function StudyPlannerPage() {
                   type="button"
                   onClick={addSubject}
                   disabled={availableSubjectNames.length === 0}
-                  className="mt-2 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[#2b807a] px-4 text-[11px] font-extrabold text-white transition-colors hover:bg-[#287873] disabled:cursor-not-allowed disabled:opacity-50 sm:mt-[22px]"
+                  className="mt-2 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[#2b807a] px-4 text-[12px] font-extrabold text-white transition-colors hover:bg-[#287873] disabled:cursor-not-allowed disabled:opacity-50 sm:mt-[22px]"
                   data-testid="button-add-subject"
                 >
                   <Plus size={15} /> {t('planner.addSubject')}
@@ -663,7 +663,7 @@ export default function StudyPlannerPage() {
                   <p className="text-[12px] font-bold text-[#4d5b61]">
                     {t('planner.firstSubject')}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#596a72]">
+                  <p className="mt-1 text-[12px] text-[#596a72]">
                     {t('planner.moreSubjects')}
                   </p>
                 </div>
@@ -677,7 +677,7 @@ export default function StudyPlannerPage() {
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                          <span className="grid h-7 w-7 place-items-center rounded-[16px] bg-[#e5f8f6] text-[10px] font-extrabold text-[#26726d]">
+                          <span className="grid h-7 w-7 place-items-center rounded-[16px] bg-[#e5f8f6] text-[12px] font-extrabold text-[#26726d]">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <h3 className="text-[12px] font-extrabold text-[#235355]">
@@ -696,7 +696,7 @@ export default function StudyPlannerPage() {
                       </div>
 
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        <label className="block text-[10px] font-bold text-[#586871]">
+                        <label className="block text-[12px] font-bold text-[#586871]">
                           {t('planner.examDate')}
                           <input
                             type="date"
@@ -712,7 +712,7 @@ export default function StudyPlannerPage() {
                           />
                         </label>
 
-                        <label className="block text-[10px] font-bold text-[#586871]">
+                        <label className="block text-[12px] font-bold text-[#586871]">
                           {t('planner.difficulty')}
                           <select
                             value={subject.difficulty}
@@ -732,7 +732,7 @@ export default function StudyPlannerPage() {
                         </label>
                       </div>
 
-                      <label className="mt-3 block text-[10px] font-bold text-[#586871]">
+                      <label className="mt-3 block text-[12px] font-bold text-[#586871]">
                         {t('planner.topics')}
                         <textarea
                           rows={2}
@@ -754,12 +754,12 @@ export default function StudyPlannerPage() {
             </div>
 
             <div className="mt-5 flex flex-col gap-3 border-t border-[#e7f3f0] pt-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[520px] text-[10px] leading-relaxed text-[#596a72]">
+              <p className="max-w-[520px] text-[12px] leading-relaxed text-[#596a72]">
                 {t('planner.rulesNote')}
               </p>
               <button
                 type="submit"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#2b807a] px-5 text-[11px] font-extrabold text-white transition-colors hover:bg-[#287873]"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#2b807a] px-5 text-[12px] font-extrabold text-white transition-colors hover:bg-[#287873]"
                 data-testid="button-generate-plan"
               >
                 <Sparkles size={15} /> {t('planner.generate')}
@@ -771,7 +771,7 @@ export default function StudyPlannerPage() {
         {planInputsChanged && (
           <div
             role="status"
-            className="rounded-[12px] border border-[#dee8e5] bg-[#ffffff] px-4 py-3 text-[11px] leading-relaxed text-[#8a4822]"
+            className="rounded-[12px] border border-[#dee8e5] bg-[#ffffff] px-4 py-3 text-[12px] leading-relaxed text-[#8a4822]"
             data-testid="message-plan-outdated"
           >
             {t('planner.outdated')}
@@ -842,11 +842,11 @@ export default function StudyPlannerPage() {
           title={t('planner.timetableTitle')}
           trailing={
             planner.generatedAt ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e7f5ee] px-3 py-1.5 text-[10px] font-bold text-[#317352]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e7f5ee] px-3 py-1.5 text-[12px] font-bold text-[#317352]">
                 <CheckCircle2 size={13} /> {t('planner.savedDevice')}
               </span>
             ) : (
-              <span className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[10px] font-bold text-[#586871]">
+              <span className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[12px] font-bold text-[#586871]">
                 {t('planner.readyWhenYouAre')}
               </span>
             )
@@ -861,13 +861,13 @@ export default function StudyPlannerPage() {
               <p className="mt-3 text-[12px] font-bold text-[#4d5b61]">
                 {t('planner.emptyTitle')}
               </p>
-              <p className="mt-1 text-[11px] text-[#596a72]">
+              <p className="mt-1 text-[12px] text-[#596a72]">
                 {t('planner.emptyText')}
               </p>
             </div>
           ) : (
             <>
-              <div className="mb-4 flex flex-wrap items-center gap-3 text-[10px] font-semibold text-[#586871]">
+              <div className="mb-4 flex flex-wrap items-center gap-3 text-[12px] font-semibold text-[#586871]">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-[#297f7a]" /> {t('planner.legendStudy')}
                 </span>
@@ -928,7 +928,7 @@ export default function StudyPlannerPage() {
                             {dateInfo.date}
                           </p>
                         </div>
-                        <span className="rounded-full bg-[#eff7f5] px-2 py-1 text-[9px] font-bold text-[#596a72]">
+                        <span className="rounded-full bg-[#eff7f5] px-2 py-1 text-[12px] font-bold text-[#596a72]">
                           {dayTasks.length
                             ? t('planner.blocks', { count: dayTasks.length })
                             : t('planner.open')}
@@ -937,10 +937,10 @@ export default function StudyPlannerPage() {
 
                       <div className="mt-3 rounded-[16px] bg-[#ffffff] px-3 py-2.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold text-[#596a72]">
+                          <span className="text-[12px] font-bold text-[#596a72]">
                             {t('planner.dailyGoal')}
                           </span>
-                          <span className="text-[10px] font-extrabold text-[#20605c]">
+                          <span className="text-[12px] font-extrabold text-[#20605c]">
                             {dayGoalMinutes > 0
                               ? t('planner.minProgress', { done: dayCompletedMinutes, goal: dayGoalMinutes })
                               : t('planner.restDay')}
@@ -959,7 +959,7 @@ export default function StudyPlannerPage() {
                             style={{ width: `${dayProgress}%` }}
                           />
                         </div>
-                        <p className="mt-1.5 text-[9px] text-[#596a72]">
+                        <p className="mt-1.5 text-[12px] text-[#596a72]">
                           {dayGoalMinutes > 0
                             ? t('planner.upTo', { minutes: planner.dailyMinutes })
                             : t('planner.noStudyPlanned')}
@@ -967,7 +967,7 @@ export default function StudyPlannerPage() {
                       </div>
 
                       {dayTasks.length === 0 ? (
-                        <p className="mt-3 rounded-[16px] border border-dashed border-[#d7ebe7] px-3 py-4 text-center text-[10px] leading-relaxed text-[#596a72]">
+                        <p className="mt-3 rounded-[16px] border border-dashed border-[#d7ebe7] px-3 py-4 text-center text-[12px] leading-relaxed text-[#596a72]">
                           {t('planner.noSessionsDay')}
                         </p>
                       ) : (
@@ -998,11 +998,11 @@ export default function StudyPlannerPage() {
                                       }`}
                                     />
                                     <div className="min-w-0">
-                                      <p className="text-[9px] font-bold text-[#596a72]">
+                                      <p className="text-[12px] font-bold text-[#596a72]">
                                         {t('planner.taskTime', { time: clock(task.startTime), minutes: task.duration })}
                                       </p>
                                       <p
-                                        className={`mt-1 break-words text-[10px] font-extrabold ${
+                                        className={`mt-1 break-words text-[12px] font-extrabold ${
                                           task.completed
                                             ? 'text-[#586871] line-through'
                                             : 'text-[#235355]'
@@ -1033,7 +1033,7 @@ export default function StudyPlannerPage() {
                                     className="mt-3 space-y-2 border-t border-[#e3f0ee] pt-3"
                                     data-testid={`form-edit-task-${task.id}`}
                                   >
-                                    <label className="block text-[9px] font-bold text-[#586871]">
+                                    <label className="block text-[12px] font-bold text-[#586871]">
                                       {t('planner.editSubject')}
                                       <input
                                         value={editDraft.subject}
@@ -1043,11 +1043,11 @@ export default function StudyPlannerPage() {
                                             subject: event.currentTarget.value,
                                           })
                                         }
-                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[10px] text-[#235355] outline-none focus:border-[#37aea6]"
+                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[12px] text-[#235355] outline-none focus:border-[#37aea6]"
                                         data-testid="input-edit-subject"
                                       />
                                     </label>
-                                    <label className="block text-[9px] font-bold text-[#586871]">
+                                    <label className="block text-[12px] font-bold text-[#586871]">
                                       {t('planner.editActivity')}
                                       <input
                                         value={editDraft.activity}
@@ -1057,11 +1057,11 @@ export default function StudyPlannerPage() {
                                             activity: event.currentTarget.value,
                                           })
                                         }
-                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[10px] text-[#235355] outline-none focus:border-[#37aea6]"
+                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[12px] text-[#235355] outline-none focus:border-[#37aea6]"
                                         data-testid="input-edit-activity"
                                       />
                                     </label>
-                                    <label className="block text-[9px] font-bold text-[#586871]">
+                                    <label className="block text-[12px] font-bold text-[#586871]">
                                       {t('planner.editTopic')}
                                       <input
                                         value={editDraft.topic}
@@ -1071,11 +1071,11 @@ export default function StudyPlannerPage() {
                                             topic: event.currentTarget.value,
                                           })
                                         }
-                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[10px] text-[#235355] outline-none focus:border-[#37aea6]"
+                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[12px] text-[#235355] outline-none focus:border-[#37aea6]"
                                         data-testid="input-edit-topic"
                                       />
                                     </label>
-                                    <label className="block text-[9px] font-bold text-[#586871]">
+                                    <label className="block text-[12px] font-bold text-[#586871]">
                                       {t('planner.editDurationLabel')}
                                       <input
                                         type="number"
@@ -1090,14 +1090,14 @@ export default function StudyPlannerPage() {
                                             ),
                                           })
                                         }
-                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[10px] text-[#235355] outline-none focus:border-[#37aea6]"
+                                        className="mt-1 w-full rounded-[12px] border border-[#dbece9] px-2 py-2 text-[12px] text-[#235355] outline-none focus:border-[#37aea6]"
                                         data-testid="input-edit-duration"
                                       />
                                     </label>
                                     {editError && (
                                       <p
                                         role="alert"
-                                        className="text-[9px] leading-relaxed text-[#955454]"
+                                        className="text-[12px] leading-relaxed text-[#955454]"
                                       >
                                         {t(editError.key, editError.vars)}
                                       </p>
@@ -1105,7 +1105,7 @@ export default function StudyPlannerPage() {
                                     <div className="flex gap-2 pt-1">
                                       <button
                                         type="submit"
-                                        className="inline-flex min-h-8 flex-1 items-center justify-center gap-1 rounded-[10px] bg-[#2b807a] px-2 text-[9px] font-bold text-white hover:bg-[#287873]"
+                                        className="inline-flex min-h-8 flex-1 items-center justify-center gap-1 rounded-[10px] bg-[#2b807a] px-2 text-[12px] font-bold text-white hover:bg-[#287873]"
                                         data-testid="button-save-task"
                                       >
                                         <Check size={12} /> {t('planner.save')}
@@ -1113,7 +1113,7 @@ export default function StudyPlannerPage() {
                                       <button
                                         type="button"
                                         onClick={cancelTaskEdit}
-                                        className="inline-flex min-h-8 items-center justify-center rounded-[10px] border border-[#d7ebe7] px-3 text-[9px] font-bold text-[#586871] hover:bg-white"
+                                        className="inline-flex min-h-8 items-center justify-center rounded-[10px] border border-[#d7ebe7] px-3 text-[12px] font-bold text-[#586871] hover:bg-white"
                                         data-testid="button-cancel-task-edit"
                                       >
                                         {t('planner.cancel')}
@@ -1123,7 +1123,7 @@ export default function StudyPlannerPage() {
                                 ) : (
                                   <>
                                     <p
-                                      className={`mt-2 break-words text-[9px] leading-relaxed ${
+                                      className={`mt-2 break-words text-[12px] leading-relaxed ${
                                         task.completed
                                           ? 'text-[#596a72]'
                                           : 'text-[#586871]'
@@ -1137,7 +1137,7 @@ export default function StudyPlannerPage() {
                                       <button
                                         type="button"
                                         onClick={() => beginTaskEdit(task)}
-                                        className="inline-flex min-h-7 items-center gap-1 rounded-[10px] px-2 text-[9px] font-bold text-[#26726d] transition-colors hover:bg-[#eafaf8]"
+                                        className="inline-flex min-h-7 items-center gap-1 rounded-[10px] px-2 text-[12px] font-bold text-[#26726d] transition-colors hover:bg-[#eafaf8]"
                                         aria-label={t('planner.editAria', { activity: shown.activity })}
                                         data-testid={`button-edit-task-${task.id}`}
                                       >
@@ -1146,7 +1146,7 @@ export default function StudyPlannerPage() {
                                       <button
                                         type="button"
                                         onClick={() => deleteTask(task.id)}
-                                        className="inline-flex min-h-7 items-center gap-1 rounded-[10px] px-2 text-[9px] font-bold text-[#885a5a] transition-colors hover:bg-[#fdf2f2]"
+                                        className="inline-flex min-h-7 items-center gap-1 rounded-[10px] px-2 text-[12px] font-bold text-[#885a5a] transition-colors hover:bg-[#fdf2f2]"
                                         aria-label={t('planner.deleteAria', { activity: shown.activity })}
                                         data-testid={`button-delete-task-${task.id}`}
                                       >
@@ -1174,7 +1174,7 @@ export default function StudyPlannerPage() {
             <p className="text-[12px] font-extrabold text-[#2e6c4d]">
               {t('planner.tipTitle')}
             </p>
-            <p className="mt-1.5 text-[11px] leading-[1.7] text-[#586871]">
+            <p className="mt-1.5 text-[12px] leading-[1.7] text-[#586871]">
               {t('planner.tipText')}
             </p>
           </div>
@@ -1182,7 +1182,7 @@ export default function StudyPlannerPage() {
 
         {planner.generatedAt && (
           <p
-            className="flex items-center justify-center gap-1.5 text-center text-[10px] text-[#596a72]"
+            className="flex items-center justify-center gap-1.5 text-center text-[12px] text-[#596a72]"
             data-testid="text-local-save-status"
           >
             <CheckCircle2 size={12} className="text-[#317352]" />

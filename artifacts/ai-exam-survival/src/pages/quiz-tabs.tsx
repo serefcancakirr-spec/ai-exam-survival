@@ -39,7 +39,7 @@ export function QuizTabs({ tabs, active, mistakes, onChange }: { tabs: QuizTab[]
               {t(LABEL[tab])}
               {tab === 'defter' && mistakes > 0 && (
                 <span
-                  className={`rounded-full px-2 py-px text-[11px] ${on ? 'bg-[#ffffff] text-[#1d4748]' : 'bg-[#fde9dc] text-[#8a3d12]'}`}
+                  className={`rounded-full px-2 py-px text-[12px] ${on ? 'bg-[#ffffff] text-[#1d4748]' : 'bg-[#fde9dc] text-[#8a3d12]'}`}
                   data-testid="quiz-tab-mistakes-count"
                 >
                   {mistakes}

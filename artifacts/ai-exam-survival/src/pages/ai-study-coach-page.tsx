@@ -126,7 +126,7 @@ function CoachFrame({ children }: { children: ReactNode }) {
                 {tx('A supportive place to get unstuck')}
               </p>
               <h1 className="font-display mt-2 text-[32px] font-extrabold leading-tight tracking-[-.015em] sm:text-[44px]">
-                {tx('AI Study Coach')}
+                {tx('Study Coach')}
               </h1>
               <p className="mt-3 max-w-[620px] text-[13px] leading-[1.75] text-[#4d5b61] sm:text-[15px]">
                 {tx('Tell the coach your grade, subject, topic and exam date. You get a short, practical study plan with strategies that fit how hard the topic feels.')}
@@ -136,10 +136,10 @@ function CoachFrame({ children }: { children: ReactNode }) {
         </section>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-semibold text-[#596a72]" data-testid="text-coach-status">
+          <p className="text-[12px] font-semibold text-[#596a72]" data-testid="text-coach-status">
             {tx('Rule-based study advice · no live AI · nothing leaves this device')}
           </p>
-          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">{tx('Saved on this device')}</span>
+          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">{tx('Saved on this device')}</span>
         </div>
 
         <div className="mt-4 space-y-5 sm:space-y-6">{children}</div>
@@ -147,10 +147,10 @@ function CoachFrame({ children }: { children: ReactNode }) {
 
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">{tx('AI Exam Survival · AI Study Coach')}<FooterAboutLink /></p>
+          <p className="text-[12px] text-[#596a72]">{tx('AI Exam Survival · Study Coach')}<FooterAboutLink /></p>
           <Link
             href="/"
-            className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]"
+            className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]"
             data-testid="link-footer-home"
           >
             <ArrowLeft size={13} /> {tx('Return to the homepage')}
@@ -303,7 +303,7 @@ export default function AiStudyCoachPage() {
         <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <Panel eyebrow={tx('Tell the coach')} title={tx('What are you studying?')} testId="panel-coach-form">
           {calendarExams.length > 0 && (
-            <label className="mb-4 block rounded-[12px] bg-[#f1fcfa] p-3 text-[11px] font-bold text-[#20605c]" htmlFor="coach-from-exam">
+            <label className="mb-4 block rounded-[12px] bg-[#f1fcfa] p-3 text-[12px] font-bold text-[#20605c]" htmlFor="coach-from-exam">
               {tx('Start from one of my exams')}
               <select
                 id="coach-from-exam"
@@ -334,7 +334,7 @@ export default function AiStudyCoachPage() {
               </div>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block text-[11px] font-bold text-[#20605c]" htmlFor="coach-grade">
+              <label className="block text-[12px] font-bold text-[#20605c]" htmlFor="coach-grade">
                 {tx('Grade')}
                 <select id="coach-grade" value={form.grade} onChange={(event) => setForm({ ...form, grade: event.currentTarget.value })} className={inputClassName} data-testid="select-coach-grade">
                   {COACH_GRADES.map((grade) => (
@@ -344,7 +344,7 @@ export default function AiStudyCoachPage() {
                   ))}
                 </select>
               </label>
-              <label className="block text-[11px] font-bold text-[#20605c]" htmlFor="coach-subject">
+              <label className="block text-[12px] font-bold text-[#20605c]" htmlFor="coach-subject">
                 {tx('Subject')}
                 <select id="coach-subject" value={form.subject} onChange={(event) => setForm({ ...form, subject: event.currentTarget.value })} className={inputClassName} data-testid="select-coach-subject">
                   {COACH_SUBJECTS.map((subject) => (
@@ -354,7 +354,7 @@ export default function AiStudyCoachPage() {
                   ))}
                 </select>
               </label>
-              <label className="block text-[11px] font-bold text-[#20605c] sm:col-span-2" htmlFor="coach-topic">
+              <label className="block text-[12px] font-bold text-[#20605c] sm:col-span-2" htmlFor="coach-topic">
                 {tx('Topic')} <span className="font-semibold text-[#596a72]">{tx('(optional)')}</span>
                 <input
                   id="coach-topic"
@@ -375,14 +375,14 @@ export default function AiStudyCoachPage() {
             </div>
 
             <fieldset className="mt-4">
-              <legend className="text-[11px] font-bold text-[#20605c]">{tx('How hard does it feel?')}</legend>
+              <legend className="text-[12px] font-bold text-[#20605c]">{tx('How hard does it feel?')}</legend>
               <div className="mt-2 grid grid-cols-3 gap-1 rounded-[12px] bg-[#eff7f6] p-1">
                 {COACH_DIFFICULTIES.map((difficulty) => {
                   const selected = form.difficulty === difficulty;
                   return (
                     <label
                       key={difficulty}
-                      className={`flex min-h-11 cursor-pointer items-center justify-center rounded-[16px] px-2 text-center text-[11px] font-extrabold transition-colors ${
+                      className={`flex min-h-11 cursor-pointer items-center justify-center rounded-[16px] px-2 text-center text-[12px] font-extrabold transition-colors ${
                         selected ? 'bg-[#ffffff] text-[#26726d]' : 'text-[#586871] hover:text-[#26726d]'
                       }`}
                     >
@@ -403,7 +403,7 @@ export default function AiStudyCoachPage() {
             </fieldset>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <label className="block text-[11px] font-bold text-[#20605c]" htmlFor="coach-problem">
+              <label className="block text-[12px] font-bold text-[#20605c]" htmlFor="coach-problem">
                 {tx('What gets in the way?')}
                 <select id="coach-problem" value={form.problem} onChange={(event) => setForm({ ...form, problem: event.currentTarget.value })} className={inputClassName} data-testid="select-coach-problem">
                   {COACH_PROBLEMS.map((problem) => (
@@ -413,7 +413,7 @@ export default function AiStudyCoachPage() {
                   ))}
                 </select>
               </label>
-              <label className="block text-[11px] font-bold text-[#20605c]" htmlFor="coach-date">
+              <label className="block text-[12px] font-bold text-[#20605c]" htmlFor="coach-date">
                 {tx('Exam date')} <span className="font-semibold text-[#596a72]">{tx('(optional)')}</span>
                 <input id="coach-date" type="date" min={today} value={form.examDate} onChange={(event) => setForm({ ...form, examDate: event.currentTarget.value })} className={inputClassName} data-testid="input-coach-date" />
               </label>
@@ -439,7 +439,7 @@ export default function AiStudyCoachPage() {
             testId="panel-plan"
             trailing={
               isExample ? (
-                <span className="rounded-full bg-[#fdf1e5] px-3 py-1.5 text-[10px] font-bold text-[#a05326]" data-testid="badge-example">
+                <span className="rounded-full bg-[#fdf1e5] px-3 py-1.5 text-[12px] font-bold text-[#a05326]" data-testid="badge-example">
                   {tx('Example · fill in the form for yours')}
                 </span>
               ) : undefined
@@ -447,7 +447,7 @@ export default function AiStudyCoachPage() {
           >
             <ul className="flex flex-wrap gap-1.5" data-testid="plan-summary">
               {plan.summary.map((item, index) => (
-                <li key={`${index}-${item}`} className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[10px] font-bold text-[#5a6b73]">
+                <li key={`${index}-${item}`} className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[12px] font-bold text-[#5a6b73]">
                   {index === 1 ? subjectLabel(item) : phrase(item)}
                 </li>
               ))}
@@ -455,19 +455,19 @@ export default function AiStudyCoachPage() {
 
             <dl className="mt-4 grid grid-cols-3 gap-2">
               <div className="rounded-[12px] border border-[#e7f3f0] px-3 py-2.5" data-testid="stat-days-left">
-                <dt className="text-[10px] font-bold text-[#596a72]">{tx('Days left')}</dt>
+                <dt className="text-[12px] font-bold text-[#596a72]">{tx('Days left')}</dt>
                 <dd className="font-display mt-1 text-[22px] font-extrabold tracking-[-.015em] text-[#1f4b4c] tabular-nums">{plan.daysLeft === null ? '—' : plan.daysLeft}</dd>
               </div>
               <div className="rounded-[12px] border border-[#e7f3f0] px-3 py-2.5" data-testid="stat-minutes">
-                <dt className="text-[10px] font-bold text-[#596a72]">{tx('Minutes a day')}</dt>
+                <dt className="text-[12px] font-bold text-[#596a72]">{tx('Minutes a day')}</dt>
                 <dd className="font-display mt-1 text-[22px] font-extrabold tracking-[-.015em] text-[#1f4b4c] tabular-nums">{plan.minutesPerDay}</dd>
               </div>
               <div className="rounded-[12px] border border-[#e7f3f0] px-3 py-2.5" data-testid="stat-sessions">
-                <dt className="text-[10px] font-bold text-[#596a72]">{tx('Sessions a day')}</dt>
+                <dt className="text-[12px] font-bold text-[#596a72]">{tx('Sessions a day')}</dt>
                 <dd className="font-display mt-1 text-[22px] font-extrabold tracking-[-.015em] text-[#1f4b4c] tabular-nums">{plan.sessionsPerDay}</dd>
               </div>
             </dl>
-            <p className="mt-2 text-[10px] leading-relaxed text-[#596a72]" data-testid="text-session-note">
+            <p className="mt-2 text-[12px] leading-relaxed text-[#596a72]" data-testid="text-session-note">
               {tx(
                 plan.sessionsPerDay === 1
                   ? '{minutes}-minute session with a 5-minute break in between.'
@@ -481,13 +481,13 @@ export default function AiStudyCoachPage() {
             <ol className="mt-2 space-y-2" data-testid="plan-actions">
               {plan.actions.map((action, index) => (
                 <li key={`${index}-${action.text}`} className="flex gap-3 rounded-[12px] border border-[#e7f3f0] p-3" data-testid="plan-action">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[16px] bg-[#e5f8f6] text-[10px] font-extrabold text-[#26726d]">{index + 1}</span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[16px] bg-[#e5f8f6] text-[12px] font-extrabold text-[#26726d]">{index + 1}</span>
                   <div className="min-w-0">
                     <p className="break-words text-[12px] leading-relaxed text-[#20605c]">{phrase(action.text)}</p>
                     {action.link && (
                       <Link
                         href={action.link.href}
-                        className="mt-1 inline-flex min-h-9 items-center gap-1 text-[11px] font-extrabold text-[#26726d] hover:text-[#20605c]"
+                        className="mt-1 inline-flex min-h-9 items-center gap-1 text-[12px] font-extrabold text-[#26726d] hover:text-[#20605c]"
                         data-testid="plan-action-link"
                       >
                         {tx(action.link.label)} <ArrowRight size={13} />
@@ -507,8 +507,8 @@ export default function AiStudyCoachPage() {
                     <Target size={17} />
                   </span>
                   <p className="mt-3 text-[13px] font-extrabold text-[#235355]">{phrase(strategy.title)}</p>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#5a6b73]">{phrase(strategy.how)}</p>
-                  <p className="mt-2 text-[10px] leading-relaxed text-[#596a72]">{tx('Why it works: {why}', { why: phrase(strategy.why) })}</p>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-[#5a6b73]">{phrase(strategy.how)}</p>
+                  <p className="mt-2 text-[12px] leading-relaxed text-[#596a72]">{tx('Why it works: {why}', { why: phrase(strategy.why) })}</p>
                 </li>
               ))}
             </ul>
@@ -528,7 +528,7 @@ export default function AiStudyCoachPage() {
           </div>
 
           <Panel eyebrow={tx('Optional')} title={tx('Practise with a school-approved AI tool')} testId="panel-prompt">
-            <p className="text-[11px] leading-relaxed text-[#596a72]">
+            <p className="text-[12px] leading-relaxed text-[#596a72]">
               {tx('If your school allows an AI tool, copy this question into it. Only use tools your school approves, and never share personal information.')}
             </p>
             <label htmlFor="coach-prompt" className="sr-only">
@@ -545,12 +545,12 @@ export default function AiStudyCoachPage() {
             />
             <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
               {copyState === 'copied' && (
-                <span className="text-[11px] font-bold text-[#286d4b]" role="status" data-testid="copy-status">
+                <span className="text-[12px] font-bold text-[#286d4b]" role="status" data-testid="copy-status">
                   {tx('Copied')}
                 </span>
               )}
               {copyState === 'manual' && (
-                <span className="text-[11px] font-bold text-[#824420]" role="status" data-testid="copy-status">
+                <span className="text-[12px] font-bold text-[#824420]" role="status" data-testid="copy-status">
                   {tx('Text selected. Press and hold to copy it.')}
                 </span>
               )}

@@ -158,7 +158,7 @@ export function MentiChat({ startOpen = false }: { startOpen?: boolean } = {}) {
               <h2 id="menti-chat-title" ref={titleRef} tabIndex={-1} className="font-display text-[16px] font-extrabold tracking-[-.015em] outline-none">
                 {ui.title}
               </h2>
-              <p className="truncate text-[10px] text-[#9cded9]">{ui.subtitle}</p>
+              <p className="truncate text-[12px] text-[#9cded9]">{ui.subtitle}</p>
             </div>
             <button
               type="button"
@@ -194,7 +194,7 @@ export function MentiChat({ startOpen = false }: { startOpen?: boolean } = {}) {
                       key={intent}
                       type="button"
                       onClick={() => ask(intent, chipLabel(intent, lang))}
-                      className="min-h-9 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[11px] font-bold text-[#26726d] transition-colors hover:bg-[#ebfaf8]"
+                      className="min-h-9 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[12px] font-bold text-[#26726d] transition-colors hover:bg-[#ebfaf8]"
                       data-testid={`menti-chip-${intent}`}
                     >
                       {chipLabel(intent, lang)}
@@ -267,7 +267,7 @@ function MentiMessage({
                 key={link.href + (link.section ?? '')}
                 type="button"
                 onClick={() => onFollow(link)}
-                className="min-h-9 rounded-[10px] bg-[#1d4748] px-3 text-[11px] font-bold text-white hover:bg-[#225354]"
+                className="min-h-9 rounded-[10px] bg-[#1d4748] px-3 text-[12px] font-bold text-white hover:bg-[#225354]"
                 data-testid="menti-chat-link"
                 data-href={link.href}
               >

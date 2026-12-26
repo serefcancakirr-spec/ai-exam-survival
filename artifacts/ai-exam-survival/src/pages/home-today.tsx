@@ -113,12 +113,12 @@ export function HomeToday() {
             {streak.week.map((day, i) => (
               <li key={day.date} className="flex flex-col items-center gap-1">
                 <span
-                  className={`grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold ${day.active ? 'bg-[#2b807a] text-white' : 'border border-[#cfe2de] bg-[#f6fbfa] text-[#5f7077]'} ${i === 6 ? 'ring-2 ring-[#ae5c2c]/60 ring-offset-1' : ''}`}
+                  className={`grid h-7 w-7 place-items-center rounded-full text-[12px] font-bold ${day.active ? 'bg-[#2b807a] text-white' : 'border border-[#cfe2de] bg-[#f6fbfa] text-[#5f7077]'} ${i === 6 ? 'ring-2 ring-[#ae5c2c]/60 ring-offset-1' : ''}`}
                   data-active={day.active ? 'true' : 'false'}
                 >
                   {day.active ? '✓' : ''}
                 </span>
-                <span className="text-[11px] font-semibold text-[#5a6b73]">{weekday(day.date)}</span>
+                <span className="text-[12px] font-semibold text-[#5a6b73]">{weekday(day.date)}</span>
               </li>
             ))}
           </ol>

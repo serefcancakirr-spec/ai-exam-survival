@@ -173,7 +173,7 @@ export function BackupPanel() {
           </button>
         </div>
       )}
-      <p className="mt-4 text-[11px] leading-relaxed text-[#596a72]">{t('backup.note')}</p>
+      <p className="mt-4 text-[12px] leading-relaxed text-[#596a72]">{t('backup.note')}</p>
     </div>
   );
 }

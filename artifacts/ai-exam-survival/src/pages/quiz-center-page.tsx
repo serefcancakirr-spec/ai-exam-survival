@@ -328,14 +328,14 @@ function QuizSetupCard({
       eyebrow={t('quiz.setupEyebrow')}
       title={t('quiz.setupTitle')}
       trailing={
-        <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">
+        <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">
           {t('quiz.curated')}
         </span>
       }
     >
       {notice && <NoticeBanner notice={notice} />}
       <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
-        <label className="block text-[11px] font-bold text-[#4d5c63]" htmlFor="quiz-grade">
+        <label className="block text-[12px] font-bold text-[#4d5c63]" htmlFor="quiz-grade">
           {t('quiz.gradeLevel')}
           <select
             id="quiz-grade"
@@ -359,7 +359,7 @@ function QuizSetupCard({
         </label>
 
         <label
-          className="block text-[11px] font-bold text-[#4d5c63]"
+          className="block text-[12px] font-bold text-[#4d5c63]"
           htmlFor="quiz-subject"
         >
           {t('quiz.subject')}
@@ -384,7 +384,7 @@ function QuizSetupCard({
           </select>
         </label>
 
-        <label className="block text-[11px] font-bold text-[#4d5c63]" htmlFor="quiz-topic">
+        <label className="block text-[12px] font-bold text-[#4d5c63]" htmlFor="quiz-topic">
           {t('quiz.topic')}
           <select
             id="quiz-topic"
@@ -403,7 +403,7 @@ function QuizSetupCard({
         </label>
 
         <label
-          className="block text-[11px] font-bold text-[#4d5c63]"
+          className="block text-[12px] font-bold text-[#4d5c63]"
           htmlFor="quiz-difficulty"
         >
           {t('quiz.difficultyTarget')}
@@ -429,7 +429,7 @@ function QuizSetupCard({
 
       {setup.subject === 'English' && (
         <fieldset className="mt-5" data-testid="quiz-level-picker">
-          <legend className="text-[11px] font-bold text-[#4d5c63]">{t('quiz.level')}</legend>
+          <legend className="text-[12px] font-bold text-[#4d5c63]">{t('quiz.level')}</legend>
           <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {getQuizLevels(setup.grade).map((option) => {
               const selected = setup.level === option;
@@ -451,7 +451,7 @@ function QuizSetupCard({
               );
             })}
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-[#586871]" data-testid="quiz-level-note">
+          <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="quiz-level-note">
             {t('quiz.levelSuggested', { grade: setup.grade, level: SUGGESTED_LEVEL[setup.grade] })}{' '}
             {t('quiz.levelNote')}
           </p>
@@ -459,7 +459,7 @@ function QuizSetupCard({
       )}
 
       <fieldset className="mt-5">
-        <legend className="text-[11px] font-bold text-[#4d5c63]">
+        <legend className="text-[12px] font-bold text-[#4d5c63]">
           {t('quiz.numberOfQuestions')}
         </legend>
         <div className="mt-2 grid grid-cols-3 gap-2">
@@ -498,14 +498,14 @@ function QuizSetupCard({
             );
           })}
         </div>
-        <p className="mt-2 text-[10px] leading-relaxed text-[#586871]">
+        <p className="mt-2 text-[12px] leading-relaxed text-[#586871]">
           {t('quiz.poolInfo', { count: questionPool.length })}
         </p>
       </fieldset>
 
       {usesMeb(setup.grade, setup.subject) && (
         <p
-          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#2f6e4f]"
+          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[12px] leading-relaxed text-[#2f6e4f]"
           data-testid="quiz-meb-note"
         >
           {t('quiz.mebNote', { grade: setup.grade })}
@@ -513,7 +513,7 @@ function QuizSetupCard({
       )}
       {usesYks(setup.grade, setup.subject) && (
         <p
-          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#2f6e4f]"
+          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[12px] leading-relaxed text-[#2f6e4f]"
           data-testid="quiz-yks-note"
         >
           {t('quiz.yksNote')}
@@ -521,14 +521,14 @@ function QuizSetupCard({
       )}
       {usesLgs(setup.grade) && (
         <p
-          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#2f6e4f]"
+          className="mt-5 rounded-[12px] border border-[#d6ede2] bg-[#f2f9f7] px-4 py-3 text-[12px] leading-relaxed text-[#2f6e4f]"
           data-testid="quiz-lgs-note"
         >
           {t('quiz.lgsNote')}
         </p>
       )}
 
-      <div className="mt-5 rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[11px] leading-relaxed text-[#586871]">
+      <div className="mt-5 rounded-[12px] bg-[#f2f9f7] px-4 py-3 text-[12px] leading-relaxed text-[#586871]">
         <span className="font-bold text-[#4d5c63]">{t('quiz.previewLabel')}</span>{' '}
         {t('quiz.previewText', {
           grade: setup.grade,
@@ -540,7 +540,7 @@ function QuizSetupCard({
       </div>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[430px] text-[10px] leading-relaxed text-[#58676f]">
+        <p className="max-w-[430px] text-[12px] leading-relaxed text-[#58676f]">
           {t('quiz.sampleNote')}
         </p>
         <button
@@ -594,7 +594,7 @@ function QuizQuestionCard({
       title={t('quiz.questionTitle', { number: index + 1 })}
       trailing={
         <span
-          className={`rounded-full px-3 py-1.5 text-[10px] font-bold ${
+          className={`rounded-full px-3 py-1.5 text-[12px] font-bold ${
             question.difficulty === 'easy'
               ? 'bg-[#e9f6f0] text-[#236e49]'
               : question.difficulty === 'hard'
@@ -607,7 +607,7 @@ function QuizQuestionCard({
       }
     >
       {notice && <div className="mb-4"><NoticeBanner notice={notice} /></div>}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#586871]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-bold text-[#586871]">
         <span>
           {t('quiz.questionOf', { number: index + 1, total })}
         </span>
@@ -656,7 +656,7 @@ function QuizQuestionCard({
               data-testid={`button-quiz-answer-${option.id}`}
             >
               <span
-                className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${
+                className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-extrabold ${
                   isSelected
                     ? 'bg-[#2b807a] text-white'
                     : 'bg-[#eff7f6] text-[#58676f]'
@@ -672,7 +672,7 @@ function QuizQuestionCard({
 
       <p
         aria-live="polite"
-        className="mt-3 min-h-5 text-[10px] font-semibold text-[#586871]"
+        className="mt-3 min-h-5 text-[12px] font-semibold text-[#586871]"
       >
         {selectedOptionId
           ? t('quiz.answerSelected')
@@ -684,7 +684,7 @@ function QuizQuestionCard({
           type="button"
           onClick={onPrevious}
           disabled={index === 0}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border border-[#dbece9] px-4 text-[11px] font-bold text-[#586871] transition-colors hover:border-[#a6e1de] hover:text-[#26726d] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border border-[#dbece9] px-4 text-[12px] font-bold text-[#586871] transition-colors hover:border-[#a6e1de] hover:text-[#26726d] disabled:cursor-not-allowed disabled:opacity-40"
           data-testid="button-quiz-previous"
         >
           <ChevronLeft size={15} /> {t('quiz.previous')}
@@ -702,7 +702,7 @@ function QuizQuestionCard({
           <button
             type="button"
             onClick={onNext}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] bg-[#2b807a] px-4 text-[11px] font-bold text-white transition-colors hover:bg-[#297a75]"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] bg-[#2b807a] px-4 text-[12px] font-bold text-white transition-colors hover:bg-[#297a75]"
             data-testid="button-quiz-next"
           >
             {t('quiz.next')} <ChevronRight size={15} />
@@ -721,21 +721,21 @@ function OutcomeTag({ question }: { question: QuizQuestion }) {
   const source = yksSource(question);
   if (source) {
     return (
-      <p className="mt-2 text-[11px] font-bold text-[#26716c]" data-testid="quiz-yks-source">
+      <p className="mt-2 text-[12px] font-bold text-[#26716c]" data-testid="quiz-yks-source">
         {t('quiz.yksSource', { source })}
       </p>
     );
   }
   if (english) {
     return (
-      <p className="mt-2 text-[11px] font-bold text-[#26716c]" data-testid="quiz-english-focus">
+      <p className="mt-2 text-[12px] font-bold text-[#26716c]" data-testid="quiz-english-focus">
         {t('quiz.englishFocus', { level: english.level, focus: english.focus })}
       </p>
     );
   }
   if (!code) return null;
   return (
-    <p className="mt-2 text-[10px] font-bold text-[#2f6e4f]" data-testid="quiz-meb-outcome">
+    <p className="mt-2 text-[12px] font-bold text-[#2f6e4f]" data-testid="quiz-meb-outcome">
       {t('quiz.mebOutcome', { code })}
     </p>
   );
@@ -759,7 +759,7 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
                 {t('quiz.reviewQuestion', { number: index + 1, topic: topicName(question.topic, lang) })}
               </p>
               <span
-                className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
+                className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${
                   isCorrect
                     ? 'bg-[#e9f6f0] text-[#236e49]'
                     : 'bg-[#fdf3e8] text-[#9d5227]'
@@ -783,7 +783,7 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
                 return (
                   <div
                     key={option.id}
-                    className={`rounded-[16px] border px-3 py-2.5 text-[10px] leading-relaxed ${
+                    className={`rounded-[16px] border px-3 py-2.5 text-[12px] leading-relaxed ${
                       isAnswer
                         ? 'border-[#b6e0cb] bg-[#f1f8f6] font-semibold text-[#236e49]'
                         : isChosenWrong
@@ -803,7 +803,7 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
                 );
               })}
             </div>
-            <p className="mt-3 text-[10px] leading-relaxed text-[#586871]">
+            <p className="mt-3 text-[12px] leading-relaxed text-[#586871]">
               <span className="font-bold text-[#4d5c63]">{t('quiz.yourAnswer')}</span>{' '}
               {selectedOptionId ? (
                 <span data-content="quiz">{`${selectedOptionId}. ${getOptionText(question, selectedOptionId)}`}</span>
@@ -811,14 +811,14 @@ function ReviewList({ items }: { items: QuizAnswerReview[] }) {
                 t('quiz.noAnswer')
               )}
             </p>
-            <p className="mt-1 text-[10px] leading-relaxed text-[#586871]">
+            <p className="mt-1 text-[12px] leading-relaxed text-[#586871]">
               <span className="font-bold text-[#4d5c63]">{t('quiz.correctAnswer')}</span>{' '}
               <span data-content="quiz">
                 {question.correctOptionId}.{' '}
                 {getOptionText(question, question.correctOptionId)}
               </span>
             </p>
-            <p className="mt-2 rounded-[16px] bg-[#f2f9f7] px-3 py-2.5 text-[10px] leading-relaxed text-[#586871]">
+            <p className="mt-2 rounded-[16px] bg-[#f2f9f7] px-3 py-2.5 text-[12px] leading-relaxed text-[#586871]">
               <span className="font-bold text-[#4d5c63]">{t('quiz.explanation')}</span>{' '}
               <span data-content="quiz">{question.explanation}</span>
             </p>
@@ -850,7 +850,7 @@ function QuizResults({
         eyebrow={t('quiz.subjectGrade', { subject: subjectLabel(attempt.subject), grade: attempt.grade })}
         title={t('quiz.resultsTitle')}
         trailing={
-          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">
+          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">
             {t('quiz.sampleQuiz')}
           </span>
         }
@@ -907,7 +907,7 @@ function QuizResults({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[#c6eae6] px-4 text-[11px] font-bold text-[#26726d] transition-colors hover:bg-[#f0fbfa]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[#c6eae6] px-4 text-[12px] font-bold text-[#26726d] transition-colors hover:bg-[#f0fbfa]"
               data-testid="button-retry-quiz"
             >
               <RotateCcw size={14} /> {t('quiz.retry')}
@@ -915,7 +915,7 @@ function QuizResults({
             <button
               type="button"
               onClick={onNewQuiz}
-              className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[#2b807a] px-4 text-[11px] font-bold text-white transition-colors hover:bg-[#297a75]"
+              className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[#2b807a] px-4 text-[12px] font-bold text-white transition-colors hover:bg-[#297a75]"
               data-testid="button-new-quiz"
             >
               {t('quiz.newQuiz')} <ArrowRight size={14} />
@@ -928,7 +928,7 @@ function QuizResults({
         eyebrow={t('quiz.reviewEyebrow')}
         title={t('quiz.reviewTitle')}
         trailing={
-          <span className="text-[10px] font-semibold text-[#58676f]">
+          <span className="text-[12px] font-semibold text-[#58676f]">
             {t('quiz.explanations', { count: attempt.questionCount })}
           </span>
         }
@@ -961,14 +961,14 @@ function QuizHistory({
       eyebrow={t('quiz.historyEyebrow')}
       title={t('quiz.historyTitle')}
       trailing={
-        <span className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[10px] font-bold text-[#586871]">
+        <span className="rounded-full bg-[#f1f8f6] px-3 py-1.5 text-[12px] font-bold text-[#586871]">
           {t('quiz.saved', { count: attempts.length })}
         </span>
       }
     >
       <div className="mb-4 grid grid-cols-2 gap-3">
         <div className="rounded-[12px] bg-[#f2f9f7] p-3.5">
-          <p className="text-[11px] font-bold text-[#586871]">
+          <p className="text-[12px] font-bold text-[#586871]">
             {t('quiz.completedQuizzes')}
           </p>
           <p className="font-display mt-1 text-[21px] font-extrabold text-[#1f4b4c]">
@@ -976,7 +976,7 @@ function QuizHistory({
           </p>
         </div>
         <div className="rounded-[12px] bg-[#f2f9f7] p-3.5">
-          <p className="text-[11px] font-bold text-[#586871]">
+          <p className="text-[12px] font-bold text-[#586871]">
             {t('quiz.averageScore')}
           </p>
           <p className="font-display mt-1 text-[21px] font-extrabold text-[#1f4b4c]">
@@ -993,7 +993,7 @@ function QuizHistory({
           <p className="mt-3 text-[12px] font-bold text-[#4d5c63]">
             {t('quiz.historyEmptyTitle')}
           </p>
-          <p className="mt-1 text-[10px] leading-relaxed text-[#58676f]">
+          <p className="mt-1 text-[12px] leading-relaxed text-[#58676f]">
             {t('quiz.historyEmptyText')}
           </p>
         </div>
@@ -1012,7 +1012,7 @@ function QuizHistory({
                     <p className="text-[12px] font-bold text-[#235355]">
                       {t('quiz.subjectGrade', { subject: subjectLabel(attempt.subject), grade: attempt.grade })}
                     </p>
-                    <p className="mt-1 text-[10px] text-[#586871]">
+                    <p className="mt-1 text-[12px] text-[#586871]">
                       {attempt.topic === ALL_QUIZ_TOPICS
                         ? t('quiz.allTopics')
                         : topicName(attempt.topic, lang)}{' '}
@@ -1023,7 +1023,7 @@ function QuizHistory({
                     <p className="text-[14px] font-extrabold text-[#26726d]">
                       {attempt.percentage}%
                     </p>
-                    <p className="text-[9px] font-semibold text-[#586871]">
+                    <p className="text-[12px] font-semibold text-[#586871]">
                       {t('quiz.correctCount', { score: attempt.score, total: attempt.questionCount })}
                     </p>
                   </div>
@@ -1032,7 +1032,7 @@ function QuizHistory({
                   type="button"
                   aria-expanded={isExpanded}
                   onClick={() => onToggle(attempt.id)}
-                  className="mt-3 inline-flex min-h-8 items-center gap-1.5 rounded-[10px] bg-[#f0fbfa] px-3 text-[10px] font-bold text-[#26726d] hover:bg-[#e5f8f6]"
+                  className="mt-3 inline-flex min-h-8 items-center gap-1.5 rounded-[10px] bg-[#f0fbfa] px-3 text-[12px] font-bold text-[#26726d] hover:bg-[#e5f8f6]"
                   data-testid={`button-review-attempt-${attempt.id}`}
                 >
                   {isExpanded ? t('quiz.hideReview') : t('quiz.reviewAnswers')}
@@ -1089,20 +1089,20 @@ function QuizInfoSidebar({
         </div>
         <div className="mt-5 grid grid-cols-2 gap-2.5">
           <div className="rounded-[12px] bg-white/[.08] p-3">
-            <p className="text-[9px] font-bold text-[#9cded9]">{t('quiz.attempts')}</p>
+            <p className="text-[12px] font-bold text-[#9cded9]">{t('quiz.attempts')}</p>
             <p className="font-display mt-1 text-[21px] font-extrabold">
               {attempts.length}
             </p>
           </div>
           <div className="rounded-[12px] bg-white/[.08] p-3">
-            <p className="text-[9px] font-bold text-[#9cded9]">{t('quiz.average')}</p>
+            <p className="text-[12px] font-bold text-[#9cded9]">{t('quiz.average')}</p>
             <p className="font-display mt-1 text-[21px] font-extrabold">
               {average === null ? '—' : `${average}%`}
             </p>
           </div>
         </div>
         {activeQuestionCount > 0 && (
-          <p className="mt-3 text-[10px] leading-relaxed text-[#9cded9]">
+          <p className="mt-3 text-[12px] leading-relaxed text-[#9cded9]">
             {t('quiz.currentSet', { count: activeQuestionCount })}
           </p>
         )}
@@ -1115,7 +1115,7 @@ function QuizInfoSidebar({
         <h2 className="font-display mt-4 text-[16px] font-extrabold tracking-[-.015em] text-[#1f4b4c]">
           {t('quiz.tipsTitle')}
         </h2>
-        <ul className="mt-3 space-y-3 text-[10px] leading-relaxed text-[#586871]">
+        <ul className="mt-3 space-y-3 text-[12px] leading-relaxed text-[#586871]">
           <li className="flex gap-2">
             <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2a7e79]" />
             {t('quiz.tip1')}
@@ -1131,7 +1131,7 @@ function QuizInfoSidebar({
         </ul>
       </section>
 
-      <div className="rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-4 py-4 text-[10px] leading-relaxed text-[#586871] shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
+      <div className="rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-4 py-4 text-[12px] leading-relaxed text-[#586871] shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
         <Sparkles size={15} className="mb-2 text-[#26726d]" />
         {t('quiz.sidebarNote')}
       </div>
@@ -1469,10 +1469,10 @@ export default function FunctionalQuizCenterPage() {
         </section>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-semibold text-[#596a72]">
+          <p className="text-[12px] font-semibold text-[#596a72]">
             {t('quiz.curatedNote')}
           </p>
-          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">
+          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">
             {t('quiz.noLiveAi')}
           </span>
         </div>
@@ -1582,12 +1582,12 @@ export default function FunctionalQuizCenterPage() {
 
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">
+          <p className="text-[12px] text-[#596a72]">
             {t('quiz.footer')}<FooterAboutLink />
           </p>
           <Link
             href="/"
-            className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]"
+            className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]"
             data-testid="link-footer-home"
           >
             <ArrowLeft size={13} /> {t('common.returnHome')}

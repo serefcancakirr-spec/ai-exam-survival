@@ -62,7 +62,7 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
       for (const unit of UNITS[subject]) {
         await page.selectOption('#quiz-topic', unit);
         const text = await poolText(page);
-        assert(text.includes('10 farklı örnek soru'), `${unit}: ${text.slice(-200)}`);
+        assert(text.includes('10 farklı soru'), `${unit}: ${text.slice(-200)}`);
         assert(await tid(page, 'radio-quiz-count-10').isEnabled(), `${unit}: 10 disabled`);
         assert(await tid(page, 'radio-quiz-count-20').isDisabled(), `${unit}: 20 enabled`);
       }

@@ -143,7 +143,7 @@ export const GUIDE_TEXTS: Record<'tr' | 'en', GuideTexts> = {
       coach: {
         title: 'Çalışma Koçu ve Menti',
         lines: [
-          'Yapay Zekâ Çalışma Koçu’na dersini, konunu ve sınav tarihini söyle; sana kısa bir çalışma planı hazırlasın.',
+          'Çalışma Koçu’na dersini, konunu ve sınav tarihini söyle; sana kısa bir çalışma planı hazırlasın.',
           'Sağ alttaki düğmeye dokunarak benimle de konuşabilirsin. Canlı bir yapay zekâ değilim; önceden hazırlanmış kurallarla çalışırım.',
         ],
       },
@@ -205,7 +205,7 @@ export const GUIDE_TEXTS: Record<'tr' | 'en', GuideTexts> = {
       coach: {
         title: 'Study Coach and Menti',
         lines: [
-          'Tell the AI Study Coach your subject, topic and exam date, and it prepares a short study plan for you.',
+          'Tell the Study Coach your subject, topic and exam date, and it prepares a short study plan for you.',
           'You can also talk to me with the button at the bottom right. I am not a live AI; I work with rules prepared in advance.',
         ],
       },

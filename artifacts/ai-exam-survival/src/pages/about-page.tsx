@@ -106,7 +106,7 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[11px] font-semibold text-[#596a72]">{t('about.updated')}</p>
+            <p className="mt-4 text-[12px] font-semibold text-[#596a72]">{t('about.updated')}</p>
           </Panel>
         </div>
 
@@ -180,15 +180,15 @@ export default function AboutPage() {
             >
               <Mail size={15} className="shrink-0" /> {CONTACT_EMAIL}
             </a>
-            <p className="mt-3 text-[11px] leading-relaxed text-[#596a72]">{t('about.contactNote')}</p>
+            <p className="mt-3 text-[12px] leading-relaxed text-[#596a72]">{t('about.contactNote')}</p>
           </Panel>
         </div>
       </main>
 
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">{t('about.footer')}</p>
-          <Link href="/" className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-home">
+          <p className="text-[12px] text-[#596a72]">{t('about.footer')}</p>
+          <Link href="/" className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-home">
             <ArrowLeft size={13} /> {t('common.returnHome')}
           </Link>
         </div>

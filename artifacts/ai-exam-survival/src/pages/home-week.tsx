@@ -36,16 +36,16 @@ export function HomeWeekCard() {
           <div className="grid h-10 w-10 place-items-center rounded-[12px] bg-[#e0f7f4] text-[#26726d]"><NotebookPen size={19} /></div>
           <div>
             <p className="text-[13px] font-extrabold tracking-[-.02em]">{t('home.cardWeek')}</p>
-            <p className="mt-0.5 text-[11px] font-medium text-[#596a72]">{t('home.cardWeekSub')}</p>
+            <p className="mt-0.5 text-[12px] font-medium text-[#596a72]">{t('home.cardWeekSub')}</p>
           </div>
         </div>
-        <span className="rounded-full bg-[#eff7f5] px-2.5 py-1.5 text-[11px] font-bold text-[#26716c]" data-testid="home-week-date">{dateChip}</span>
+        <span className="rounded-full bg-[#eff7f5] px-2.5 py-1.5 text-[12px] font-bold text-[#26716c]" data-testid="home-week-date">{dateChip}</span>
       </div>
 
       <div className="grid grid-cols-[1fr_1.1fr] gap-3 pt-4">
         <div className="min-w-0 rounded-[16px] bg-[#eff7f5] p-3 sm:p-4">
-          <div className="flex items-center justify-between text-[10px] font-bold text-[#596a72]"><span>{t('home.cardThisWeek')}</span><CalendarDays size={14} /></div>
-          <ol className="mt-3 grid grid-cols-7 text-center text-[9px] font-semibold text-[#586871]" data-testid="home-week-days">
+          <div className="flex items-center justify-between text-[12px] font-bold text-[#596a72]"><span>{t('home.cardThisWeek')}</span><CalendarDays size={14} /></div>
+          <ol className="mt-3 grid grid-cols-7 text-center text-[12px] font-semibold text-[#586871]" data-testid="home-week-days">
             {week.thisWeek.map((day, i) => (
               <li
                 key={day.date}
@@ -56,7 +56,7 @@ export function HomeWeekCard() {
                 aria-label={t('home.week.dayActive', { day: names[i], count: day.total })}
               >
                 <span className="py-0.5">{short[i]}</span>
-                <span className={`grid h-6 w-6 place-items-center rounded-full text-[10px] sm:h-7 sm:w-7 ${day.isToday ? 'bg-[#2b807a] text-white' : 'text-[#516068]'}`}>
+                <span className={`grid h-6 w-6 place-items-center rounded-full text-[12px] sm:h-7 sm:w-7 ${day.isToday ? 'bg-[#2b807a] text-white' : 'text-[#516068]'}`}>
                   {Number(day.date.slice(8))}
                 </span>
                 <span className={`h-[5px] w-[5px] rounded-full ${day.total > 0 ? 'bg-[#318058]' : 'bg-transparent'}`} />
@@ -64,11 +64,11 @@ export function HomeWeekCard() {
             ))}
           </ol>
           <div className="mt-3 border-t border-[#d5e9e5] pt-3" data-testid="home-week-next">
-            <p className="text-[11px] font-bold text-[#586871]">{t('home.cardNextUp')}</p>
+            <p className="text-[12px] font-bold text-[#586871]">{t('home.cardNextUp')}</p>
             {week.nextSession && (
               <div className="mt-2 flex items-start gap-2" data-testid="home-week-session">
                 <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#318058]" />
-                <span className="min-w-0 text-[11px] font-bold leading-snug">
+                <span className="min-w-0 text-[12px] font-bold leading-snug">
                   {t('home.week.session', { subject: subject(week.nextSession.subject), minutes: week.nextSession.duration })}
                   <span className="block font-medium text-[#586871]">
                     {when(week.nextSession.days, week.nextSession.date)}{week.nextSession.startTime ? ` · ${week.nextSession.startTime}` : ''}
@@ -79,7 +79,7 @@ export function HomeWeekCard() {
             {week.nextExam && (
               <div className="mt-2 flex items-start gap-2" data-testid="home-week-exam">
                 <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#a35325]" />
-                <span className="min-w-0 text-[11px] font-bold leading-snug">
+                <span className="min-w-0 text-[12px] font-bold leading-snug">
                   {week.nextExam.exam.title || subject(week.nextExam.exam.subject)}
                   <span className="block font-medium text-[#586871]">{examLeft(week.nextExam.days)}</span>
                 </span>
@@ -87,8 +87,8 @@ export function HomeWeekCard() {
             )}
             {!week.nextSession && (
               <div className="mt-2">
-                <p className="text-[11px] leading-snug text-[#586871]">{t(week.hasPlan ? 'home.week.planDone' : 'home.week.noPlan')}</p>
-                <Link href="/study-planner" className="mt-1 inline-flex min-h-8 items-center gap-1 text-[11px] font-bold text-[#26726d] underline underline-offset-2" data-testid="home-week-make-plan">
+                <p className="text-[12px] leading-snug text-[#586871]">{t(week.hasPlan ? 'home.week.planDone' : 'home.week.noPlan')}</p>
+                <Link href="/study-planner" className="mt-1 inline-flex min-h-8 items-center gap-1 text-[12px] font-bold text-[#26726d] underline underline-offset-2" data-testid="home-week-make-plan">
                   {t('home.week.makePlan')} <ArrowRight size={12} />
                 </Link>
               </div>
@@ -98,7 +98,7 @@ export function HomeWeekCard() {
 
         <div className="min-w-0 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] p-3 sm:p-4 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-[#596a72]">{t('home.week.last7')}</span>
+            <span className="text-[12px] font-bold text-[#596a72]">{t('home.week.last7')}</span>
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#eafaf8] text-[#26726d]"><BarChart3 size={13} /></span>
           </div>
           {week.hasActivity ? (
@@ -111,7 +111,7 @@ export function HomeWeekCard() {
                     data-total={day.total}
                     aria-label={t('home.week.dayActive', { day: names[dayIndex(day.date)], count: day.total })}
                   >
-                    <span className="text-[9px] font-bold text-[#516068]">{day.total > 0 ? day.total : ''}</span>
+                    <span className="text-[12px] font-bold text-[#516068]">{day.total > 0 ? day.total : ''}</span>
                     <span
                       className={`w-full rounded-t-[5px] ${day.total === 0 ? 'bg-[#dee8e5]' : i === 6 ? 'bg-[#297f7a]' : 'bg-[#7fcfc6]'}`}
                       style={{ height: day.total === 0 ? 3 : Math.max(6, Math.round((day.total / max) * 56)) }}
@@ -119,19 +119,19 @@ export function HomeWeekCard() {
                   </li>
                 ))}
               </ol>
-              <div className="mt-1 flex gap-1.5 text-[9px] text-[#586871]" aria-hidden="true">
+              <div className="mt-1 flex gap-1.5 text-[12px] text-[#586871]" aria-hidden="true">
                 {week.last7.map((day) => <span key={day.date} className="flex-1 text-center">{short[dayIndex(day.date)]}</span>)}
               </div>
               {week.events7 > 0 ? (
-                <p className="mt-2 text-[11px] font-semibold leading-snug text-[#1f4b4c]" data-testid="home-week-summary">
+                <p className="mt-2 text-[12px] font-semibold leading-snug text-[#1f4b4c]" data-testid="home-week-summary">
                   {t(week.events7 === 1 ? 'home.week.summaryOne' : 'home.week.summary', { days: week.activeDays7, count: week.events7 })}
                 </p>
               ) : (
-                <p className="mt-2 text-[11px] font-semibold leading-snug text-[#1f4b4c]" data-testid="home-week-summary">{t('home.week.none7')}</p>
+                <p className="mt-2 text-[12px] font-semibold leading-snug text-[#1f4b4c]" data-testid="home-week-summary">{t('home.week.none7')}</p>
               )}
-              <p className="mt-0.5 text-[10px] leading-snug text-[#586871]">{t('home.week.counts')}</p>
+              <p className="mt-0.5 text-[12px] leading-snug text-[#586871]">{t('home.week.counts')}</p>
               {week.plan && (
-                <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-[#f0fbfa] px-2.5 py-2 text-[10px] font-bold text-[#26716c]" data-testid="home-week-plan">
+                <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-[#f0fbfa] px-2.5 py-2 text-[12px] font-bold text-[#26716c]" data-testid="home-week-plan">
                   <CheckCircle2 size={12} className="shrink-0" /> {t('home.week.plan', { done: week.plan.done, planned: week.plan.planned })}
                 </div>
               )}
@@ -139,7 +139,7 @@ export function HomeWeekCard() {
           ) : (
             <div data-testid="home-week-empty">
               <p className="mt-3 text-[12px] font-bold leading-snug text-[#1f4b4c]">{t('home.week.emptyTitle')}</p>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-[#586871]">{t('home.week.emptyText')}</p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#586871]">{t('home.week.emptyText')}</p>
               <Link href="/quiz-center" className="mt-3 inline-flex min-h-10 items-center gap-1 rounded-[10px] bg-[#2b807a] px-3 text-[12px] font-bold text-white hover:bg-[#256f6a]" data-testid="home-week-solve">
                 {t('home.week.solve')} <ArrowRight size={13} />
               </Link>
@@ -150,7 +150,7 @@ export function HomeWeekCard() {
 
       <Link href="/progress-tracker" className="mt-3 flex items-center gap-3 rounded-[16px] bg-[#235556] px-4 py-3 text-white hover:bg-[#1f4b4c]" data-testid="home-week-progress">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[16px] bg-white/10 text-[#dfa37f]"><Sparkles size={16} /></span>
-        <p className="min-w-0 text-[11px] font-medium leading-relaxed text-white/80">
+        <p className="min-w-0 text-[12px] font-medium leading-relaxed text-white/80">
           <span className="block text-[12px] font-bold text-white">{t('home.week.toProgress')}</span>
           {t('home.week.toProgressSub')}
         </p>

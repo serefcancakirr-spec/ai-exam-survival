@@ -106,11 +106,6 @@ function Home() {
                 <InstallAppButton variant="hero" testId="button-install-app" />
               </div>
               <div className="mt-10 flex items-center gap-3 text-[12px] font-medium text-[#79d2cc]">
-                <div className="flex -space-x-2">
-                  {['M', 'J', 'A'].map((initial, index) => (
-                    <span key={initial} className={`grid h-8 w-8 place-items-center rounded-full border-2 border-[#1d4748] text-[10px] font-bold text-white ${index === 0 ? 'bg-[#2a7d78]' : index === 1 ? 'bg-[#a45020]' : 'bg-[#2a7f7a]'}`}>{initial}</span>
-                  ))}
-                </div>
                 <span>{t('home.forGrades')}</span>
               </div>
             </div>
@@ -129,7 +124,7 @@ function Home() {
               </div>
               <div className="float-card-late absolute -bottom-1 -left-3 z-20 hidden items-center sm:flex gap-2.5 rounded-[16px] border border-[#dee8e5] bg-[#ffffff] px-3.5 py-3 sm:-left-8 shadow-[0_1px_2px_rgba(15,61,58,.05),0_6px_20px_rgba(15,61,58,.06)]">
                 <span className="grid h-9 w-9 place-items-center rounded-[12px] bg-[#e7f5ee] text-[#2b724e]"><Check size={18} strokeWidth={2.5} /></span>
-                <span><span className="block text-[10px] font-bold text-[#1f4b4c]">{t('home.oneThing')}</span><span className="mt-0.5 block text-[9px] text-[#586871]">{t('home.yourPace')}</span></span>
+                <span><span className="block text-[12px] font-bold text-[#1f4b4c]">{t('home.oneThing')}</span><span className="mt-0.5 block text-[12px] text-[#586871]">{t('home.yourPace')}</span></span>
               </div>
             </div>
           </div>
@@ -148,7 +143,7 @@ function Home() {
               {[['01', t('home.step1')], ['02', t('home.step2')], ['03', t('home.step3')]].map(([num, label]) => (
                 <div key={num} className="flex items-center gap-2.5">
                   <span className="font-display text-[13px] font-extrabold text-[#25716c]">{num}</span>
-                  <span className="max-w-[90px] text-[10px] font-bold leading-tight text-[#5a6b73] sm:text-[11px]">{label}</span>
+                  <span className="max-w-[90px] text-[12px] font-bold leading-tight text-[#5a6b73] sm:text-[12px]">{label}</span>
                 </div>
               ))}
             </div>
@@ -234,8 +229,8 @@ function Home() {
             <span className="grid h-8 w-8 place-items-center rounded-[16px] bg-[#1e5956] text-white"><GraduationCap size={17} /></span>
             <span className="font-display text-[14px] font-extrabold tracking-[-.015em] text-[#1d4748]">AI Exam Survival</span>
           </a>
-          <p className="text-[11px] leading-relaxed text-[#596a72]">{t('home.footerText')}<FooterAboutLink /></p>
-          <a href="#all-tools" className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-tools">{t('home.footerExplore')} <ArrowUpRight size={13} /></a>
+          <p className="text-[12px] leading-relaxed text-[#596a72]">{t('home.footerText')}<FooterAboutLink /></p>
+          <a href="#all-tools" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]" data-testid="link-footer-tools">{t('home.footerExplore')} <ArrowUpRight size={13} /></a>
         </div>
         <VisitTotal />
       </footer>
@@ -271,7 +266,7 @@ function ToolCard({ id, title, eyebrow, description, icon, tone, note }: ToolCar
         <h3 className="mt-1.5 font-display text-[21px] font-extrabold tracking-[-.015em] text-[#204e4f]">{title}</h3>
         <p className="mt-2 max-w-[330px] text-[12px] leading-[1.7] text-[#58676f]">{description}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-          <span className="text-[10px] font-semibold leading-relaxed text-[#586871]">{note}</span>
+          <span className="text-[12px] font-semibold leading-relaxed text-[#586871]">{note}</span>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#e0efed] text-[#26716c] transition-all group-hover:border-[#c1f0e9] group-hover:bg-[#ebfaf8] group-hover:text-[#26726d]">
             <ArrowUpRight size={16} />
           </span>

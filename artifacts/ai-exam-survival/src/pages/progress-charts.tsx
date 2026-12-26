@@ -21,7 +21,7 @@ export function ActivityLegend() {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1.5" data-testid="activity-legend">
       {ORDER.map((type) => (
-        <li key={type} className="flex items-center gap-1.5 text-[10px] font-bold text-[#586871]">
+        <li key={type} className="flex items-center gap-1.5 text-[12px] font-bold text-[#586871]">
           <span className={`h-2.5 w-2.5 rounded-[3px] ${ACTIVITY_COLORS[type]}`} aria-hidden="true" />
           {tx(ACTIVITY_LABELS[type])}
         </li>
@@ -44,7 +44,7 @@ export function WeeklyActivityChart({
       <div className="grid h-[150px] grid-cols-7 items-end gap-1.5 border-b border-[#dbece9] sm:gap-3" aria-hidden="true" data-testid="weekly-chart">
         {week.map((day) => (
           <div key={day.date} className="flex h-full flex-col items-center justify-end gap-1" data-testid={`week-day-${day.date}`} data-total={day.total}>
-            <span className="text-[10px] font-extrabold tabular-nums text-[#4d5b61]">{day.total > 0 ? day.total : ''}</span>
+            <span className="text-[12px] font-extrabold tabular-nums text-[#4d5b61]">{day.total > 0 ? day.total : ''}</span>
             <div
               className="flex w-full max-w-[38px] flex-col-reverse overflow-hidden rounded-t-[7px]"
               style={{ height: `${(day.total / max) * 118}px` }}
@@ -62,7 +62,7 @@ export function WeeklyActivityChart({
         {week.map((day) => (
           <span
             key={day.date}
-            className={`text-center text-[10px] font-bold ${day.date === today ? 'text-[#26726d]' : 'text-[#596a72]'}`}
+            className={`text-center text-[12px] font-bold ${day.date === today ? 'text-[#26726d]' : 'text-[#596a72]'}`}
           >
             {day.date === today ? tx('Today') : shortDay(day.date, locale ?? 'en')}
           </span>
@@ -117,7 +117,7 @@ export function QuizScoreChart({ points }: { points: Array<{ id: string; date: s
         {[100, 50, 0].map((v) => (
           <span
             key={v}
-            className="absolute left-0 w-8 -translate-y-1/2 text-right text-[10px] font-semibold text-[#596a72] tabular-nums"
+            className="absolute left-0 w-8 -translate-y-1/2 text-right text-[12px] font-semibold text-[#596a72] tabular-nums"
             style={{ top: `${(y(v) / H) * 100}%` }}
             aria-hidden="true"
           >
@@ -136,11 +136,11 @@ export function QuizScoreChart({ points }: { points: Array<{ id: string; date: s
           ))}
         </svg>
       </div>
-      <div className="mt-1 flex justify-between pl-10 text-[10px] font-semibold text-[#596a72]" aria-hidden="true" data-testid="quiz-chart-dates">
+      <div className="mt-1 flex justify-between pl-10 text-[12px] font-semibold text-[#596a72]" aria-hidden="true" data-testid="quiz-chart-dates">
         <span>{first ? shortDate(first.date) : ''}</span>
         <span>{last ? tx('{date} · latest {percent}%', { date: shortDate(last.date), percent: last.percentage }) : ''}</span>
       </div>
-      <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[10px] font-bold text-[#586871]" data-testid="quiz-chart-legend">
+      <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[12px] font-bold text-[#586871]" data-testid="quiz-chart-legend">
         <li className="flex items-center gap-1.5">
           <span className="h-0.5 w-5 rounded bg-[#2b807a]" aria-hidden="true" /> {tx('Quiz score')}
         </li>

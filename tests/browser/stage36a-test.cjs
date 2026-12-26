@@ -70,7 +70,7 @@ const quizData = JSON.stringify({ version: 1, attempts: [] });
     assert((await page.title()) === 'AI Exam Survival', await page.title());
     const want = {
       '/study-planner': 'Çalışma Planlayıcı', '/quiz-center': 'Test Merkezi', '/smart-flashcards': 'Akıllı Bilgi Kartları',
-      '/exam-calendar': 'Sınav Takvimi', '/ai-study-coach': 'Yapay Zekâ Çalışma Koçu', '/progress-tracker': 'İlerleme Takibi',
+      '/exam-calendar': 'Sınav Takvimi', '/ai-study-coach': 'Çalışma Koçu', '/progress-tracker': 'İlerleme Takibi',
       '/dictionary': 'Sözlük', '/about': 'Hakkında ve gizlilik', '/nowhere': 'Sayfa bulunamadı',
     };
     for (const [path, name] of Object.entries(want)) {

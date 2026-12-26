@@ -69,9 +69,9 @@ const primaryButton =
 const secondaryButton =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-4 text-[12px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]';
 const smallButton =
-  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[11px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]';
+  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#dee8e5] bg-[#ffffff] px-3 text-[12px] font-bold text-[#5a6b73] transition-colors hover:border-[#a6e1de] hover:text-[#26726d]';
 const dangerSmallButton =
-  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] bg-[#a35b5b] px-3 text-[11px] font-bold text-white transition-colors hover:bg-[#8a4a4a]';
+  'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[10px] bg-[#a35b5b] px-3 text-[12px] font-bold text-white transition-colors hover:bg-[#8a4a4a]';
 
 const TONE_STYLES: Record<CountdownTone, { tile: string; pill: string }> = {
   today: { tile: 'bg-[#fdf3e8] text-[#9d5227]', pill: 'bg-[#a35629] text-white' },
@@ -182,10 +182,10 @@ function CalendarFrame({ children, storageUnavailable }: { children: ReactNode; 
         </section>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] font-semibold text-[#596a72]" data-testid="text-calendar-save-status">
+          <p className="text-[12px] font-semibold text-[#596a72]" data-testid="text-calendar-save-status">
             {storageUnavailable ? tx('Browser saving is unavailable for the calendar') : tx('Your exams stay in this browser')}
           </p>
-          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[10px] font-bold text-[#26716c]">
+          <span className="rounded-full bg-[#daf5f2] px-3 py-1.5 text-[12px] font-bold text-[#26716c]">
             {tx('Saved on this device')}
           </span>
         </div>
@@ -195,10 +195,10 @@ function CalendarFrame({ children, storageUnavailable }: { children: ReactNode; 
 
       <footer className="border-t border-[#dbece9] bg-[#eff7f5]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-[11px] text-[#596a72]">{tx('AI Exam Survival · Exam Calendar')}<FooterAboutLink /></p>
+          <p className="text-[12px] text-[#596a72]">{tx('AI Exam Survival · Exam Calendar')}<FooterAboutLink /></p>
           <Link
             href="/"
-            className="inline-flex min-h-9 items-center gap-2 text-[11px] font-bold text-[#26726d] hover:text-[#20605c]"
+            className="inline-flex min-h-9 items-center gap-2 text-[12px] font-bold text-[#26726d] hover:text-[#20605c]"
             data-testid="link-footer-home"
           >
             <ArrowLeft size={13} /> {tx('Return to the homepage')}
@@ -291,7 +291,7 @@ function ExamForm({
         </div>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-[11px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-subject`}>
+        <label className="block text-[12px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-subject`}>
           {tx('Subject')}
           <select
             id={`${idPrefix}-subject`}
@@ -308,7 +308,7 @@ function ExamForm({
             ))}
           </select>
         </label>
-        <label className="block text-[11px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-grade`}>
+        <label className="block text-[12px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-grade`}>
           {tx('Grade')}
           <select
             id={`${idPrefix}-grade`}
@@ -324,7 +324,7 @@ function ExamForm({
             ))}
           </select>
         </label>
-        <label className="block text-[11px] font-bold text-[#20605c] sm:col-span-2" htmlFor={`${idPrefix}-title`}>
+        <label className="block text-[12px] font-bold text-[#20605c] sm:col-span-2" htmlFor={`${idPrefix}-title`}>
           {tx('Exam title')}
           <input
             id={`${idPrefix}-title`}
@@ -336,7 +336,7 @@ function ExamForm({
             data-testid={`${idPrefix}-title`}
           />
         </label>
-        <label className="block text-[11px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-date`}>
+        <label className="block text-[12px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-date`}>
           {tx('Exam date')}
           <input
             id={`${idPrefix}-date`}
@@ -347,7 +347,7 @@ function ExamForm({
             data-testid={`${idPrefix}-date`}
           />
         </label>
-        <label className="block text-[11px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-time`}>
+        <label className="block text-[12px] font-bold text-[#20605c]" htmlFor={`${idPrefix}-time`}>
           {tx('Start time')} <span className="font-semibold text-[#596a72]">{tx('(optional)')}</span>
           <input
             id={`${idPrefix}-time`}
@@ -358,7 +358,7 @@ function ExamForm({
             data-testid={`${idPrefix}-time`}
           />
         </label>
-        <label className="block text-[11px] font-bold text-[#20605c] sm:col-span-2" htmlFor={`${idPrefix}-notes`}>
+        <label className="block text-[12px] font-bold text-[#20605c] sm:col-span-2" htmlFor={`${idPrefix}-notes`}>
           {tx('What it covers')} <span className="font-semibold text-[#596a72]">{tx('(optional)')}</span>
           <textarea
             id={`${idPrefix}-notes`}
@@ -632,9 +632,9 @@ export default function ExamCalendarPage() {
             className={`flex w-[58px] shrink-0 flex-col items-center justify-center self-start rounded-[20px] py-2 ${TONE_STYLES[countdown.tone].tile}`}
             aria-hidden="true"
           >
-            <span className="text-[8px] font-extrabold tracking-[.1em]">{date.weekday}</span>
+            <span className="text-[12px] font-extrabold tracking-[.04em]">{date.weekday}</span>
             <span className="font-display text-[20px] font-extrabold leading-tight tabular-nums">{date.day}</span>
-            <span className="text-[8px] font-extrabold tracking-[.1em]">{date.month}</span>
+            <span className="text-[12px] font-extrabold tracking-[.04em]">{date.month}</span>
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -642,18 +642,18 @@ export default function ExamCalendarPage() {
                 <h3 className={`break-words text-[13px] font-extrabold ${isPast ? 'text-[#586871]' : 'text-[#235355]'}`} data-testid="exam-title">
                   {exam.title}
                 </h3>
-                <p className="mt-1 text-[11px] font-semibold text-[#586871]">
+                <p className="mt-1 text-[12px] font-semibold text-[#586871]">
                   {subjectLabel(exam.subject)} · {t('common.grade', { grade: exam.grade })}
                 </p>
               </div>
               <span
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[10px] font-extrabold ${TONE_STYLES[countdown.tone].pill}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-extrabold ${TONE_STYLES[countdown.tone].pill}`}
                 data-testid="exam-countdown"
               >
                 {phrase(countdown.label)}
               </span>
             </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#586871]">
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#586871]">
               <span data-testid="exam-date-long">{date.long}</span>
               {time && (
                 <span className="inline-flex items-center gap-1" data-testid="exam-time">
@@ -661,13 +661,13 @@ export default function ExamCalendarPage() {
                 </span>
               )}
             </p>
-            {exam.notes && <p className="mt-2 break-words text-[11px] leading-relaxed text-[#5a6b73]">{exam.notes}</p>}
+            {exam.notes && <p className="mt-2 break-words text-[12px] leading-relaxed text-[#5a6b73]">{exam.notes}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => (openPrepId === exam.id ? setOpenPrepId(null) : openPrep(exam))}
                 aria-expanded={openPrepId === exam.id}
-                className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3.5 text-[11px] font-extrabold transition-colors ${
+                className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-extrabold transition-colors ${
                   openPrepId === exam.id ? 'bg-[#2b807a] text-white hover:bg-[#297a75]' : 'bg-[#e5f8f6] text-[#26726d] hover:bg-[#d3f4f0]'
                 }`}
                 data-testid={`button-prepare-${exam.id}`}
@@ -824,7 +824,7 @@ export default function ExamCalendarPage() {
             <div className="rounded-[16px] border border-dashed border-[#d3e7e4] bg-[#fbfcfd] px-5 py-8 text-center" data-testid="upcoming-empty">
               <Menti pose="point" size={76} message={t('menti.calendarEmpty')} testId="menti-calendar" className="mb-1 justify-center" />
               <p className="mt-3 text-[13px] font-bold text-[#4d5b61]">{tx('No upcoming exams.')}</p>
-              <p className="mx-auto mt-1 max-w-[380px] text-[11px] leading-relaxed text-[#596a72]">
+              <p className="mx-auto mt-1 max-w-[380px] text-[12px] leading-relaxed text-[#596a72]">
                 {tx('Add your next exam to start the countdown.')}
                 {data.exams.length === 0 && ` ${tx('Or add three examples to see how the calendar works.')}`}
               </p>
@@ -865,7 +865,7 @@ export default function ExamCalendarPage() {
             {pastOpen && (
               <div id="past-exams" className="mt-3">
                 {past.length === 0 ? (
-                  <p className="text-[11px] text-[#596a72]" data-testid="past-empty">
+                  <p className="text-[12px] text-[#596a72]" data-testid="past-empty">
                     {tx('Exams move here automatically the day after they happen.')}
                   </p>
                 ) : (
@@ -885,7 +885,7 @@ export default function ExamCalendarPage() {
                 <p className="font-display text-[34px] font-extrabold leading-none tracking-[-.015em] text-[#26726d]" data-testid="next-countdown">
                   {phrase(nextCountdown.label)}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold text-[#586871]">
+                <p className="mt-2 text-[12px] font-semibold text-[#586871]">
                   {subjectLabel(summary.next.subject)} · {t('common.grade', { grade: summary.next.grade })} ·{' '}
                   {formatExamDate(summary.next.date, locale ?? 'en').long}
                   {summary.next.time ? ` · ${formatExamTime(summary.next.time, lang === 'tr')}` : ''}
@@ -901,7 +901,7 @@ export default function ExamCalendarPage() {
                 { label: 'Upcoming', value: summary.total, id: 'total' },
               ].map((item) => (
                 <div key={item.id} className="rounded-[12px] border border-[#e7f3f0] px-3 py-2.5" data-testid={`stat-${item.id}`}>
-                  <dt className="text-[10px] font-bold text-[#596a72]">{tx(item.label)}</dt>
+                  <dt className="text-[12px] font-bold text-[#596a72]">{tx(item.label)}</dt>
                   <dd className="font-display mt-1 text-[22px] font-extrabold tracking-[-.015em] text-[#1f4b4c] tabular-nums">
                     {item.value}
                   </dd>
