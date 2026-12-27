@@ -40,7 +40,11 @@ async function open(browser, { lang = 'tr', viewport = { width: 800, height: 128
   await page.waitForTimeout(300);
   return { context, page };
 }
-const tabs = (page) => page.locator('[role="tab"]').allInnerTexts();
+// Stage 40: the Quiz Center tab row is hidden one render after the exam starts; wait for it before reading the exam's own tabs.
+const tabs = async (page) => {
+  await page.locator('[data-testid="quiz-tabs"]').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
+  return page.locator('[role="tab"]').allInnerTexts();
+};
 
 
 (async () => {
