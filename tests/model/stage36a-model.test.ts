@@ -66,3 +66,10 @@ test('zoom allowed; iPhone/iPad text boxes 16px; Turkish description; share pict
   assert.equal((sitemap.match(/<loc>https:\/\/aiexamsurvival\.com\.tr\/[a-z-]*<\/loc>/g) || []).length, 9);
   assert.match(readFileSync(join(APP, 'public/robots.txt'), 'utf8'), /Sitemap: https:\/\/aiexamsurvival\.com\.tr\/sitemap\.xml/);
 });
+
+test('Google Search Console ownership tag stays in index.html (built pages and 404 copy too)', () => {
+  const html = readFileSync(join(APP, 'index.html'), 'utf8');
+  const tags = html.match(/<meta name="google-site-verification" content="([^"]+)" \/>/g) ?? [];
+  assert.equal(tags.length, 1, 'exactly one verification tag');
+  assert.ok(tags[0].includes('O_rBGr-t_e6yzmMw-AYQml3KhUVln_Ka0oxhcz-t-sA'), 'the teacher\'s code');
+});
