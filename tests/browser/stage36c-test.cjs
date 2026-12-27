@@ -118,6 +118,7 @@ async function wrongQuiz(page) {
     await tid(page, 'button-quiz-tab-deneme').click();
     await tid(page, 'button-exam-start-mini').click();
     await tid(page, 'exam-timer').waitFor();
+    await tid(page, 'quiz-tabs').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
     assert((await tid(page, 'quiz-tabs').count()) === 0, 'tabs hidden in the exam');
     await page.goto(`${BASE}/quiz-center#gecmis`);
     await tid(page, 'exam-timer').waitFor({ timeout: 10000 });
