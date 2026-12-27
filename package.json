@@ -13,7 +13,9 @@
     "@replit/connectors-sdk": "^0.4.3"
   },
   "devDependencies": {
+    "jsqr": "1.4.0",
     "prettier": "^3.9.10",
+    "qrcode": "1.5.4",
     "typescript": "~5.9.3"
   }
 }
