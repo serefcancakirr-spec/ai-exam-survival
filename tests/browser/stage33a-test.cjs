@@ -122,6 +122,8 @@ const snapshot = (page) => page.evaluate(() => JSON.stringify(Object.keys(localS
     const topics = new Set(saved[0].review.map((r) => r.question.topic));
     assert(topics.size === 2 && topics.has('Basınç') && topics.has('Basit Makineler'), [...topics].join(','));
     assert(saved[0].grade === '8' && saved[0].subject === 'Science', 'grade/subject');
+    // Stage 41A: the Test provası has its own questions, never the Quiz Center ones
+    assert(saved[0].review.every((r) => /^8-science-prep-\d+$/.test(r.question.id)), 'own prep questions');
     await context.close();
   });
 
