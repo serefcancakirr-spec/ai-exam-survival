@@ -127,9 +127,9 @@ test('Test provası grade 8 uses only the new questions: one unit → its 10 (ea
   }
   const two = prepTestQuestions('Mathematics', ['Üslü İfadeler', 'Üçgenler']);
   assert.deepEqual(two.slice(0, 2).map((q) => q.topic), ['Üslü İfadeler', 'Üçgenler']);
-  // grades 9–11 are unchanged (Quiz Center questions until 41B–41D)
-  const nine = prepTestQuestions('Chemistry', ['Çeşitlilik'], '9');
-  assert.ok(nine.length > 0 && nine.every((q) => !q.id.includes('-prep-')));
+  // grades 10–11 are unchanged (Quiz Center questions until 41C–41D); grade 9 has its own since 41B (stage41b-model)
+  const ten = prepTestQuestions('Chemistry', ['Etkileşim'], '10');
+  assert.ok(ten.length > 0 && ten.every((q) => !q.id.includes('-prep-')));
 });
 
 test('a saved prep attempt reaches the unit report by its topic (no new storage key, same saved shape)', () => {

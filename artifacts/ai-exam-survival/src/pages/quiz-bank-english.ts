@@ -6,6 +6,7 @@
 
 import type { QuizDifficulty } from './quiz-question-bank';
 import { MEB9_ENGLISH_UNITS } from './quiz-bank-meb9-english-units';
+import { PREP9_ENGLISH_FOCUS } from './exam-prep-test9';
 
 export const ENGLISH_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 export type EnglishLevel = (typeof ENGLISH_LEVELS)[number];
@@ -343,6 +344,8 @@ export const ENGLISH_LEVEL_SEEDS: EnglishSeed[] = ENGLISH_LEVELS.flatMap((level)
 const BY_PROMPT = new Map<string, { level: EnglishLevel; focus: string }>(ENGLISH_LEVEL_SEEDS.map((seed) => [seed.prompt, seed]));
 // Stage 35A: grade 9 theme questions show "Level A2 · <theme>".
 for (const seed of MEB9_ENGLISH_UNITS) BY_PROMPT.set(seed.prompt, { level: 'A2', focus: seed.topic.split(' · ').pop()! });
+// Stage 41B (2A): grade 9 Test provası English questions show "Level A2 · <theme>" too.
+for (const [prompt, theme] of PREP9_ENGLISH_FOCUS) BY_PROMPT.set(prompt, { level: 'A2', focus: theme });
 
 /** Level and focus of an English level question, found by its text (nothing new is saved with quiz results). */
 export function englishFocus(question: { subject: string; prompt: string }) {

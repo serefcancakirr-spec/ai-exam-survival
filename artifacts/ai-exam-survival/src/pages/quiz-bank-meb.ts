@@ -6,6 +6,7 @@ import { MEB9_SEEDS, type MebSeed } from './quiz-bank-meb9';
 import { MEB10_SEEDS } from './quiz-bank-meb10';
 import { MEB11_SEEDS } from './quiz-bank-meb11';
 import { FEL_DKAB_SEEDS } from './quiz-bank-felsefe-din';
+import { PREP9_OUTCOMES } from './exam-prep-test9';
 
 export const MEB_SEEDS: Record<string, Partial<Record<QuizSubject, MebSeed[]>>> = {
   '9': { ...MEB9_SEEDS, ...FEL_DKAB_SEEDS['9'] },
@@ -22,6 +23,8 @@ const OUTCOME_BY_PROMPT = new Map<string, string>(
     ),
   ),
 );
+// Stage 41B (2A): the grade 9 Test provası questions show their learning outcome too.
+for (const [key, outcome] of PREP9_OUTCOMES) OUTCOME_BY_PROMPT.set(key, outcome);
 
 /** The MEB learning outcome of a question (also of a saved one), or undefined for other questions. */
 export function mebOutcome(question: { grade: string; subject: string; prompt: string }) {
