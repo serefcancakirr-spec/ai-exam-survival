@@ -119,7 +119,8 @@ test('ortak yazılı provası and test provası work for grade 10', () => {
   assert.ok(f.length >= 1 && f.every((q) => q.grade === '10' && q.topic === 'Bilgi Felsefesi'));
   const e = prepTestQuestions('English', ['School Life & Education'], '10');
   assert.equal(e.length, 10);
-  assert.ok(e.every((q) => q.grade === '10' && /^B1 · (Grammar|Vocabulary)$/.test(q.topic)));
+  // Stage 41C: grade 10 has its own Test provası questions, English per theme ("B1 · Grade 10 · <theme>").
+  assert.ok(e.every((q) => q.grade === '10' && q.topic === 'B1 · Grade 10 · School Life & Education'));
 });
 
 test('never "MEB onaylı"; nothing written to storage', () => {

@@ -134,7 +134,7 @@ const paperPoints = async (page) =>
     await context.close();
   });
 
-  await check('[tr] test provası for grade 10: Biyoloji theme → its Quiz Center questions saved as grade 10; İngilizce → a level B1 test', async () => {
+  await check('[tr] test provası for grade 10: Biyoloji theme → its own prep questions (Stage 41C) saved as grade 10; İngilizce → the own questions of the theme', async () => {
     const { context, page } = await open(browser);
     await pick(page, '10', 'Biology');
     await openQuizTab(page, 'yazili');
@@ -152,6 +152,7 @@ const paperPoints = async (page) =>
     await page.waitForTimeout(300);
     const saved = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), QUIZ_KEY));
     assert(saved.length === 1 && saved[0].grade === '10' && saved[0].topic === 'Ekoloji', 'saved ' + JSON.stringify([saved[0].grade, saved[0].topic]));
+    assert(saved[0].review.length === 10 && saved[0].review.every((r) => r.question.id.startsWith('10-biology-prep-')), 'own prep questions (Stage 41C)');
     await context.close();
 
     const second = await open(browser);
@@ -159,7 +160,7 @@ const paperPoints = async (page) =>
     await openQuizTab(second.page, 'yazili');
     await tid(second.page, 'button-prep-unit-1').click();
     await openQuizTab(second.page, 'yazili');
-    assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('B1 seviyesinden 10 soruluk'), 'English test text');
+    assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('yazılmış 10 soruluk'), 'English test text (Stage 41C: own theme questions)');
     await second.context.close();
   });
 
