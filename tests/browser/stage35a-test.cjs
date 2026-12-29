@@ -130,7 +130,7 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
     await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-4').click(); // Aile Hayatı
     await openQuizTab(page, 'yazili');
-    assert((await tid(page, 'exam-prep-test-text').innerText()).includes('temaların Quiz Center sorularından 10 soruluk'), 'test text');
+    assert((await tid(page, 'exam-prep-test-text').innerText()).includes('yazılmış 10 soruluk'), 'test text');
     await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-test').click();
     await page.waitForTimeout(200);
@@ -142,7 +142,7 @@ const poolText = (page) => page.locator('fieldset').filter({ has: tid(page, 'rad
     await page.waitForTimeout(300);
     const saved = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), QUIZ_KEY));
     assert(saved.length === 1 && saved[0].grade === '9' && saved[0].topic === 'A2 · Grade 9 · Family Life', JSON.stringify([saved[0].grade, saved[0].topic]));
-    assert(saved[0].review.every((r) => r.question.topic === 'A2 · Grade 9 · Family Life'), 'theme questions');
+    assert(saved[0].review.every((r) => r.question.topic === 'A2 · Grade 9 · Family Life' && r.question.id.startsWith('9-english-prep-')), 'theme prep questions (Stage 41B)');
     await context.close();
   });
 

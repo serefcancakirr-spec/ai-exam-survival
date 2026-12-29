@@ -3,7 +3,6 @@
 // The student checks their own answer against the key; nothing is saved. Topics = the grade 8 Quiz Center units.
 import { getQuizQuestionPool, type QuizGrade, type QuizQuestion, type QuizSubject } from './quiz-question-bank';
 import { SUGGESTED_LEVEL } from './quiz-bank-english';
-import { grade9EnglishTopic } from './quiz-bank-meb9-english-units';
 import { OPEN_QUESTIONS_MAARIF } from './exam-prep-maarif';
 import { ENGLISH_OPEN } from './exam-prep-grade8-english';
 import { HISTORY_OPEN } from './exam-prep-grade8-history';
@@ -12,6 +11,7 @@ import { RELIGION_OPEN } from './exam-prep-grade8-religion';
 import { SCIENCE_OPEN } from './exam-prep-grade8-science';
 import { TURKISH_OPEN } from './exam-prep-grade8-turkish';
 import { prepTestPool8 } from './exam-prep-test8';
+import { prepTestPool9 } from './exam-prep-test9';
 
 export type RubricItem = readonly [text: string, points: number];
 
@@ -54,20 +54,21 @@ export function openQuestionsFor(subject: QuizSubject, topics: readonly string[]
   return all.filter((q) => q.subject === subject && chosen.has(q.topic));
 }
 
-/** Test provası: the chosen units' questions taken in turn (grade 8: its own prep questions, Stage 41A; grades 9–11: Quiz Center) (one unit → 10 questions, more units → 20). */
+/** Test provası: the chosen units' questions taken in turn (grades 8 and 9: their own prep questions, Stages 41A/41B; grades 10–11: Quiz Center) (one unit → 10 questions, more units → 20). */
 export function prepTestQuestions(subject: QuizSubject, topics: readonly string[], grade: QuizGrade = '8'): QuizQuestion[] {
   // Stage 33B: English in grades 10–11 has no Quiz Center questions per program theme; the test uses the grade's suggested level.
-  // Stage 35A (3A): grade 9 English uses the chosen themes' own Quiz Center questions ("A2 · Grade 9 · <theme>").
+  // Stage 41B: grade 9 (English included) uses its own Test provası questions (Stage 35A's Quiz Center themes before).
   const level = grade !== '8' && grade !== '9' && subject === 'English' ? SUGGESTED_LEVEL[grade] : null;
   // Stage 41A: grade 8 uses its own Test provası questions (never the Quiz Center ones).
   const pools = grade === '8'
     // Each further unit starts one difficulty later (easy, medium, hard …), so a 20-question test of many units stays mixed.
     ? topics.map((topic, k) => { const pool = prepTestPool8(subject, topic); return [...pool.slice(k % 3), ...pool.slice(0, k % 3)]; })
+    // Stage 41B: grade 9 uses its own Test provası questions too (English included), the same way.
+    : grade === '9'
+    ? topics.map((topic, k) => { const pool = prepTestPool9(subject, topic); return [...pool.slice(k % 3), ...pool.slice(0, k % 3)]; })
     : level
     ? [`${level} · Grammar`, `${level} · Vocabulary`].map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium', level))
-    : grade === '9' && subject === 'English'
-      ? topics.map((topic) => getQuizQuestionPool(grade, subject, grade9EnglishTopic(topic), 'medium', 'A2'))
-      : topics.map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium'));
+    : topics.map((topic) => getQuizQuestionPool(grade, subject, topic, 'medium'));
   const count = topics.length > 1 ? 20 : 10;
   const out: QuizQuestion[] = [];
   for (let i = 0; out.length < count && pools.some((pool) => i < pool.length); i += 1) {

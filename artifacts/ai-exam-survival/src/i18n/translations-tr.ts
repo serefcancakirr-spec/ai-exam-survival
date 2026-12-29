@@ -711,6 +711,7 @@ export const TR: Record<MessageKey, string> = {
   "prep.introTheme": "Yazılıya girecek temalarını seç. Test provası yap, açık uçlu soruları çöz ya da gerçek ortak yazılı gibi 7 soruluk, 40 dakikalık bir kâğıtla kendini dene. Her açık uçlu soru bir öğrenme çıktısına bağlı.",
   "prep.themes": "Yazılıya girecek temalarım",
   "prep.pickTheme": "Başlamak için en az bir tema seç.",
+  "prep.testTextOwn": "Seçtiğin temalardan, yalnızca yazılıya hazırlık için yazılmış {count} soruluk karışık test (Test Merkezi soruları değil). Sonucu yanlış defterine eklenir.",
   "prep.testTextTheme": "Seçtiğin temaların Quiz Center sorularından {count} soruluk karışık test. Sonucu yanlış defterine eklenir.",
   "prep.testTextLevel": "{level} seviyesinden {count} soruluk dil bilgisi ve kelime testi (Quiz Center'da İngilizce sorular seviyelere göre). Sonucu yanlış defterine eklenir.",
   "prep.moreTheme": "Temaların kavram ve kelime desteleri Akıllı Kartlar'da:",

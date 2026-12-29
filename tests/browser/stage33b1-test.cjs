@@ -94,7 +94,7 @@ const paperPoints = async (page) =>
     await openQuizTab(page, 'yazili');
     assert((await tid(page, 'exam-prep-open-count').innerText()).startsWith('7 açık uçlu'), 'open count');
     await openQuizTab(page, 'yazili');
-    assert((await tid(page, 'exam-prep-test-text').innerText()).includes('Quiz Center sorularından'), 'test text');
+    assert((await tid(page, 'exam-prep-test-text').innerText()).includes('yalnızca yazılıya hazırlık için yazılmış'), 'test text');
     const before = await snapshot(page);
     await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-open').click();
@@ -189,7 +189,7 @@ const paperPoints = async (page) =>
     await page.waitForTimeout(300);
     const saved = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), QUIZ_KEY));
     assert(saved.length === 1 && saved[0].grade === '9' && saved[0].topic === 'Çeşitlilik', 'saved ' + JSON.stringify([saved[0].grade, saved[0].topic]));
-    assert(saved[0].review.every((r) => r.question.topic === 'Çeşitlilik'), 'theme questions');
+    assert(saved[0].review.every((r) => r.question.topic === 'Çeşitlilik' && r.question.id.startsWith('9-chemistry-prep-')), 'theme prep questions (Stage 41B)');
     await context.close();
 
     const second = await open(browser);
@@ -197,7 +197,7 @@ const paperPoints = async (page) =>
     await openQuizTab(second.page, 'yazili');
     await tid(second.page, 'button-prep-unit-1').click();
     await openQuizTab(second.page, 'yazili');
-    assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('temaların Quiz Center sorularından 10 soruluk'), 'English test text (Stage 35A: theme questions)');
+    assert((await tid(second.page, 'exam-prep-test-text').innerText()).includes('yazılmış 10 soruluk'), 'English test text (Stage 41B: own theme questions)');
     await openQuizTab(second.page, 'yazili');
     await tid(second.page, 'button-prep-test').click();
     await second.page.waitForTimeout(200);

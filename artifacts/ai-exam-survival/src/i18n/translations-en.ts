@@ -712,6 +712,7 @@ export const EN = {
   "prep.introTheme": "Choose the themes of your coming exam. Take a practice test, answer open-ended questions, or try a 7-question, 40-minute paper like the real common written exam. Each open-ended question is linked to a learning outcome.",
   "prep.themes": "Themes of my coming exam",
   "prep.pickTheme": "Choose at least one theme to start.",
+  "prep.testTextOwn": "A mixed test of {count} questions from the chosen themes, written only for exam prep (not the Quiz Center ones). The result goes to your wrong-answer notebook.",
   "prep.testTextTheme": "A mixed test of {count} Quiz Center questions from the chosen themes. The result goes to your wrong-answer notebook.",
   "prep.testTextLevel": "A grammar and vocabulary test of {count} questions at level {level} (English questions in Quiz Center are grouped by level). The result goes to your wrong-answer notebook.",
   "prep.moreTheme": "Concept and word decks for these themes are in Smart Flashcards:",
