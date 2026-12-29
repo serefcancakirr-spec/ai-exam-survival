@@ -8,6 +8,7 @@ import { MEB11_SEEDS } from './quiz-bank-meb11';
 import { FEL_DKAB_SEEDS } from './quiz-bank-felsefe-din';
 import { PREP9_OUTCOMES } from './exam-prep-test9';
 import { PREP10_OUTCOMES } from './exam-prep-test10';
+import { PREP11_OUTCOMES } from './exam-prep-test11';
 
 export const MEB_SEEDS: Record<string, Partial<Record<QuizSubject, MebSeed[]>>> = {
   '9': { ...MEB9_SEEDS, ...FEL_DKAB_SEEDS['9'] },
@@ -28,6 +29,8 @@ const OUTCOME_BY_PROMPT = new Map<string, string>(
 for (const [key, outcome] of PREP9_OUTCOMES) OUTCOME_BY_PROMPT.set(key, outcome);
 // Stage 41C (2A): grade 10 Test provası questions too.
 for (const [key, outcome] of PREP10_OUTCOMES) OUTCOME_BY_PROMPT.set(key, outcome);
+// Stage 41D (2A): grade 11 Test provası questions too.
+for (const [key, outcome] of PREP11_OUTCOMES) OUTCOME_BY_PROMPT.set(key, outcome);
 
 /** The MEB learning outcome of a question (also of a saved one), or undefined for other questions. */
 export function mebOutcome(question: { grade: string; subject: string; prompt: string }) {

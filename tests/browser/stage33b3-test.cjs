@@ -135,12 +135,13 @@ const paperPoints = async (page) =>
     await context.close();
   });
 
-  await check('[tr] test provası for grade 11: Kimya theme → its Quiz Center questions saved as grade 11', async () => {
+  await check('[tr] test provası for grade 11: Kimya theme → its own prep questions (Stage 41D) saved as grade 11', async () => {
     const { context, page } = await open(browser);
     await pick(page, '11', 'Chemistry');
     await openQuizTab(page, 'yazili');
     await tid(page, 'button-prep-unit-2').click(); // Çeşitlilik
     await openQuizTab(page, 'yazili');
+    assert((await tid(page, 'exam-prep-test-text').innerText()).includes('yazılmış 10 soruluk'), 'test text (Stage 41D)');
     await tid(page, 'button-prep-test').click();
     await page.waitForTimeout(200);
     const answers = page.locator('[data-testid^="button-quiz-answer-"]');
@@ -153,6 +154,7 @@ const paperPoints = async (page) =>
     await page.waitForTimeout(300);
     const saved = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), QUIZ_KEY));
     assert(saved.length === 1 && saved[0].grade === '11' && saved[0].topic === 'Çeşitlilik', 'saved ' + JSON.stringify([saved[0].grade, saved[0].topic]));
+    assert(saved[0].review.length === 10 && saved[0].review.every((r) => r.question.id.startsWith('11-chemistry-prep-')), 'own prep questions (Stage 41D)');
     await context.close();
   });
 
