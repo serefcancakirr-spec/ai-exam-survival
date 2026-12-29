@@ -147,7 +147,7 @@ test('no repeated or look-alike question: different from every grade 10 Quiz Cen
   });
 });
 
-test('Test provası grade 10 uses only the new questions: one theme → its 10 (mixed), several → 20 in turn; grade 11 unchanged', () => {
+test('Test provası grade 10 uses only the new questions: one theme → its 10 (mixed), several → 20 in turn; grade 11 has its own since 41D', () => {
   const one = prepTestQuestions('Physics', ['Elektrik'], '10');
   assert.equal(one.length, 10);
   assert.ok(one.every((q) => q.id.startsWith('10-physics-prep-') && q.topic === 'Elektrik'));
@@ -165,5 +165,5 @@ test('Test provası grade 10 uses only the new questions: one theme → its 10 (
   const two = prepTestQuestions('Philosophy', ['Ahlak Felsefesi', 'Bilim Felsefesi'], '10');
   assert.deepEqual(two.slice(0, 2).map((q) => q.topic), ['Ahlak Felsefesi', 'Bilim Felsefesi']);
   const eleven = prepTestQuestions('Chemistry', ['Etkileşim'], '11');
-  assert.ok(eleven.length > 0 && eleven.every((q) => !q.id.includes('-prep-')), 'grade 11 still uses Quiz Center (41D)');
+  assert.ok(eleven.length === 10 && eleven.every((q) => q.id.startsWith('11-chemistry-prep-')), 'grade 11 has its own since 41D');
 });
