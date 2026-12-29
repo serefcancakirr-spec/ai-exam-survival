@@ -75,7 +75,7 @@ test('the approved samples are in the bank', () => {
   assert.deepEqual(englishFocus({ subject: 'English', prompt: s1.prompt }), { level: 'A2', focus: 'School Life' });
 });
 
-test('written exam prep (3A): grade 9 English test provası uses the theme (own prep questions since Stage 41B); grade 10 still uses level B1', () => {
+test('written exam prep (3A): grade 9 English test provası uses the theme (own prep questions since Stage 41B); grade 10 per theme too since 41C', () => {
   const one = prepTestQuestions('English', ['Family Life'], '9');
   assert.equal(one.length, 10);
   assert.ok(one.every((q) => q.topic === grade9EnglishTopic('Family Life') && q.id.startsWith('9-english-prep-')));
@@ -83,7 +83,7 @@ test('written exam prep (3A): grade 9 English test provası uses the theme (own 
   assert.equal(two.length, 20);
   assert.deepEqual(new Set(two.map((q) => q.topic)), new Set(['School Life', 'Classroom Life'].map(grade9EnglishTopic)));
   const ten = prepTestQuestions('English', ['School Life & Education'], '10');
-  assert.ok(ten.every((q) => /^B1 · (Grammar|Vocabulary)$/.test(q.topic)));
+  assert.ok(ten.length === 10 && ten.every((q) => q.topic === 'B1 · Grade 10 · School Life & Education'));
 });
 
 test('never "MEB onaylı"; the file writes nothing', () => {

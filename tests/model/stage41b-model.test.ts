@@ -162,5 +162,5 @@ test('Test provası grade 9 uses only the new questions: one theme → its 10 (m
   const two = prepTestQuestions('History', ['Eski Çağ Medeniyetleri', 'Orta Çağ Medeniyetleri'], '9');
   assert.deepEqual(two.slice(0, 2).map((q) => q.topic), ['Eski Çağ Medeniyetleri', 'Orta Çağ Medeniyetleri']);
   const ten = prepTestQuestions('Chemistry', ['Etkileşim'], '10');
-  assert.ok(ten.length > 0 && ten.every((q) => !q.id.includes('-prep-')), 'grade 10 still uses Quiz Center (41C)');
+  assert.ok(ten.length > 0 && ten.every((q) => q.id.startsWith('10-chemistry-prep-')), 'grade 10 has its own since 41C');
 });

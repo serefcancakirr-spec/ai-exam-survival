@@ -15,6 +15,15 @@ export const TOPICS_TR: Record<string, string> = {
   'A2 · Reading': 'A2 · Okuma',
   'A2 · LGS': 'A2 · LGS',
   // Stage 31B-3: grade 8 English units
+  // Stage 41C: grade 10 English Test provası themes (names as in the grade 10 decks).
+  'B1 · Grade 10 · School Life & Education': 'B1 · 10. sınıf · Okul Hayatı ve Eğitim',
+  'B1 · Grade 10 · Classroom Life & Learning': 'B1 · 10. sınıf · Sınıf Hayatı ve Öğrenme',
+  'B1 · Grade 10 · Personal Life & Well-being': 'B1 · 10. sınıf · Kişisel Hayat ve İyi Oluş',
+  'B1 · Grade 10 · Family Life & Home': 'B1 · 10. sınıf · Aile Hayatı ve Ev',
+  'B1 · Grade 10 · Life in the Neighbourhood, City & Social Life': 'B1 · 10. sınıf · Mahalle, Şehir ve Sosyal Hayat',
+  'B1 · Grade 10 · Life in the World & Culture': 'B1 · 10. sınıf · Dünya ve Kültür',
+  'B1 · Grade 10 · Life in Nature & Global Problems': 'B1 · 10. sınıf · Doğa ve Küresel Sorunlar',
+  'B1 · Grade 10 · Life in the Universe & the Future': 'B1 · 10. sınıf · Evren ve Gelecek',
   // Stage 35A: grade 9 English themes (names as in the grade 9 decks).
   'A2 · Grade 9 · School Life': 'A2 · 9. sınıf · Okul Hayatı',
   'A2 · Grade 9 · Classroom Life': 'A2 · 9. sınıf · Sınıf Hayatı',

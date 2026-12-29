@@ -124,7 +124,7 @@ export function ExamPrep({
             <p className="mt-1 text-[12px] leading-relaxed text-[#4d5b61]" data-testid="exam-prep-test-text">
               {!themed
                 ? t('prep.testText', { count: testQuestions.length })
-                : grade === '9'
+                : grade === '9' || grade === '10'
                   ? t('prep.testTextOwn', { count: testQuestions.length })
                   : subject === 'English'
                   ? t('prep.testTextLevel', { count: testQuestions.length, level: SUGGESTED_LEVEL[grade] })
