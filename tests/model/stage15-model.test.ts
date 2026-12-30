@@ -1,6 +1,7 @@
 // Stage 15A + 15B: grade 9 questions written for the MEB Türkiye Yüzyılı Maarif Modeli programs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { TYT_BIYOLOJI_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-biyoloji';
 import {
   QUESTION_SEEDS,
   QUIZ_GRADES,
@@ -125,7 +126,7 @@ test('grade 9 topics are the MEB themes, shown the same in both languages; 20-qu
   assert.equal(getQuizTopics('9', 'Physics').length, 4);
   assert.equal(topicName('Yaşam', 'en'), 'Yaşam');
   assert.equal(topicName('Yaşam', 'tr'), 'Yaşam');
-  assert.deepEqual(getQuizTopics('12', 'Biology'), ['TYT · Biyoloji', 'AYT · Biyoloji']); // Stage 30
+  assert.deepEqual(getQuizTopics('12', 'Biology'), [...TYT_BIYOLOJI_KONU.map((konu) => `TYT · ${konu}`), 'AYT · Biyoloji']); // Stage 30, 42C-3
   for (const subject of STAGE_15A) {
     assert.ok(getQuizQuestionPool('9', subject, ALL_QUIZ_TOPICS, 'medium').length >= 20);
   }
