@@ -646,7 +646,7 @@ Progress Tracker is completely read-only: it reads the other tools' data and nev
   with `qrcode`), `README.md` (how to remake). Output in `promo/out/`: 5 posts 1080×1080, 2 stories 1080×1920, `sunum.pdf` (8 slides 16:9, Turkish,
   QR on the last), `mesajlar.md` (4 messages TR + EN: short message, letter for school / MEM with [placeholders], eTwinning, call for question review),
   `facts.json`. Root dev tools `qrcode` 1.5.4 and `jsqr` 1.4.0 (promo and its test only).
-- `stage40-model` fails when `promo/out` is out of date (numbers changed): run `node promo/make-promo.cjs <site address>`. It also checks: no "onaylı",
+- `stage40-model` fails when `promo/out` is out of date (numbers changed; remade in Stage 42A: 3,713 questions): run `node promo/make-promo.cjs <site address>`. It also checks: no "onaylı",
   no school names on pictures/slides ("Bir okulun AI Kulübü"), nothing that goes out of date, sizes, 8 PDF pages, the QR code opens the site.
 
 ## Exam schedule from a photo (Stage 34; teacher chose 1A = on-device reading, 2A = calendar + plan, 1B = box on Exam Calendar + link on Study Planner, 3A = choose the class)
