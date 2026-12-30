@@ -805,7 +805,7 @@ export const TR: Record<MessageKey, string> = {
   "about.privacy9": "Çalışma hatırlatmalarını açarsan ayarın ve önümüzdeki günlerin hatırlatma yazıları (son çalıştığın güne, serine ve yaklaşan yazılılarına göre) yalnızca bu tarayıcıda saklanır. Bildirimi cihazın kendisi gösterir; hiçbir şey gönderilmez. Hatırlatmaları kapatınca bu yazılar silinir.",
   "theme.toDark": "Karanlık moda geç",
   "theme.toLight": "Açık moda geç",
-  'quiz.yksNote': '12. sınıf soruları, bu sayfanın aşağısındaki deneme sınavlarında bulunan özgün TYT, AYT ve YDT sorularıdır. Burada 4 seçeneklidir (sınavdaki 5 seçenekten yanlış bir seçenek çıkarıldı). ÖSYM tarafından hazırlanmış veya onaylanmış değildir.',
+  'quiz.yksNote': '12. sınıf soruları, deneme sınavlarındaki özgün TYT, AYT ve YDT soruları ile konu konu çalışmak için yazılmış yeni TYT sorularıdır. Burada 4 seçeneklidir (5 seçenekten yanlış bir seçenek çıkarıldı). ÖSYM tarafından hazırlanmış veya onaylanmış değildir.',
   'quiz.yksSource': 'Kaynak: {source}',
   'quiz.footer': 'AI Exam Survival · Test Merkezi',
   "scan.eyebrow": "Fotoğraftan",

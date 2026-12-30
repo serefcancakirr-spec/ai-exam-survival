@@ -176,7 +176,7 @@ async function finish(page, count = 5) {
   await check('choosing a grade 12 topic, then grade 9, goes back to “all topics” and the quiz still starts', async () => {
     const { context, page } = await open(browser);
     await choose(page, '12', 'Mathematics');
-    await page.selectOption('#quiz-topic', 'TYT · Temel Matematik');
+    await page.selectOption('#quiz-topic', 'TYT · Oran ve Orantı');
     await page.selectOption('#quiz-grade', '9');
     assert((await tid(page, 'select-quiz-topic').inputValue()) === '__all_topics__', 'topic not reset');
     await tid(page, 'button-start-quiz').click();
