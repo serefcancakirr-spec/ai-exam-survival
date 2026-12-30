@@ -10,6 +10,7 @@ import { YDT_QUESTIONS } from './ydt-bank';
 import type { QuizDifficulty, QuizOptionId, QuizQuestion, QuizSubject } from './quiz-question-bank';
 import { TYT_MATH_EXISTING, TYT_MATH_EXTRA, TYT_MATH_EXTRA_PLACE, TYT_MATH_KONU, tytMathTopic } from './yks-tyt-math';
 import { TYT_FIZIK_EXISTING, TYT_FIZIK_EXTRA, TYT_FIZIK_EXTRA_PLACE, TYT_FIZIK_KONU } from './yks-tyt-fizik';
+import { TYT_KIMYA_EXISTING, TYT_KIMYA_EXTRA, TYT_KIMYA_EXTRA_PLACE, TYT_KIMYA_KONU } from './yks-tyt-kimya';
 import { TYT_TURKCE_EXISTING, TYT_TURKCE_EXTRA, TYT_TURKCE_EXTRA_PLACE, TYT_TURKCE_KONU } from './yks-tyt-turkce';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
@@ -139,7 +140,7 @@ export function quizTopic(question: Pick<TytQuestion, 'subject' | 'topic'>) {
   return SOURCE_NAME[key];
 }
 
-/** Stage 42 (konu konu): Quiz Center topic and difficulty of a TYT Temel Matematik (42A), Türkçe (42B) or Fizik (42C-1) question, or undefined. */
+/** Stage 42 (konu konu): Quiz Center topic and difficulty of a TYT Temel Matematik (42A), Türkçe (42B), Fizik (42C-1) or Kimya (42C-2) question, or undefined. */
 type Place = { order: number; topic: string; difficulty: QuizDifficulty };
 function placeOf(examId: string): Place | undefined {
   const math = TYT_MATH_EXISTING[examId] ?? TYT_MATH_EXTRA_PLACE[examId];
@@ -148,6 +149,8 @@ function placeOf(examId: string): Place | undefined {
   if (turkce) return { order: turkce[0], topic: `TYT · ${TYT_TURKCE_KONU[turkce[0] - 1]}`, difficulty: turkce[1] };
   const fizik = TYT_FIZIK_EXISTING[examId] ?? TYT_FIZIK_EXTRA_PLACE[examId];
   if (fizik) return { order: 200 + fizik[0], topic: `TYT · ${TYT_FIZIK_KONU[fizik[0] - 1]}`, difficulty: fizik[1] };
+  const kimya = TYT_KIMYA_EXISTING[examId] ?? TYT_KIMYA_EXTRA_PLACE[examId];
+  if (kimya) return { order: 300 + kimya[0], topic: `TYT · ${TYT_KIMYA_KONU[kimya[0] - 1]}`, difficulty: kimya[1] };
   return undefined;
 }
 
@@ -182,9 +185,9 @@ function convert(list: TytQuestion[]): QuizQuestion[] {
   });
 }
 
-/** Stage 42: the TYT questions with the new Temel Matematik (120, 42A), Türkçe (90, 42B) and Fizik (83, 42C-1) questions; those subjects in topic order (Quiz Center lists topics in bank order). */
+/** Stage 42: the TYT questions with the new Temel Matematik (120, 42A), Türkçe (90, 42B), Fizik (83, 42C-1) and Kimya (73, 42C-2) questions; those subjects in topic order (Quiz Center lists topics in bank order). */
 function tytBank(): QuizQuestion[] {
-  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA]);
+  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA]);
   const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }
