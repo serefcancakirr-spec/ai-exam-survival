@@ -75,7 +75,7 @@ async function solve(page, letter = 'A') {
     const note = await tid(page, 'quiz-yks-note').innerText();
     assert(/TYT, AYT ve YDT/.test(note) && /4 seçenek/.test(note) && /onaylanmış değildir/.test(note), note);
     const topics = await options(page, 'quiz-topic');
-    assert(topics.includes('TYT · Temel Matematik') && topics.includes('AYT · Matematik'), topics.join());
+    assert(topics.includes('TYT · Oran ve Orantı') && topics.includes('TYT · Üçgenler') && topics.includes('AYT · Matematik') && !topics.includes('TYT · Temel Matematik'), topics.join());
     assert((await tid(page, 'quiz-meb-note').count()) === 0, 'no MEB note for grade 12 Mathematics');
     await openQuizTab(page, 'test');
     await page.selectOption('#quiz-grade', '11');
@@ -114,13 +114,13 @@ async function solve(page, letter = 'A') {
     await openQuizTab(page, 'test');
     await page.selectOption('#quiz-subject', 'Mathematics');
     await openQuizTab(page, 'test');
-    await page.selectOption('#quiz-topic', 'TYT · Temel Matematik');
+    await page.selectOption('#quiz-topic', 'TYT · Oran ve Orantı');
     const attempt = await solve(page, 'B');
-    assert(attempt.grade === '12' && attempt.subject === 'Mathematics' && attempt.topic === 'TYT · Temel Matematik' && attempt.questionCount === 5, JSON.stringify(attempt).slice(0, 200));
+    assert(attempt.grade === '12' && attempt.subject === 'Mathematics' && attempt.topic === 'TYT · Oran ve Orantı' && attempt.questionCount === 5, JSON.stringify(attempt).slice(0, 200));
     const keys = Object.keys(attempt).sort().join();
     assert(keys === 'completedAt,difficulty,grade,id,percentage,questionCount,review,score,subject,topic', keys);
     for (const r of attempt.review) {
-      assert(/^12-mathematics-yks-tyt-matematik-\d+$/.test(r.question.id), r.question.id);
+      assert(/^12-mathematics-yks-tyt-matematik-x?\d+$/.test(r.question.id), r.question.id);
       assert(Object.keys(r.question).sort().join() === 'correctOptionId,difficulty,explanation,grade,id,options,prompt,subject,topic', Object.keys(r.question).join());
       assert(r.question.options.map((o) => o.id).join('') === 'ABCD', 'option ids A–D');
     }

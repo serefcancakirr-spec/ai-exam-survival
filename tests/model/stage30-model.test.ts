@@ -28,18 +28,21 @@ import { YDT_ALL_QUESTIONS, YDT_QUESTIONS } from '../../artifacts/ai-exam-surviv
 import { EXAM_BY_ID } from '../../artifacts/ai-exam-survival/src/pages/exam-bank';
 import { localizeQuestion } from '../../artifacts/ai-exam-survival/src/i18n/content';
 import { EN } from '../../artifacts/ai-exam-survival/src/i18n/translations-en';
+import { TYT_MATH_EXTRA } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-math';
 import { TR } from '../../artifacts/ai-exam-survival/src/i18n/translations-tr';
 
+// Stage 42A: the new TYT Temel Matematik questions are not in a practice exam (yet)
+const EXTRA_BY_ID = new Map(TYT_MATH_EXTRA.map((q) => [q.id, q]));
 const g12 = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12');
 const yks = g12.filter((q) => yksSource(q));
 const EXAMS = [...TYT_QUESTIONS, ...AYT_QUESTIONS, ...AYT_SOZEL_QUESTIONS, ...YDT_QUESTIONS];
 
-test('every TYT, AYT and active YDT question is in grade 12 exactly once (520); no LGS and no retired YDT question', () => {
-  assert.equal(YKS12_BANK.length, 520);
-  assert.equal(yks.length, 520);
+test('every TYT, AYT and active YDT question is in grade 12 exactly once (520, + 120 new TYT Matematik since Stage 42A); no LGS and no retired YDT question', () => {
+  assert.equal(YKS12_BANK.length, 640);
+  assert.equal(yks.length, 640);
   const ids = yks.map((q) => examIdOf(q.id));
-  assert.equal(new Set(ids).size, 520);
-  assert.deepEqual([...ids].sort(), EXAMS.map((q) => q.id).sort());
+  assert.equal(new Set(ids).size, 640);
+  assert.deepEqual([...ids].filter((id) => !/^tyt-matematik-x\d+$/.test(id!)).sort(), EXAMS.map((q) => q.id).sort());
   const active = new Set(YDT_QUESTIONS.map((q) => q.id));
   for (const retired of YDT_ALL_QUESTIONS.filter((q) => !active.has(q.id))) assert.ok(!ids.includes(retired.id), retired.id);
   for (const q of yks) assert.match(q.id, /^12-(turkish|mathematics|physics|chemistry|biology|literature|history|geography|philosophy|religion|english)-yks-(tyt|ayt|ydt)-[a-z0-9-]+$/);
@@ -51,7 +54,7 @@ test('grade 12 subjects and question counts (shared samples replaced; Din Kült�
   const count = (subject: string) => yks.filter((q) => q.subject === subject).length;
   assert.deepEqual(
     ['Turkish', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Geography', 'Philosophy', 'Religion', 'English'].map(count),
-    [40, 80, 21, 20, 19, 24, 26, 22, 17, 11, 240],
+    [40, 200, 21, 20, 19, 24, 26, 22, 17, 11, 240],
   );
   // no shared sample is left in grade 12: everything is YKS, an English level question or Din Kültürü MEB
   for (const q of g12.filter((x) => !yksSource(x))) assert.ok(q.subject === 'English' ? /^[ABC][12] · /.test(q.topic) : q.id.startsWith('12-religion-meb-'), q.id);
@@ -60,7 +63,7 @@ test('grade 12 subjects and question counts (shared samples replaced; Din Kült�
 
 test('4 options: the exam options without one wrong option; the right answer stays right', () => {
   for (const q of yks) {
-    const exam = EXAM_BY_ID.get(examIdOf(q.id)!)!;
+    const exam = (EXAM_BY_ID.get(examIdOf(q.id)!) ?? EXTRA_BY_ID.get(examIdOf(q.id)!))!;
     const correct = exam.options['ABCDE'.indexOf(exam.answer)];
     assert.equal(q.options.length, 4, q.id);
     assert.deepEqual(q.options.map((o) => o.id), ['A', 'B', 'C', 'D']);
@@ -92,7 +95,9 @@ test('answers are spread over A–D in every subject (the right letter cannot be
 });
 
 test('topics: the exam tests (TYT / AYT), Türkçe in three, YDT by question type; every topic has at least 5 questions', () => {
-  assert.deepEqual(getQuizTopics('12', 'Mathematics'), ['TYT · Temel Matematik', 'AYT · Matematik']);
+  // Stage 42A: TYT Temel Matematik by topic (16), AYT still one topic
+  assert.equal(getQuizTopics('12', 'Mathematics').length, 17);
+  assert.equal(getQuizTopics('12', 'Mathematics')[16], 'AYT · Matematik');
   assert.deepEqual(getQuizTopics('12', 'Turkish'), ['TYT · Sözcük ve cümlede anlam', 'TYT · Paragraf', 'TYT · Dil bilgisi']);
   assert.deepEqual(getQuizTopics('12', 'History'), ['TYT · Tarih', 'AYT · Tarih-1', 'AYT · Tarih-2']);
   assert.deepEqual(getQuizTopics('12', 'Philosophy'), ['TYT · Felsefe', 'AYT · Felsefe grubu']);
