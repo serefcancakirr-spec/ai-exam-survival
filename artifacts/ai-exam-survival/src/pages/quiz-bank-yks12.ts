@@ -9,6 +9,7 @@ import { AYT_SOZEL_QUESTIONS } from './ayt-sozel-bank';
 import { YDT_QUESTIONS } from './ydt-bank';
 import type { QuizDifficulty, QuizOptionId, QuizQuestion, QuizSubject } from './quiz-question-bank';
 import { TYT_MATH_EXISTING, TYT_MATH_EXTRA, TYT_MATH_EXTRA_PLACE, TYT_MATH_KONU, tytMathTopic } from './yks-tyt-math';
+import { TYT_FIZIK_EXISTING, TYT_FIZIK_EXTRA, TYT_FIZIK_EXTRA_PLACE, TYT_FIZIK_KONU } from './yks-tyt-fizik';
 import { TYT_TURKCE_EXISTING, TYT_TURKCE_EXTRA, TYT_TURKCE_EXTRA_PLACE, TYT_TURKCE_KONU } from './yks-tyt-turkce';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
@@ -138,13 +139,15 @@ export function quizTopic(question: Pick<TytQuestion, 'subject' | 'topic'>) {
   return SOURCE_NAME[key];
 }
 
-/** Stage 42 (konu konu): Quiz Center topic and difficulty of a TYT Temel Matematik (42A) or Türkçe (42B) question, or undefined. */
+/** Stage 42 (konu konu): Quiz Center topic and difficulty of a TYT Temel Matematik (42A), Türkçe (42B) or Fizik (42C-1) question, or undefined. */
 type Place = { order: number; topic: string; difficulty: QuizDifficulty };
 function placeOf(examId: string): Place | undefined {
   const math = TYT_MATH_EXISTING[examId] ?? TYT_MATH_EXTRA_PLACE[examId];
   if (math) return { order: 100 + math[0], topic: tytMathTopic(TYT_MATH_KONU[math[0] - 1]), difficulty: math[1] };
   const turkce = TYT_TURKCE_EXISTING[examId] ?? TYT_TURKCE_EXTRA_PLACE[examId];
   if (turkce) return { order: turkce[0], topic: `TYT · ${TYT_TURKCE_KONU[turkce[0] - 1]}`, difficulty: turkce[1] };
+  const fizik = TYT_FIZIK_EXISTING[examId] ?? TYT_FIZIK_EXTRA_PLACE[examId];
+  if (fizik) return { order: 200 + fizik[0], topic: `TYT · ${TYT_FIZIK_KONU[fizik[0] - 1]}`, difficulty: fizik[1] };
   return undefined;
 }
 
@@ -179,9 +182,9 @@ function convert(list: TytQuestion[]): QuizQuestion[] {
   });
 }
 
-/** Stage 42: the TYT questions with the new Temel Matematik (120, 42A) and Türkçe (90, 42B) questions; those two subjects in topic order (Quiz Center lists topics in bank order). */
+/** Stage 42: the TYT questions with the new Temel Matematik (120, 42A), Türkçe (90, 42B) and Fizik (83, 42C-1) questions; those subjects in topic order (Quiz Center lists topics in bank order). */
 function tytBank(): QuizQuestion[] {
-  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA]);
+  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA]);
   const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }

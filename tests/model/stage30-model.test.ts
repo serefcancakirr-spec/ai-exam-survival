@@ -29,21 +29,22 @@ import { EXAM_BY_ID } from '../../artifacts/ai-exam-survival/src/pages/exam-bank
 import { localizeQuestion } from '../../artifacts/ai-exam-survival/src/i18n/content';
 import { EN } from '../../artifacts/ai-exam-survival/src/i18n/translations-en';
 import { TYT_MATH_EXTRA } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-math';
+import { TYT_FIZIK_EXTRA } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-fizik';
 import { TYT_TURKCE_EXTRA, TYT_TURKCE_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-turkce';
 import { TR } from '../../artifacts/ai-exam-survival/src/i18n/translations-tr';
 
-// Stage 42A and 42B: the new TYT Temel Matematik and Türkçe questions are not in a practice exam (yet)
-const EXTRA_BY_ID = new Map([...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA].map((q) => [q.id, q]));
+// Stage 42A–42C: the new TYT Temel Matematik, Türkçe and Fizik questions are not in a practice exam (yet)
+const EXTRA_BY_ID = new Map([...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA].map((q) => [q.id, q]));
 const g12 = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12');
 const yks = g12.filter((q) => yksSource(q));
 const EXAMS = [...TYT_QUESTIONS, ...AYT_QUESTIONS, ...AYT_SOZEL_QUESTIONS, ...YDT_QUESTIONS];
 
-test('every TYT, AYT and active YDT question is in grade 12 exactly once (520, + 120 new TYT Matematik since Stage 42A, + 90 new TYT Türkçe since 42B); no LGS and no retired YDT question', () => {
-  assert.equal(YKS12_BANK.length, 730);
-  assert.equal(yks.length, 730);
+test('every TYT, AYT and active YDT question is in grade 12 exactly once (520, + 120 new TYT Matematik since Stage 42A, + 90 new TYT Türkçe since 42B, + 83 new TYT Fizik since 42C-1); no LGS and no retired YDT question', () => {
+  assert.equal(YKS12_BANK.length, 813);
+  assert.equal(yks.length, 813);
   const ids = yks.map((q) => examIdOf(q.id));
-  assert.equal(new Set(ids).size, 730);
-  assert.deepEqual([...ids].filter((id) => !/^tyt-(matematik|turkce)-x\d+$/.test(id!)).sort(), EXAMS.map((q) => q.id).sort());
+  assert.equal(new Set(ids).size, 813);
+  assert.deepEqual([...ids].filter((id) => !/^tyt-(matematik|turkce|fizik)-x\d+$/.test(id!)).sort(), EXAMS.map((q) => q.id).sort());
   const active = new Set(YDT_QUESTIONS.map((q) => q.id));
   for (const retired of YDT_ALL_QUESTIONS.filter((q) => !active.has(q.id))) assert.ok(!ids.includes(retired.id), retired.id);
   for (const q of yks) assert.match(q.id, /^12-(turkish|mathematics|physics|chemistry|biology|literature|history|geography|philosophy|religion|english)-yks-(tyt|ayt|ydt)-[a-z0-9-]+$/);
@@ -55,7 +56,7 @@ test('grade 12 subjects and question counts (shared samples replaced; Din Kült�
   const count = (subject: string) => yks.filter((q) => q.subject === subject).length;
   assert.deepEqual(
     ['Turkish', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Geography', 'Philosophy', 'Religion', 'English'].map(count),
-    [130, 200, 21, 20, 19, 24, 26, 22, 17, 11, 240],
+    [130, 200, 104, 20, 19, 24, 26, 22, 17, 11, 240],
   );
   // no shared sample is left in grade 12: everything is YKS, an English level question or Din Kültürü MEB
   for (const q of g12.filter((x) => !yksSource(x))) assert.ok(q.subject === 'English' ? /^[ABC][12] · /.test(q.topic) : q.id.startsWith('12-religion-meb-'), q.id);
