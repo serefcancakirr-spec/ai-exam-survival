@@ -473,6 +473,7 @@ export const TR: Record<MessageKey, string> = {
   'exam.kind.ydtFull': 'Tam YDT',
   'exam.section.ydt': 'Yabancı Dil Testi (İngilizce)',
   'exam.subject.ydt': 'İngilizce',
+  'exam.tytNote': 'Üç farklı tam TYT var; her yeni tam deneme sıradakini getirir (mini denemeler her tam denemenin dörtte biridir). 2. ve 3. denemeler, Test Merkezi’ndeki konu konu TYT sorularından oluşur.',
   'exam.ydtNote': 'Sorular İngilizce, açıklamalar Türkçe. Üç farklı tam YDT var; her yeni deneme sıradaki soruları getirir (mini denemeler her tam denemenin yarısıdır). Soru türleri ve sayıları gerçek YDT kitapçıklarındaki gibidir.',
   'exam.groupLgs': '8. sınıf · LGS',
   'exam.kind.lgsSoz': 'LGS Sözel bölüm',

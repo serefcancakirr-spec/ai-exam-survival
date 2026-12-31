@@ -170,7 +170,8 @@ const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) 
     await tid(page, 'button-exam-back').click();
     await tid(page, 'button-exam-start-mini').click();
     const second = await tid(page, 'exam-question').getAttribute('data-question');
-    assert(first === 'tyt-turkce-1' && second === 'tyt-turkce-11', `${first} → ${second}`);
+    assert(first === 'tyt-turkce-1' && second === 'tyt-turkce-2', // Stage 43: a mini = every 4th question of a set (easy and hard ones together)
+      `${first} → ${second}`);
     await context.close();
   });
 

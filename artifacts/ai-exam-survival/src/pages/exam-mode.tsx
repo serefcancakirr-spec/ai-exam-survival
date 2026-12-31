@@ -237,6 +237,7 @@ function ExamHome({ results, onStart, onOpen }: { results: ExamResult[]; onStart
         ))}
       </div>
       {group.title === 'exam.groupAytFull' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-full-note">{t('exam.fullNote')}</p>}
+      {group.title === 'exam.groupTyt' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-tyt-note">{t('exam.tytNote')}</p>}
       {group.title === 'exam.groupYdt' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-ydt-note">{t('exam.ydtNote')}</p>}
       {group.title === 'exam.groupLgs' && <p className="mt-2 text-[12px] leading-relaxed text-[#586871]" data-testid="exam-lgs-note">{t('exam.lgsNote')}</p>}
       </div>
