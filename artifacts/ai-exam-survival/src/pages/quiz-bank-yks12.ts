@@ -12,6 +12,7 @@ import { TYT_MATH_EXISTING, TYT_MATH_EXTRA, TYT_MATH_EXTRA_PLACE, TYT_MATH_KONU,
 import { TYT_FIZIK_EXISTING, TYT_FIZIK_EXTRA, TYT_FIZIK_EXTRA_PLACE, TYT_FIZIK_KONU } from './yks-tyt-fizik';
 import { TYT_KIMYA_EXISTING, TYT_KIMYA_EXTRA, TYT_KIMYA_EXTRA_PLACE, TYT_KIMYA_KONU } from './yks-tyt-kimya';
 import { TYT_BIYOLOJI_EXISTING, TYT_BIYOLOJI_EXTRA, TYT_BIYOLOJI_EXTRA_PLACE, TYT_BIYOLOJI_KONU } from './yks-tyt-biyoloji';
+import { TYT_TARIH_EXISTING, TYT_TARIH_EXTRA, TYT_TARIH_EXTRA_PLACE, TYT_TARIH_KONU } from './yks-tyt-tarih';
 import { TYT_TURKCE_EXISTING, TYT_TURKCE_EXTRA, TYT_TURKCE_EXTRA_PLACE, TYT_TURKCE_KONU } from './yks-tyt-turkce';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
@@ -154,6 +155,8 @@ function placeOf(examId: string): Place | undefined {
   if (kimya) return { order: 300 + kimya[0], topic: `TYT · ${TYT_KIMYA_KONU[kimya[0] - 1]}`, difficulty: kimya[1] };
   const biyoloji = TYT_BIYOLOJI_EXISTING[examId] ?? TYT_BIYOLOJI_EXTRA_PLACE[examId];
   if (biyoloji) return { order: 400 + biyoloji[0], topic: `TYT · ${TYT_BIYOLOJI_KONU[biyoloji[0] - 1]}`, difficulty: biyoloji[1] };
+  const tarih = TYT_TARIH_EXISTING[examId] ?? TYT_TARIH_EXTRA_PLACE[examId];
+  if (tarih) return { order: 500 + tarih[0], topic: `TYT · ${TYT_TARIH_KONU[tarih[0] - 1]}`, difficulty: tarih[1] };
   return undefined;
 }
 
@@ -190,7 +193,7 @@ function convert(list: TytQuestion[]): QuizQuestion[] {
 
 /** Stage 42: the TYT questions with the new Temel Matematik (120, 42A), Türkçe (90, 42B), Fizik (83, 42C-1), Kimya (73, 42C-2) and Biyoloji (74, 42C-3) questions; those subjects in topic order (Quiz Center lists topics in bank order). */
 function tytBank(): QuizQuestion[] {
-  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA, ...TYT_BIYOLOJI_EXTRA]);
+  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA, ...TYT_BIYOLOJI_EXTRA, ...TYT_TARIH_EXTRA]);
   const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }
