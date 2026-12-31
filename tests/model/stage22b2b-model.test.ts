@@ -131,8 +131,8 @@ test('bank: ids "<grade>-philosophy-meb-<n>" / "<grade>-religion-meb-<n>", MEB t
   assert.deepEqual(getQuizTopics('9', 'Religion'), ['Allah-İnsan İlişkisi', 'İslam’da İnanç Esasları', 'İslam’da İbadetler', 'İslam’da Ahlak İlkeleri', 'Kur’an’a Göre Hz. Muhammed']);
   assert.equal(getQuizTopics('10', 'Philosophy').length, 9);
   assert.equal(getQuizTopics('11', 'Philosophy').length, 6);
-  // Stage 30: plus the two YKS topics "TYT · Din Kültürü ve Ahlak Bilgisi" and "AYT · Din Kültürü ve Ahlak Bilgisi".
-  assert.equal(getQuizTopics('12', 'Religion').length, 7);
+  // Stage 30: plus the YKS topics; Stage 42D-4: TYT Din Kültürü by topic (6) + "AYT · Din Kültürü ve Ahlak Bilgisi".
+  assert.equal(getQuizTopics('12', 'Religion').length, 12);
 });
 
 test('grade 12: only Din Kültürü uses MEB questions (the other grade 12 subjects use the YKS questions since Stage 30)', () => {

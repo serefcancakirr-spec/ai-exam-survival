@@ -12,7 +12,7 @@ Göndermeden önce köşeli parantezli yerleri (ör. [Okulun adı]) siz doldurun
 Merhaba değerli öğretmenlerim 👋
 Bir okulun AI Kulübü öğrencileriyle **AI Exam Survival** adlı ücretsiz bir çalışma sitesi hazırladık: **aiexamsurvival.com.tr**
 
-📚 8–12. sınıflar için 4.258 açıklamalı test sorusu
+📚 8–12. sınıflar için 4.313 açıklamalı test sorusu
 📝 Okul yazılılarına hazırlık: 676 açık uçlu soru, puanlı cevap anahtarı, yazdırılabilir kâğıt
 ⏱️ Süreli LGS, TYT, AYT ve YDT denemeleri
 🃏 4.090 kart ve 1.432 kelimelik İngilizce–Türkçe sözlük
@@ -26,7 +26,7 @@ Sorular bu uygulama için yazıldı; MEB ya da ÖSYM’nin sorusu değildir. Bir
 Hello dear colleagues 👋
 With the students of a school’s AI Club we made **AI Exam Survival**, a free study website: **aiexamsurvival.com.tr**
 
-📚 4,258 quiz questions with explanations for grades 8–12
+📚 4,313 quiz questions with explanations for grades 8–12
 📝 School written exam practice: 676 open-ended questions with a scoring key and a printable paper
 ⏱️ Timed LGS, TYT, AYT and YDT practice exams
 🃏 4,090 flashcards and an English–Turkish dictionary of 1,432 words
@@ -46,7 +46,7 @@ The questions were written for this app; they are not questions of the Ministry 
 Okulumuz AI Kulübü öğrencileri ve danışman öğretmenleri, 8–12. sınıf öğrencilerinin derslere ve sınavlara hazırlanmasına yardımcı olmak amacıyla **AI Exam Survival** adlı ücretsiz bir çalışma sitesi hazırlamıştır (https://aiexamsurvival.com.tr/).
 
 Sitede şunlar bulunmaktadır:
-- Test Merkezi: 8–12. sınıflar için 4.258 açıklamalı soru; 8. sınıfta ünite bazlı sorular ve ünite karnesi.
+- Test Merkezi: 8–12. sınıflar için 4.313 açıklamalı soru; 8. sınıfta ünite bazlı sorular ve ünite karnesi.
 - Deneme sınavları: süreli LGS, TYT, AYT ve YDT denemeleri.
 - Yazılıya hazırlık: 676 açık uçlu soru, puanlı cevap anahtarı ve yazdırılabilir sınav kâğıdı.
 - Akıllı kartlar: 130 hazır destede 4.090 kart ve 1.432 kelimelik İngilizce–Türkçe sözlük.
@@ -69,7 +69,7 @@ To the Principal of [School name] / [District] Directorate of National Education
 The AI Club students of our school and their advisor teacher have made **AI Exam Survival**, a free study website that helps students in grades 8–12 prepare for their lessons and exams (https://aiexamsurvival.com.tr/).
 
 The website offers:
-- Quiz Center: 4,258 questions with explanations for grades 8–12; unit-based questions and a unit report for grade 8.
+- Quiz Center: 4,313 questions with explanations for grades 8–12; unit-based questions and a unit report for grade 8.
 - Practice exams: timed LGS, TYT, AYT and YDT practice exams.
 - Written exam practice: 676 open-ended questions with a scoring key and a printable exam paper.
 - Smart flashcards: 4,090 cards in 130 ready decks and an English–Turkish dictionary of 1,432 words.
@@ -96,7 +96,7 @@ Contact: aiexamsurvival@gmail.com
 Students of our school’s AI Club and their teacher built a free, bilingual (Turkish/English) study website for students aged about 13–18 (grades 8–12): https://aiexamsurvival.com.tr/
 
 What it offers:
-- 4,258 quiz questions with explanations, including English A1–C1 grammar, vocabulary, reading and recorded listening texts.
+- 4,313 quiz questions with explanations, including English A1–C1 grammar, vocabulary, reading and recorded listening texts.
 - 4,090 flashcards in 130 ready decks and an offline English–Turkish dictionary of 1,432 words.
 - A study planner, a focus timer, an exam calendar and Menti, a friendly mascot that gives rule-based study tips (no live AI).
 - Privacy by design: no accounts, no ads, no cookies; every student’s data stays on their own device.
@@ -115,7 +115,7 @@ Contact: aiexamsurvival@gmail.com
 Okulumuzun AI Kulübü öğrencileri ve öğretmenleri, 8–12. sınıf (yaklaşık 13–18 yaş) öğrencileri için Türkçe ve İngilizce kullanılabilen ücretsiz bir çalışma sitesi hazırladı: https://aiexamsurvival.com.tr/
 
 Neler var?
-- 4.258 açıklamalı soru; İngilizce A1–C1 dil bilgisi, kelime, okuma ve kayıtlı dinleme metinleri dahil.
+- 4.313 açıklamalı soru; İngilizce A1–C1 dil bilgisi, kelime, okuma ve kayıtlı dinleme metinleri dahil.
 - 130 hazır destede 4.090 kart ve internetsiz çalışan 1.432 kelimelik İngilizce–Türkçe sözlük.
 - Çalışma planı, odak sayacı, sınav takvimi ve kurallarla çalışan, canlı yapay zekâ olmayan maskot Menti.
 - Gizlilik baştan düşünüldü: hesap, reklam ve çerez yok; her öğrencinin kayıtları kendi cihazında kalır.
@@ -135,7 +135,7 @@ Ortak okullar için fikirler:
 
 Değerli öğretmenlerim,
 
-AI Kulübü öğrencilerimizle hazırladığımız ücretsiz çalışma sitesi **AI Exam Survival**’da (aiexamsurvival.com.tr) 8–12. sınıflar için 4.258 test sorusu ve 676 açık uçlu yazılı sorusu var. Sorular uygulama için yazıldı ve MEB ya da ÖSYM tarafından incelenmedi; bu yüzden branş öğretmenlerinin gözüne çok ihtiyacımız var.
+AI Kulübü öğrencilerimizle hazırladığımız ücretsiz çalışma sitesi **AI Exam Survival**’da (aiexamsurvival.com.tr) 8–12. sınıflar için 4.313 test sorusu ve 676 açık uçlu yazılı sorusu var. Sorular uygulama için yazıldı ve MEB ya da ÖSYM tarafından incelenmedi; bu yüzden branş öğretmenlerinin gözüne çok ihtiyacımız var.
 
 Size uygun bir zamanda:
 1. Siteyi açın, Test Merkezi’nde kendi branşınızı ve sınıfınızı seçip birkaç test çözün.
@@ -149,7 +149,7 @@ Site kendisi hiçbir şey göndermez ve sizden kişisel bilgi istemez. Her düze
 
 Dear colleagues,
 
-Our free study website **AI Exam Survival** (aiexamsurvival.com.tr), made with our AI Club students, has 4,258 quiz questions and 676 open-ended written exam questions for grades 8–12. The questions were written for the app and were not reviewed by the Ministry of Education or ÖSYM, so we really need the eyes of subject teachers.
+Our free study website **AI Exam Survival** (aiexamsurvival.com.tr), made with our AI Club students, has 4,313 quiz questions and 676 open-ended written exam questions for grades 8–12. The questions were written for the app and were not reviewed by the Ministry of Education or ÖSYM, so we really need the eyes of subject teachers.
 
 When you have time:
 1. Open the website, choose your subject and grade in the Quiz Center and solve a few quizzes.
