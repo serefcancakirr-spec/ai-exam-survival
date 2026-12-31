@@ -15,6 +15,7 @@ import { TYT_BIYOLOJI_EXISTING, TYT_BIYOLOJI_EXTRA, TYT_BIYOLOJI_EXTRA_PLACE, TY
 import { TYT_TARIH_EXISTING, TYT_TARIH_EXTRA, TYT_TARIH_EXTRA_PLACE, TYT_TARIH_KONU } from './yks-tyt-tarih';
 import { TYT_COGRAFYA_EXISTING, TYT_COGRAFYA_EXTRA, TYT_COGRAFYA_EXTRA_PLACE, TYT_COGRAFYA_KONU } from './yks-tyt-cografya';
 import { TYT_FELSEFE_EXISTING, TYT_FELSEFE_EXTRA, TYT_FELSEFE_EXTRA_PLACE, TYT_FELSEFE_KONU } from './yks-tyt-felsefe';
+import { TYT_DIN_EXISTING, TYT_DIN_EXTRA, TYT_DIN_EXTRA_PLACE, TYT_DIN_KONU } from './yks-tyt-din';
 import { TYT_TURKCE_EXISTING, TYT_TURKCE_EXTRA, TYT_TURKCE_EXTRA_PLACE, TYT_TURKCE_KONU } from './yks-tyt-turkce';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
@@ -163,6 +164,8 @@ function placeOf(examId: string): Place | undefined {
   if (cografya) return { order: 600 + cografya[0], topic: `TYT · ${TYT_COGRAFYA_KONU[cografya[0] - 1]}`, difficulty: cografya[1] };
   const felsefe = TYT_FELSEFE_EXISTING[examId] ?? TYT_FELSEFE_EXTRA_PLACE[examId];
   if (felsefe) return { order: 700 + felsefe[0], topic: `TYT · ${TYT_FELSEFE_KONU[felsefe[0] - 1]}`, difficulty: felsefe[1] };
+  const din = TYT_DIN_EXISTING[examId] ?? TYT_DIN_EXTRA_PLACE[examId];
+  if (din) return { order: 800 + din[0], topic: `TYT · ${TYT_DIN_KONU[din[0] - 1]}`, difficulty: din[1] };
   return undefined;
 }
 
@@ -199,7 +202,7 @@ function convert(list: TytQuestion[]): QuizQuestion[] {
 
 /** Stage 42: the TYT questions with the new Temel Matematik (120, 42A), Türkçe (90, 42B), Fizik (83, 42C-1), Kimya (73, 42C-2) and Biyoloji (74, 42C-3) questions; those subjects in topic order (Quiz Center lists topics in bank order). */
 function tytBank(): QuizQuestion[] {
-  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA, ...TYT_BIYOLOJI_EXTRA, ...TYT_TARIH_EXTRA, ...TYT_COGRAFYA_EXTRA, ...TYT_FELSEFE_EXTRA]);
+  const all = convert([...TYT_QUESTIONS, ...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA, ...TYT_BIYOLOJI_EXTRA, ...TYT_TARIH_EXTRA, ...TYT_COGRAFYA_EXTRA, ...TYT_FELSEFE_EXTRA, ...TYT_DIN_EXTRA]);
   const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }
