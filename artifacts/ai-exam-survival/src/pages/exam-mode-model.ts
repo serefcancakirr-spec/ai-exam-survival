@@ -6,6 +6,7 @@ import { SECTION_OF, TYT_LETTERS, type TytLetter, type TytQuestion, type TytSect
 import { EXAM_BY_ID, EXAM_QUESTIONS } from './exam-bank';
 import { ydtHalfIds, ydtSetIds } from './ydt-bank';
 import { LGS_SAYISAL, LGS_SOZEL, lgsIds } from './lgs-bank';
+import { TYT_SET_COUNT, tytQuarterIds, tytSetIds } from './tyt-sets';
 import { EXAM_KINDS, MAX_SAVED_EXAMS, SECTION_ORDER, emptyExamData, type ExamData, type ExamKind, type ExamResult, type RunningExam, type SectionResult } from './exam-mode-data';
 
 export * from './exam-mode-data';
@@ -105,18 +106,11 @@ export function buildExam(kind: ExamKind, round: number): string[] {
   if (kind === 'lgs-say') return lgsIds(round % 2, LGS_SAYISAL);
   if (kind === 'lgs-soz-mini') return lgsIds(Math.floor((round % 4) / 2), LGS_SOZEL, (round % 2) as 0 | 1);
   if (kind === 'lgs-say-mini') return lgsIds(Math.floor((round % 4) / 2), LGS_SAYISAL, (round % 2) as 0 | 1);
+  // Stage 43: three full TYT sets (set 1 = Stage 22A, sets 2 and 3 = the Stage 42 topic questions). Full exams take the sets in
+  // turn; minis take the quarters in turn (set 1 quarter 1 … 4, then set 2 …), so twelve minis or three full exams show all 360.
+  if (kind === 'tyt-full') return tytSetIds(round % TYT_SET_COUNT);
+  if (kind === 'tyt-mini') return tytQuarterIds(Math.floor(round / 4) % TYT_SET_COUNT, round % 4);
   const counts = { ...EXAM_PLAN[kind].perSubject };
-  if (kind === 'tyt-mini') {
-    // Sosyal 5 = 1 each + 1 extra; Fen 5 = 2 + 2 + 1, the single one taking turns
-    const extra = (['tarih', 'cografya', 'felsefe', 'din'] as const)[round % 4];
-    counts[extra] = (counts[extra] ?? 0) + 1;
-    const fen = [
-      { fizik: 2, kimya: 2, biyoloji: 1 },
-      { fizik: 2, kimya: 1, biyoloji: 2 },
-      { fizik: 1, kimya: 2, biyoloji: 2 },
-    ][round % 3];
-    Object.assign(counts, fen);
-  }
   if (kind === 'ayt-soz-mini') {
     // Tarih-2 and Coğrafya-2 take turns with 6; two of the four philosophy-group subjects get 2, in turns
     Object.assign(counts, round % 2 === 0 ? { ayttarih2: 6, aytcografya2: 5 } : { ayttarih2: 5, aytcografya2: 6 });

@@ -1,6 +1,7 @@
 // Stage 22A: YKS exam mode – TYT questions and exam rules.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { EXAM_BY_ID } from '../../artifacts/ai-exam-survival/src/pages/exam-bank'; // Stage 43: minis also use TYT sets 2 and 3
 import { TYT_QUESTIONS, TYT_BY_ID, SECTION_OF, TYT_LETTERS } from '../../artifacts/ai-exam-survival/src/pages/tyt-bank';
 import {
   EXAM_PLAN,
@@ -20,7 +21,7 @@ import {
 import { APP_STORAGE_KEYS } from '../../artifacts/ai-exam-survival/src/pages/about-page';
 
 const TURKISH = /[çğıöşüÇĞİÖŞÜ]/;
-const count = (ids: string[], section: string) => ids.filter((id) => SECTION_OF[TYT_BY_ID.get(id)!.subject] === section).length;
+const count = (ids: string[], section: string) => ids.filter((id) => SECTION_OF[EXAM_BY_ID.get(id)!.subject] === section).length;
 
 test('120 TYT questions in the real distribution', () => {
   assert.equal(TYT_QUESTIONS.length, 120);
@@ -57,7 +58,7 @@ test('number answers are shown from smallest to largest, like ÖSYM does', () =>
 });
 
 test('a few answers checked by hand: math, Türkçe and the new subjects', () => {
-  const answer = (id: string) => { const q = TYT_BY_ID.get(id)!; return q.options[TYT_LETTERS.indexOf(q.answer)]; };
+  const answer = (id: string) => { const q = EXAM_BY_ID.get(id)!; return q.options[TYT_LETTERS.indexOf(q.answer)]; };
   assert.equal(answer('tyt-matematik-1'), '14');
   assert.equal(answer('tyt-matematik-9'), '08.36');
   assert.equal(answer('tyt-matematik-19'), '360');
@@ -76,10 +77,10 @@ test('a mini exam has 30 questions (Türkçe 10, Sosyal 5, Temel Matematik 10, F
     assert.equal(ids.length, 30);
     assert.equal(new Set(ids).size, 30, 'no repeats in one exam');
     assert.deepEqual(['turkce', 'sosyal', 'matematik', 'fen'].map((s) => count(ids, s)), [10, 5, 10, 5], `round ${round}`);
-    const order = ids.map((id) => ['turkce', 'sosyal', 'matematik', 'fen'].indexOf(SECTION_OF[TYT_BY_ID.get(id)!.subject]));
+    const order = ids.map((id) => ['turkce', 'sosyal', 'matematik', 'fen'].indexOf(SECTION_OF[EXAM_BY_ID.get(id)!.subject]));
     assert.deepEqual(order, [...order].sort((a, b) => a - b), 'section order');
     for (const subject of ['tarih', 'cografya', 'felsefe', 'din', 'fizik', 'kimya', 'biyoloji']) {
-      assert.ok(ids.some((id) => TYT_BY_ID.get(id)!.subject === subject), `round ${round}: ${subject} missing`);
+      assert.ok(ids.some((id) => EXAM_BY_ID.get(id)!.subject === subject), `round ${round}: ${subject} missing`);
     }
   }
   const full = buildExam('tyt-full', 3);
@@ -89,7 +90,7 @@ test('a mini exam has 30 questions (Türkçe 10, Sosyal 5, Temel Matematik 10, F
 
 test('four mini exams in a row show all 40 Türkçe and all 40 math questions before any repeats', () => {
   for (const subject of ['turkce', 'matematik']) {
-    const seen = [0, 1, 2, 3].flatMap((round) => buildExam('tyt-mini', round).filter((id) => TYT_BY_ID.get(id)!.subject === subject));
+    const seen = [0, 1, 2, 3].flatMap((round) => buildExam('tyt-mini', round).filter((id) => EXAM_BY_ID.get(id)!.subject === subject));
     assert.equal(new Set(seen).size, 40, subject);
   }
 });
@@ -113,11 +114,11 @@ test('net = correct − wrong ÷ 4, per test and in total; blank answers do not 
   assert.equal(net(0, 3), -0.75);
   const exam = startExam('tyt-mini', 0, new Date('2026-11-05T10:00:00Z'));
   const ids = exam.questionIds;
-  const right = (id: string) => TYT_BY_ID.get(id)!.answer;
+  const right = (id: string) => EXAM_BY_ID.get(id)!.answer;
   const wrong = (id: string) => TYT_LETTERS.find((l) => l !== right(id))!;
   // Türkçe: 7 right, 2 wrong, 1 blank. Math: 4 right, 4 wrong, 2 blank. Others blank.
-  const turkce = ids.filter((id) => TYT_BY_ID.get(id)!.subject === 'turkce');
-  const math = ids.filter((id) => TYT_BY_ID.get(id)!.subject === 'matematik');
+  const turkce = ids.filter((id) => EXAM_BY_ID.get(id)!.subject === 'turkce');
+  const math = ids.filter((id) => EXAM_BY_ID.get(id)!.subject === 'matematik');
   turkce.slice(0, 7).forEach((id) => { exam.answers[id] = right(id); });
   turkce.slice(7, 9).forEach((id) => { exam.answers[id] = wrong(id); });
   math.slice(0, 4).forEach((id) => { exam.answers[id] = right(id); });

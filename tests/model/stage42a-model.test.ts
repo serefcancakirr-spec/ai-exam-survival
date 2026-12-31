@@ -26,11 +26,12 @@ test('16 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; topics listed
   }
 });
 
-test('the 40 practice-exam questions are all placed; practice exams are unchanged (TYT 120, no new question in an exam)', () => {
+test('the 40 practice-exam questions are all placed; TYT set 1 is unchanged (120); since Stage 43 the new questions are in sets 2 and 3', () => {
   assert.equal(Object.keys(TYT_MATH_EXISTING).length, 40);
   assert.deepEqual(Object.keys(TYT_MATH_EXISTING).sort(), TYT_QUESTIONS.filter((q) => q.subject === 'matematik').map((q) => q.id).sort());
   assert.equal(TYT_QUESTIONS.length, 120);
-  for (const q of TYT_MATH_EXTRA) assert.ok(!EXAM_BY_ID.has(q.id) && !EXAM_QUESTIONS.includes(q), q.id);
+  // Stage 43: the topic questions are now in the practice exams too (TYT sets 2 and 3, tyt-sets.ts; stage43-model)
+  for (const q of TYT_MATH_EXTRA) assert.ok(EXAM_BY_ID.get(q.id) === q && EXAM_QUESTIONS.includes(q), q.id);
   assert.equal(Object.keys(TYT_MATH_EXTRA_PLACE).length, 120);
 });
 
@@ -87,7 +88,7 @@ const full = (q: { prompt: string; options: readonly string[] }) => `${q.prompt}
 test('no repeated or look-alike question: different from every TYT / AYT exam question and each other', () => {
   const prompts = TYT_MATH_EXTRA.map((q) => q.prompt);
   assert.equal(new Set(prompts).size, 120, 'duplicate prompt');
-  const others = EXAM_QUESTIONS.filter((q) => /^(tyt|ayt)-/.test(q.id));
+  const others = EXAM_QUESTIONS.filter((q) => /^(tyt|ayt)-/.test(q.id) && !/-x\d+$/.test(q.id)); // Stage 43: the topic questions are in the bank too
   const otherPrompts = new Set(others.map((q) => q.prompt));
   for (const q of TYT_MATH_EXTRA) assert.ok(!otherPrompts.has(q.prompt), q.id);
   const old = others.map(full).map(words).filter((w) => w.size >= 8);

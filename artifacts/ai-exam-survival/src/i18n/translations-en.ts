@@ -474,6 +474,7 @@ export const EN = {
   'exam.kind.ydtFull': 'Full YDT',
   'exam.section.ydt': 'Foreign Language Test (English)',
   'exam.subject.ydt': 'English',
+  'exam.tytNote': 'There are three different full TYTs; each new full exam brings the next one (a mini exam is a quarter of a full one). Exams 2 and 3 are made of the TYT topic questions in Quiz Center.',
   'exam.ydtNote': 'Questions in English, explanations in Turkish. There are three different full YDTs; each new exam brings the next questions (a mini exam is half of a full one). Question types and numbers follow the real YDT booklets.',
   'exam.groupLgs': 'Grade 8 · LGS',
   'exam.kind.lgsSoz': 'LGS verbal section',
