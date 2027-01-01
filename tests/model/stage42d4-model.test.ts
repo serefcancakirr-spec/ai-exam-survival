@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { QUIZ_QUESTION_BANK, getQuizTopics, getQuizQuestionPool } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
 import { TYT_DIN_EXTRA, TYT_DIN_EXISTING, TYT_DIN_EXTRA_PLACE, TYT_DIN_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-din';
 import { TYT_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/tyt-bank';
+import { AYT_DIN_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-din'; // Stage 44C
 import { EXAM_BY_ID, EXAM_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/exam-bank';
 import { examIdOf, yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
 
@@ -15,7 +16,7 @@ test('6 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in orde
   assert.equal(TYT_DIN_KONU.length, 6);
   assert.equal(TYT_DIN_EXTRA.length, 55);
   assert.equal(tytDin.length, 60);
-  assert.deepEqual(getQuizTopics('12', 'Religion').filter((t) => /^(TYT|AYT) · /.test(t)), [...TYT_DIN_KONU.map(topic), 'AYT · Din Kültürü ve Ahlak Bilgisi']);
+  assert.deepEqual(getQuizTopics('12', 'Religion').filter((t) => /^(TYT|AYT) · /.test(t)), [...TYT_DIN_KONU.map(topic), ...AYT_DIN_KONU.map((konu) => `AYT · ${konu}`)]);
   for (const konu of TYT_DIN_KONU) {
     const list = tytDin.filter((q) => q.topic === topic(konu));
     assert.equal(list.length, 10, konu);

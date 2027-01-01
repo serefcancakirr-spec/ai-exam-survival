@@ -1,10 +1,11 @@
 // Stage 42D-3: grade 12 TYT Felsefe by topic in Quiz Center (teacher chose 1A = TYT Fen in three parts, Felsefe third part of TYT Sosyal; 3 samples approved).
-// 8 topics × 10 = the 5 practice-exam questions + 75 new ones (five options, exam format); AYT Felsefe grubu stays one topic.
+// 8 topics × 10 = the 5 practice-exam questions + 75 new ones (five options, exam format); AYT Felsefe grubu by topic since Stage 44C.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QUIZ_QUESTION_BANK, getQuizTopics, getQuizQuestionPool } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
 import { TYT_FELSEFE_EXTRA, TYT_FELSEFE_EXISTING, TYT_FELSEFE_EXTRA_PLACE, TYT_FELSEFE_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-felsefe';
 import { TYT_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/tyt-bank';
+import { AYT_FELSEFE_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-felsefe'; // Stage 44C
 import { EXAM_BY_ID, EXAM_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/exam-bank';
 import { examIdOf, yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
 
@@ -15,7 +16,7 @@ test('8 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in orde
   assert.equal(TYT_FELSEFE_KONU.length, 8);
   assert.equal(TYT_FELSEFE_EXTRA.length, 75);
   assert.equal(tytFelsefe.length, 80);
-  assert.deepEqual(getQuizTopics('12', 'Philosophy'), [...TYT_FELSEFE_KONU.map(topic), 'AYT · Felsefe grubu']);
+  assert.deepEqual(getQuizTopics('12', 'Philosophy'), [...TYT_FELSEFE_KONU.map(topic), ...AYT_FELSEFE_KONU.map((konu) => `AYT · ${konu}`)]);
   for (const konu of TYT_FELSEFE_KONU) {
     const list = tytFelsefe.filter((q) => q.topic === topic(konu));
     assert.equal(list.length, 10, konu);
