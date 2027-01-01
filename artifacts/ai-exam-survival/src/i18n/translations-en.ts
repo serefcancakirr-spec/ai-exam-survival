@@ -503,6 +503,7 @@ export const EN = {
   'exam.subject.psikoloji': 'Psychology',
   'exam.subject.sosyoloji': 'Sociology',
   'exam.fullNote': 'In the real AYT students answer the tests for their score type; tests you skip count as blank and your net is shown for each test separately.',
+  'exam.aytNote': 'There are three different AYTs; each new full exam and each single test brings the next one (a 40-question mini exam is half of one). Exams 2 and 3 are made of the AYT topic questions in Quiz Center.',
   'exam.title': 'Practice exam · YKS and LGS',
   'exam.badge': 'Grade 12 · YKS · Grade 8 · LGS',
   'exam.intro': 'Take a timed practice exam in the real exam order. TYT has Turkish, Social Sciences, Basic Mathematics and Science; AYT has Literature–Social Sciences-1, Social Sciences-2, Mathematics and Science. Questions have 5 options and are in Turkish. LGS exams for grade 8 are at the bottom. At the end you see your correct, wrong and blank answers and your net for each test.',

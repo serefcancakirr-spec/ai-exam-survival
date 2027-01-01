@@ -502,6 +502,7 @@ export const TR: Record<MessageKey, string> = {
   'exam.subject.psikoloji': 'Psikoloji',
   'exam.subject.sosyoloji': 'Sosyoloji',
   'exam.fullNote': 'Gerçek AYT’de öğrenci puan türüne göre istediği testleri çözer; çözmediğin testler boş sayılır ve netin her test için ayrı gösterilir.',
+  'exam.aytNote': 'Üç farklı AYT var; her yeni tam deneme ve her tek test sıradakini getirir (40 soruluk mini denemeler bir denemenin yarısıdır). 2. ve 3. denemeler, Test Merkezi’ndeki konu konu AYT sorularından oluşur.',
   'exam.title': 'Deneme sınavı · YKS ve LGS',
   'exam.badge': '12. sınıf · YKS · 8. sınıf · LGS',
   'exam.intro': 'Gerçek sınav düzeninde süreli bir deneme çöz. TYT’de Türkçe, Sosyal Bilimler, Temel Matematik ve Fen Bilimleri; AYT’de Edebiyat–Sosyal Bilimler-1, Sosyal Bilimler-2, Matematik ve Fen Bilimleri testleri var. Sorular 5 seçeneklidir. 8. sınıflar için LGS denemeleri en altta. Sonunda her test için doğru, yanlış, boş ve net sayını görürsün.',
