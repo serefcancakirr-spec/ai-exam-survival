@@ -21,6 +21,9 @@ import { AYT_MAT_EXISTING, AYT_MAT_EXTRA, AYT_MAT_EXTRA_PLACE, AYT_MAT_KONU } fr
 import { AYT_FIZIK_EXISTING, AYT_FIZIK_EXTRA, AYT_FIZIK_EXTRA_PLACE, AYT_FIZIK_KONU } from './yks-ayt-fizik';
 import { AYT_KIMYA_EXISTING, AYT_KIMYA_EXTRA, AYT_KIMYA_EXTRA_PLACE, AYT_KIMYA_KONU } from './yks-ayt-kimya';
 import { AYT_BIYOLOJI_EXISTING, AYT_BIYOLOJI_EXTRA, AYT_BIYOLOJI_EXTRA_PLACE, AYT_BIYOLOJI_KONU } from './yks-ayt-biyoloji';
+import { AYT_EDEBIYAT_EXISTING, AYT_EDEBIYAT_EXTRA, AYT_EDEBIYAT_EXTRA_PLACE, AYT_EDEBIYAT_KONU } from './yks-ayt-edebiyat';
+import { AYT_TARIH_EXISTING, AYT_TARIH_EXTRA, AYT_TARIH_EXTRA_PLACE, AYT_TARIH_KONU } from './yks-ayt-tarih';
+import { AYT_COGRAFYA_EXISTING, AYT_COGRAFYA_EXTRA, AYT_COGRAFYA_EXTRA_PLACE, AYT_COGRAFYA_KONU } from './yks-ayt-cografya';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
 export const YDT_LEVEL = 'YDT';
@@ -179,6 +182,13 @@ function placeOf(examId: string): Place | undefined {
   if (aytKimya) return { order: 1100 + aytKimya[0], topic: `AYT · ${AYT_KIMYA_KONU[aytKimya[0] - 1]}`, difficulty: aytKimya[1] };
   const aytBiyoloji = AYT_BIYOLOJI_EXISTING[examId] ?? AYT_BIYOLOJI_EXTRA_PLACE[examId];
   if (aytBiyoloji) return { order: 1200 + aytBiyoloji[0], topic: `AYT · ${AYT_BIYOLOJI_KONU[aytBiyoloji[0] - 1]}`, difficulty: aytBiyoloji[1] };
+  // Stage 44B: AYT Edebiyat, Tarih and Coğrafya by topic.
+  const aytEdebiyat = AYT_EDEBIYAT_EXISTING[examId] ?? AYT_EDEBIYAT_EXTRA_PLACE[examId];
+  if (aytEdebiyat) return { order: 1300 + aytEdebiyat[0], topic: `AYT · ${AYT_EDEBIYAT_KONU[aytEdebiyat[0] - 1]}`, difficulty: aytEdebiyat[1] };
+  const aytTarih = AYT_TARIH_EXISTING[examId] ?? AYT_TARIH_EXTRA_PLACE[examId];
+  if (aytTarih) return { order: 1400 + aytTarih[0], topic: `AYT · ${AYT_TARIH_KONU[aytTarih[0] - 1]}`, difficulty: aytTarih[1] };
+  const aytCografya = AYT_COGRAFYA_EXISTING[examId] ?? AYT_COGRAFYA_EXTRA_PLACE[examId];
+  if (aytCografya) return { order: 1500 + aytCografya[0], topic: `AYT · ${AYT_COGRAFYA_KONU[aytCografya[0] - 1]}`, difficulty: aytCografya[1] };
   return undefined;
 }
 
@@ -227,11 +237,18 @@ function aytBank(): QuizQuestion[] {
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }
 
+/** Stage 44B: the AYT Sözel questions with the 248 new topic questions (Edebiyat 96, Tarih 79, Coğrafya 73); those subjects in topic order. */
+function aytSozelBank(): QuizQuestion[] {
+  const all = convert([...AYT_SOZEL_QUESTIONS, ...AYT_EDEBIYAT_EXTRA, ...AYT_TARIH_EXTRA, ...AYT_COGRAFYA_EXTRA]);
+  const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
+  return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
+}
+
 /** All grade 12 YKS questions for Quiz Center: TYT 120 + 120 new Temel Matematik (Stage 42A), AYT 160, YDT 240 (the three active sets). */
 export const YKS12_BANK: QuizQuestion[] = [
   ...tytBank(),
   ...aytBank(),
-  ...convert(AYT_SOZEL_QUESTIONS),
+  ...aytSozelBank(),
   ...convert(YDT_QUESTIONS),
 ];
 

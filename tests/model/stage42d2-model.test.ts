@@ -1,5 +1,6 @@
 // Stage 42D-2: grade 12 TYT Coğrafya by topic in Quiz Center (teacher chose 1A = TYT Fen in three parts, Coğrafya second part of TYT Sosyal; 3 samples approved).
 // 8 topics × 10 = the 5 practice-exam questions + 75 new ones (five options, exam format); AYT Coğrafya stays one topic.
+import { AYT_COGRAFYA_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-cografya';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QUIZ_QUESTION_BANK, getQuizTopics, getQuizQuestionPool } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
@@ -15,7 +16,7 @@ test('8 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in orde
   assert.equal(TYT_COGRAFYA_KONU.length, 8);
   assert.equal(TYT_COGRAFYA_EXTRA.length, 75);
   assert.equal(tytCografya.length, 80);
-  assert.deepEqual(getQuizTopics('12', 'Geography'), [...TYT_COGRAFYA_KONU.map(topic), 'AYT · Coğrafya-1', 'AYT · Coğrafya-2']);
+  assert.deepEqual(getQuizTopics('12', 'Geography'), [...TYT_COGRAFYA_KONU.map(topic), ...AYT_COGRAFYA_KONU.map((konu) => `AYT · ${konu}`)] /* Stage 44B */);
   for (const konu of TYT_COGRAFYA_KONU) {
     const list = tytCografya.filter((q) => q.topic === topic(konu));
     assert.equal(list.length, 10, konu);
