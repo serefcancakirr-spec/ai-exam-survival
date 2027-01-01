@@ -24,6 +24,8 @@ import { AYT_BIYOLOJI_EXISTING, AYT_BIYOLOJI_EXTRA, AYT_BIYOLOJI_EXTRA_PLACE, AY
 import { AYT_EDEBIYAT_EXISTING, AYT_EDEBIYAT_EXTRA, AYT_EDEBIYAT_EXTRA_PLACE, AYT_EDEBIYAT_KONU } from './yks-ayt-edebiyat';
 import { AYT_TARIH_EXISTING, AYT_TARIH_EXTRA, AYT_TARIH_EXTRA_PLACE, AYT_TARIH_KONU } from './yks-ayt-tarih';
 import { AYT_COGRAFYA_EXISTING, AYT_COGRAFYA_EXTRA, AYT_COGRAFYA_EXTRA_PLACE, AYT_COGRAFYA_KONU } from './yks-ayt-cografya';
+import { AYT_FELSEFE_EXISTING, AYT_FELSEFE_EXTRA, AYT_FELSEFE_EXTRA_PLACE, AYT_FELSEFE_KONU } from './yks-ayt-felsefe';
+import { AYT_DIN_EXISTING, AYT_DIN_EXTRA, AYT_DIN_EXTRA_PLACE, AYT_DIN_KONU } from './yks-ayt-din';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
 export const YDT_LEVEL = 'YDT';
@@ -189,6 +191,11 @@ function placeOf(examId: string): Place | undefined {
   if (aytTarih) return { order: 1400 + aytTarih[0], topic: `AYT · ${AYT_TARIH_KONU[aytTarih[0] - 1]}`, difficulty: aytTarih[1] };
   const aytCografya = AYT_COGRAFYA_EXISTING[examId] ?? AYT_COGRAFYA_EXTRA_PLACE[examId];
   if (aytCografya) return { order: 1500 + aytCografya[0], topic: `AYT · ${AYT_COGRAFYA_KONU[aytCografya[0] - 1]}`, difficulty: aytCografya[1] };
+  // Stage 44C: AYT Felsefe grubu (Felsefe, Mantık, Psikoloji, Sosyoloji: topics 1–18) and Din Kültürü by topic.
+  const aytFelsefe = AYT_FELSEFE_EXISTING[examId] ?? AYT_FELSEFE_EXTRA_PLACE[examId];
+  if (aytFelsefe) return { order: 1600 + aytFelsefe[0], topic: `AYT · ${AYT_FELSEFE_KONU[aytFelsefe[0] - 1]}`, difficulty: aytFelsefe[1] };
+  const aytDin = AYT_DIN_EXISTING[examId] ?? AYT_DIN_EXTRA_PLACE[examId];
+  if (aytDin) return { order: 1700 + aytDin[0], topic: `AYT · ${AYT_DIN_KONU[aytDin[0] - 1]}`, difficulty: aytDin[1] };
   return undefined;
 }
 
@@ -237,9 +244,10 @@ function aytBank(): QuizQuestion[] {
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }
 
-/** Stage 44B: the AYT Sözel questions with the 248 new topic questions (Edebiyat 96, Tarih 79, Coğrafya 73); those subjects in topic order. */
+/** Stage 44B/44C: the AYT Sözel questions with the 248 new topic questions of 44B (Edebiyat 96, Tarih 79, Coğrafya 73) and the 222 of 44C
+ * (Felsefe grubu 168, Din 54); every subject in topic order. */
 function aytSozelBank(): QuizQuestion[] {
-  const all = convert([...AYT_SOZEL_QUESTIONS, ...AYT_EDEBIYAT_EXTRA, ...AYT_TARIH_EXTRA, ...AYT_COGRAFYA_EXTRA]);
+  const all = convert([...AYT_SOZEL_QUESTIONS, ...AYT_EDEBIYAT_EXTRA, ...AYT_TARIH_EXTRA, ...AYT_COGRAFYA_EXTRA, ...AYT_FELSEFE_EXTRA, ...AYT_DIN_EXTRA]);
   const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }

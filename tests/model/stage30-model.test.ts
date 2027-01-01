@@ -43,21 +43,23 @@ import { AYT_BIYOLOJI_EXTRA } from '../../artifacts/ai-exam-survival/src/pages/y
 import { AYT_EDEBIYAT_EXTRA, AYT_EDEBIYAT_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-edebiyat';
 import { AYT_TARIH_EXTRA, AYT_TARIH_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-tarih';
 import { AYT_COGRAFYA_EXTRA, AYT_COGRAFYA_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-cografya';
+import { AYT_FELSEFE_EXTRA, AYT_FELSEFE_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-felsefe';
+import { AYT_DIN_EXTRA, AYT_DIN_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-din';
 import { TYT_TURKCE_EXTRA, TYT_TURKCE_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-tyt-turkce';
 import { TR } from '../../artifacts/ai-exam-survival/src/i18n/translations-tr';
 
 // Stage 42A–42C: the new TYT Temel Matematik, Türkçe and Fizik questions are not in a practice exam (yet)
-const EXTRA_BY_ID = new Map([...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA, ...TYT_BIYOLOJI_EXTRA, ...TYT_TARIH_EXTRA, ...TYT_COGRAFYA_EXTRA, ...TYT_FELSEFE_EXTRA, ...TYT_DIN_EXTRA, ...AYT_MAT_EXTRA, ...AYT_FIZIK_EXTRA, ...AYT_KIMYA_EXTRA, ...AYT_BIYOLOJI_EXTRA, ...AYT_EDEBIYAT_EXTRA, ...AYT_TARIH_EXTRA, ...AYT_COGRAFYA_EXTRA].map((q) => [q.id, q])); // + Stage 44A AYT Sayısal, 44B AYT Edebiyat, Tarih, Coğrafya
+const EXTRA_BY_ID = new Map([...TYT_MATH_EXTRA, ...TYT_TURKCE_EXTRA, ...TYT_FIZIK_EXTRA, ...TYT_KIMYA_EXTRA, ...TYT_BIYOLOJI_EXTRA, ...TYT_TARIH_EXTRA, ...TYT_COGRAFYA_EXTRA, ...TYT_FELSEFE_EXTRA, ...TYT_DIN_EXTRA, ...AYT_MAT_EXTRA, ...AYT_FIZIK_EXTRA, ...AYT_KIMYA_EXTRA, ...AYT_BIYOLOJI_EXTRA, ...AYT_EDEBIYAT_EXTRA, ...AYT_TARIH_EXTRA, ...AYT_COGRAFYA_EXTRA, ...AYT_FELSEFE_EXTRA, ...AYT_DIN_EXTRA].map((q) => [q.id, q])); // + Stage 44A AYT Sayısal, 44B AYT Edebiyat, Tarih, Coğrafya, 44C Felsefe grubu, Din
 const g12 = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12');
 const yks = g12.filter((q) => yksSource(q));
 const EXAMS = [...TYT_QUESTIONS, ...AYT_QUESTIONS, ...AYT_SOZEL_QUESTIONS, ...YDT_QUESTIONS];
 
 test('every TYT, AYT and active YDT question is in grade 12 exactly once (520, + 120 new TYT Matematik since Stage 42A, + 90 new TYT Türkçe since 42B, + 83 new TYT Fizik since 42C-1, … + 360 new AYT Sayısal since 44A, + 248 new AYT Edebiyat, Tarih and Coğrafya since 44B); no LGS and no retired YDT question', () => {
-  assert.equal(YKS12_BANK.length, 1848);
-  assert.equal(yks.length, 1848);
+  assert.equal(YKS12_BANK.length, 2070);
+  assert.equal(yks.length, 2070);
   const ids = yks.map((q) => examIdOf(q.id));
-  assert.equal(new Set(ids).size, 1848);
-  assert.deepEqual([...ids].filter((id) => !/^(tyt-(matematik|turkce|fizik|kimya|biyoloji|tarih|cografya|felsefe|din)|ayt-(matematik|fizik|kimya|biyoloji|edebiyat|tarih[12]|cografya[12]))-x\d+$/.test(id!)).sort(), EXAMS.map((q) => q.id).sort());
+  assert.equal(new Set(ids).size, 2070);
+  assert.deepEqual([...ids].filter((id) => !/^(tyt-(matematik|turkce|fizik|kimya|biyoloji|tarih|cografya|felsefe|din)|ayt-(matematik|fizik|kimya|biyoloji|edebiyat|tarih[12]|cografya[12]|felsefe|mantik|psikoloji|sosyoloji|din))-x\d+$/.test(id!)).sort(), EXAMS.map((q) => q.id).sort());
   const active = new Set(YDT_QUESTIONS.map((q) => q.id));
   for (const retired of YDT_ALL_QUESTIONS.filter((q) => !active.has(q.id))) assert.ok(!ids.includes(retired.id), retired.id);
   for (const q of yks) assert.match(q.id, /^12-(turkish|mathematics|physics|chemistry|biology|literature|history|geography|philosophy|religion|english)-yks-(tyt|ayt|ydt)-[a-z0-9-]+$/);
@@ -69,7 +71,7 @@ test('grade 12 subjects and question counts (shared samples replaced; Din Kült�
   const count = (subject: string) => yks.filter((q) => q.subject === subject).length;
   assert.deepEqual(
     ['Turkish', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Literature', 'History', 'Geography', 'Philosophy', 'Religion', 'English'].map(count),
-    [130, 320, 190, 170, 170, 120, 180, 170, 92, 66, 240],
+    [130, 320, 190, 170, 170, 120, 180, 170, 260, 120, 240],
   );
   // no shared sample is left in grade 12: everything is YKS, an English level question or Din Kültürü MEB
   for (const q of g12.filter((x) => !yksSource(x))) assert.ok(q.subject === 'English' ? /^[ABC][12] · /.test(q.topic) : q.id.startsWith('12-religion-meb-'), q.id);
@@ -117,9 +119,9 @@ test('topics: the exam tests (TYT / AYT), Türkçe in three, YDT by question typ
   assert.deepEqual(getQuizTopics('12', 'History'), [...TYT_TARIH_KONU, ...AYT_TARIH_KONU].map((konu, i) => `${i < 8 ? 'TYT' : 'AYT'} · ${konu}`)); // Stage 44B
   assert.deepEqual(getQuizTopics('12', 'Geography'), [...TYT_COGRAFYA_KONU, ...AYT_COGRAFYA_KONU].map((konu, i) => `${i < 8 ? 'TYT' : 'AYT'} · ${konu}`));
   assert.deepEqual(getQuizTopics('12', 'Literature'), AYT_EDEBIYAT_KONU.map((konu) => `AYT · ${konu}`));
-  assert.deepEqual(getQuizTopics('12', 'Philosophy'), [...TYT_FELSEFE_KONU.map((konu) => `TYT · ${konu}`), 'AYT · Felsefe grubu']);
+  assert.deepEqual(getQuizTopics('12', 'Philosophy'), [...TYT_FELSEFE_KONU.map((konu) => `TYT · ${konu}`), ...AYT_FELSEFE_KONU.map((konu) => `AYT · ${konu}`)]); // Stage 44C
   // Stage 42D-4: TYT Din Kültürü by topic (6), after the 5 Maarif themes
-  assert.deepEqual(getQuizTopics('12', 'Religion').filter((t) => /^(TYT|AYT) · /.test(t)), [...TYT_DIN_KONU.map((konu) => `TYT · ${konu}`), 'AYT · Din Kültürü ve Ahlak Bilgisi']);
+  assert.deepEqual(getQuizTopics('12', 'Religion').filter((t) => /^(TYT|AYT) · /.test(t)), [...TYT_DIN_KONU.map((konu) => `TYT · ${konu}`), ...AYT_DIN_KONU.map((konu) => `AYT · ${konu}`)]);
   assert.equal(getQuizTopics('12', 'English', YDT_LEVEL).length, 12);
   for (const subject of getQuizSubjects('12')) {
     // (Din Kültürü's Maarif themes are older and checked in stage22b2b-model)

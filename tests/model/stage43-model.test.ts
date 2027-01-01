@@ -111,6 +111,6 @@ test('a new-set exam is saved and scored in the same shape; old results stay rea
 });
 
 test('Quiz Center is unchanged: the same questions on the topic pages', () => {
-  assert.equal(YKS12_BANK.length, 1848); // Stage 44A: + 360 AYT Sayısal, 44B: + 248 AYT Edebiyat, Tarih, Coğrafya topic questions
+  assert.equal(YKS12_BANK.length, 2070); // Stage 44A: + 360 AYT Sayısal, 44B: + 248 AYT Edebiyat, Tarih, Coğrafya, 44C: + 222 Felsefe grubu, Din topic questions
   for (const q of TYT_EXTRA_QUESTIONS) assert.ok(YKS12_BANK.some((x) => examIdOf(x.id) === q.id), q.id);
 });
