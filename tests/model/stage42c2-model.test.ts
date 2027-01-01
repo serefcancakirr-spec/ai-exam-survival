@@ -7,6 +7,7 @@ import { TYT_KIMYA_EXTRA, TYT_KIMYA_EXISTING, TYT_KIMYA_EXTRA_PLACE, TYT_KIMYA_K
 import { TYT_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/tyt-bank';
 import { EXAM_BY_ID, EXAM_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/exam-bank';
 import { examIdOf, yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
+import { AYT_KIMYA_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-kimya';
 
 const topic = (konu: string) => `TYT · ${konu}`;
 const tytKimya = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12' && q.subject === 'Chemistry' && q.topic.startsWith('TYT · '));
@@ -15,7 +16,7 @@ test('8 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in orde
   assert.equal(TYT_KIMYA_KONU.length, 8);
   assert.equal(TYT_KIMYA_EXTRA.length, 73);
   assert.equal(tytKimya.length, 80);
-  assert.deepEqual(getQuizTopics('12', 'Chemistry'), [...TYT_KIMYA_KONU.map(topic), 'AYT · Kimya']);
+  assert.deepEqual(getQuizTopics('12', 'Chemistry'), [...TYT_KIMYA_KONU.map(topic), ...AYT_KIMYA_KONU.map((konu) => `AYT · ${konu}`)] /* Stage 44A */);
   for (const konu of TYT_KIMYA_KONU) {
     const list = tytKimya.filter((q) => q.topic === topic(konu));
     assert.equal(list.length, 10, konu);

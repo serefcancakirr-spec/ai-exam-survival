@@ -7,6 +7,7 @@ import { TYT_BIYOLOJI_EXTRA, TYT_BIYOLOJI_EXISTING, TYT_BIYOLOJI_EXTRA_PLACE, TY
 import { TYT_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/tyt-bank';
 import { EXAM_BY_ID, EXAM_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/exam-bank';
 import { examIdOf, yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
+import { AYT_BIYOLOJI_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-biyoloji';
 
 const topic = (konu: string) => `TYT · ${konu}`;
 const tytBiyoloji = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12' && q.subject === 'Biology' && q.topic.startsWith('TYT · '));
@@ -15,7 +16,7 @@ test('8 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in orde
   assert.equal(TYT_BIYOLOJI_KONU.length, 8);
   assert.equal(TYT_BIYOLOJI_EXTRA.length, 74);
   assert.equal(tytBiyoloji.length, 80);
-  assert.deepEqual(getQuizTopics('12', 'Biology'), [...TYT_BIYOLOJI_KONU.map(topic), 'AYT · Biyoloji']);
+  assert.deepEqual(getQuizTopics('12', 'Biology'), [...TYT_BIYOLOJI_KONU.map(topic), ...AYT_BIYOLOJI_KONU.map((konu) => `AYT · ${konu}`)] /* Stage 44A */);
   for (const konu of TYT_BIYOLOJI_KONU) {
     const list = tytBiyoloji.filter((q) => q.topic === topic(konu));
     assert.equal(list.length, 10, konu);

@@ -9,6 +9,7 @@ import { EXAM_BY_ID, EXAM_QUESTIONS } from '../../artifacts/ai-exam-survival/src
 import { examIdOf, yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
 import { TR } from '../../artifacts/ai-exam-survival/src/i18n/translations-tr';
 import { EN } from '../../artifacts/ai-exam-survival/src/i18n/translations-en';
+import { AYT_MAT_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-matematik';
 
 const tytMath = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12' && q.subject === 'Mathematics' && q.topic.startsWith('TYT · '));
 
@@ -16,7 +17,7 @@ test('16 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; topics listed
   assert.equal(TYT_MATH_KONU.length, 16);
   assert.equal(TYT_MATH_EXTRA.length, 120);
   assert.equal(tytMath.length, 160);
-  assert.deepEqual(getQuizTopics('12', 'Mathematics'), [...TYT_MATH_KONU.map(tytMathTopic), 'AYT · Matematik']);
+  assert.deepEqual(getQuizTopics('12', 'Mathematics'), [...TYT_MATH_KONU.map(tytMathTopic), ...AYT_MAT_KONU.map((konu) => `AYT · ${konu}`)] /* Stage 44A */);
   for (const konu of TYT_MATH_KONU) {
     const list = tytMath.filter((q) => q.topic === tytMathTopic(konu));
     assert.equal(list.length, 10, konu);

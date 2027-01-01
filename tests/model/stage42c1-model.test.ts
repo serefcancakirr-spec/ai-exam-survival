@@ -7,6 +7,7 @@ import { TYT_FIZIK_EXTRA, TYT_FIZIK_EXISTING, TYT_FIZIK_EXTRA_PLACE, TYT_FIZIK_K
 import { TYT_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/tyt-bank';
 import { EXAM_BY_ID, EXAM_QUESTIONS } from '../../artifacts/ai-exam-survival/src/pages/exam-bank';
 import { examIdOf, yksSource } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-yks12';
+import { AYT_FIZIK_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-fizik';
 
 const topic = (konu: string) => `TYT · ${konu}`;
 const tytFizik = QUIZ_QUESTION_BANK.filter((q) => q.grade === '12' && q.subject === 'Physics' && q.topic.startsWith('TYT · '));
@@ -15,7 +16,7 @@ test('9 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in orde
   assert.equal(TYT_FIZIK_KONU.length, 9);
   assert.equal(TYT_FIZIK_EXTRA.length, 83);
   assert.equal(tytFizik.length, 90);
-  assert.deepEqual(getQuizTopics('12', 'Physics'), [...TYT_FIZIK_KONU.map(topic), 'AYT · Fizik']);
+  assert.deepEqual(getQuizTopics('12', 'Physics'), [...TYT_FIZIK_KONU.map(topic), ...AYT_FIZIK_KONU.map((konu) => `AYT · ${konu}`)] /* Stage 44A */);
   for (const konu of TYT_FIZIK_KONU) {
     const list = tytFizik.filter((q) => q.topic === topic(konu));
     assert.equal(list.length, 10, konu);
