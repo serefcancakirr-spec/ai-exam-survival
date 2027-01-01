@@ -16,6 +16,7 @@ import { MEB9_SEEDS } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank
 import { mebOutcome, usesMeb } from '../../artifacts/ai-exam-survival/src/pages/quiz-bank-meb';
 import { localizeQuestion, topicName } from '../../artifacts/ai-exam-survival/src/i18n/content';
 import OFFICIAL from '../data/meb9-outcomes.json';
+import { AYT_BIYOLOJI_KONU } from '../../artifacts/ai-exam-survival/src/pages/yks-ayt-biyoloji';
 
 const STAGE_15A = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Literature'] as const;
 const PREFIX = { Mathematics: 'MAT', Physics: 'FİZ', Chemistry: 'KİM', Biology: 'BİY', History: 'TAR', Geography: 'COĞ', Literature: 'TDE' } as const;
@@ -126,7 +127,7 @@ test('grade 9 topics are the MEB themes, shown the same in both languages; 20-qu
   assert.equal(getQuizTopics('9', 'Physics').length, 4);
   assert.equal(topicName('Yaşam', 'en'), 'Yaşam');
   assert.equal(topicName('Yaşam', 'tr'), 'Yaşam');
-  assert.deepEqual(getQuizTopics('12', 'Biology'), [...TYT_BIYOLOJI_KONU.map((konu) => `TYT · ${konu}`), 'AYT · Biyoloji']); // Stage 30, 42C-3
+  assert.deepEqual(getQuizTopics('12', 'Biology'), [...TYT_BIYOLOJI_KONU.map((konu) => `TYT · ${konu}`), ...AYT_BIYOLOJI_KONU.map((konu) => `AYT · ${konu}`)]); // Stage 30, 42C-3, 44A
   for (const subject of STAGE_15A) {
     assert.ok(getQuizQuestionPool('9', subject, ALL_QUIZ_TOPICS, 'medium').length >= 20);
   }

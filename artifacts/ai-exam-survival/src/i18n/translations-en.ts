@@ -807,7 +807,7 @@ export const EN = {
   "about.privacy9": "If you turn on study reminders, your setting and the reminder texts for the coming days (based on the last day you studied, your streak and your upcoming exams) are kept only in this browser. The device itself shows the notification; nothing is sent. Turning reminders off deletes these texts.",
   "theme.toDark": "Switch to dark mode",
   "theme.toLight": "Switch to light mode",
-  'quiz.yksNote': 'Grade 12 questions are the original TYT, AYT and YDT questions of the practice exams and new TYT questions written for studying topic by topic. Here they have 4 options (one wrong option of the 5 is left out). They are not made or approved by ÖSYM.',
+  'quiz.yksNote': 'Grade 12 questions are the original TYT, AYT and YDT questions of the practice exams and new TYT and AYT questions written for studying topic by topic. Here they have 4 options (one wrong option of the 5 is left out). They are not made or approved by ÖSYM.',
   'quiz.yksSource': 'Source: {source}',
   'quiz.footer': 'AI Exam Survival · Quiz Center',
   "scan.eyebrow": "From a photo",

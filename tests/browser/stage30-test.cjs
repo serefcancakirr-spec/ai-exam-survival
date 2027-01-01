@@ -75,7 +75,7 @@ async function solve(page, letter = 'A') {
     const note = await tid(page, 'quiz-yks-note').innerText();
     assert(/TYT, AYT ve YDT/.test(note) && /4 seçenek/.test(note) && /onaylanmış değildir/.test(note), note);
     const topics = await options(page, 'quiz-topic');
-    assert(topics.includes('TYT · Oran ve Orantı') && topics.includes('TYT · Üçgenler') && topics.includes('AYT · Matematik') && !topics.includes('TYT · Temel Matematik'), topics.join());
+    assert(topics.includes('TYT · Oran ve Orantı') && topics.includes('TYT · Üçgenler') && topics.includes('AYT · Türev') && !topics.includes('AYT · Matematik') /* Stage 44A */ && !topics.includes('TYT · Temel Matematik'), topics.join());
     assert((await tid(page, 'quiz-meb-note').count()) === 0, 'no MEB note for grade 12 Mathematics');
     await openQuizTab(page, 'test');
     await page.selectOption('#quiz-grade', '11');

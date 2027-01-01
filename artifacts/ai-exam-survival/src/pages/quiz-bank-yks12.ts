@@ -17,6 +17,10 @@ import { TYT_COGRAFYA_EXISTING, TYT_COGRAFYA_EXTRA, TYT_COGRAFYA_EXTRA_PLACE, TY
 import { TYT_FELSEFE_EXISTING, TYT_FELSEFE_EXTRA, TYT_FELSEFE_EXTRA_PLACE, TYT_FELSEFE_KONU } from './yks-tyt-felsefe';
 import { TYT_DIN_EXISTING, TYT_DIN_EXTRA, TYT_DIN_EXTRA_PLACE, TYT_DIN_KONU } from './yks-tyt-din';
 import { TYT_TURKCE_EXISTING, TYT_TURKCE_EXTRA, TYT_TURKCE_EXTRA_PLACE, TYT_TURKCE_KONU } from './yks-tyt-turkce';
+import { AYT_MAT_EXISTING, AYT_MAT_EXTRA, AYT_MAT_EXTRA_PLACE, AYT_MAT_KONU } from './yks-ayt-matematik';
+import { AYT_FIZIK_EXISTING, AYT_FIZIK_EXTRA, AYT_FIZIK_EXTRA_PLACE, AYT_FIZIK_KONU } from './yks-ayt-fizik';
+import { AYT_KIMYA_EXISTING, AYT_KIMYA_EXTRA, AYT_KIMYA_EXTRA_PLACE, AYT_KIMYA_KONU } from './yks-ayt-kimya';
+import { AYT_BIYOLOJI_EXISTING, AYT_BIYOLOJI_EXTRA, AYT_BIYOLOJI_EXTRA_PLACE, AYT_BIYOLOJI_KONU } from './yks-ayt-biyoloji';
 
 /** The English level picker value for the YDT questions (grade 12 only). Saved as the topic of a whole-YDT quiz. */
 export const YDT_LEVEL = 'YDT';
@@ -166,6 +170,15 @@ function placeOf(examId: string): Place | undefined {
   if (felsefe) return { order: 700 + felsefe[0], topic: `TYT · ${TYT_FELSEFE_KONU[felsefe[0] - 1]}`, difficulty: felsefe[1] };
   const din = TYT_DIN_EXISTING[examId] ?? TYT_DIN_EXTRA_PLACE[examId];
   if (din) return { order: 800 + din[0], topic: `TYT · ${TYT_DIN_KONU[din[0] - 1]}`, difficulty: din[1] };
+  // Stage 44A: AYT Sayısal by topic.
+  const aytMat = AYT_MAT_EXISTING[examId] ?? AYT_MAT_EXTRA_PLACE[examId];
+  if (aytMat) return { order: 900 + aytMat[0], topic: `AYT · ${AYT_MAT_KONU[aytMat[0] - 1]}`, difficulty: aytMat[1] };
+  const aytFizik = AYT_FIZIK_EXISTING[examId] ?? AYT_FIZIK_EXTRA_PLACE[examId];
+  if (aytFizik) return { order: 1000 + aytFizik[0], topic: `AYT · ${AYT_FIZIK_KONU[aytFizik[0] - 1]}`, difficulty: aytFizik[1] };
+  const aytKimya = AYT_KIMYA_EXISTING[examId] ?? AYT_KIMYA_EXTRA_PLACE[examId];
+  if (aytKimya) return { order: 1100 + aytKimya[0], topic: `AYT · ${AYT_KIMYA_KONU[aytKimya[0] - 1]}`, difficulty: aytKimya[1] };
+  const aytBiyoloji = AYT_BIYOLOJI_EXISTING[examId] ?? AYT_BIYOLOJI_EXTRA_PLACE[examId];
+  if (aytBiyoloji) return { order: 1200 + aytBiyoloji[0], topic: `AYT · ${AYT_BIYOLOJI_KONU[aytBiyoloji[0] - 1]}`, difficulty: aytBiyoloji[1] };
   return undefined;
 }
 
@@ -207,10 +220,17 @@ function tytBank(): QuizQuestion[] {
   return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
 }
 
+/** Stage 44A: the AYT Sayısal questions with the 360 new topic questions (Matematik 120, Fizik 86, Kimya 77, Biyoloji 77), in topic order. */
+function aytBank(): QuizQuestion[] {
+  const all = convert([...AYT_QUESTIONS, ...AYT_MAT_EXTRA, ...AYT_FIZIK_EXTRA, ...AYT_KIMYA_EXTRA, ...AYT_BIYOLOJI_EXTRA]);
+  const konu = (q: QuizQuestion) => placeOf(examIdOf(q.id) ?? '')?.order ?? 0;
+  return [...all.filter((q) => !konu(q)), ...all.filter((q) => konu(q)).sort((a, b) => konu(a) - konu(b))];
+}
+
 /** All grade 12 YKS questions for Quiz Center: TYT 120 + 120 new Temel Matematik (Stage 42A), AYT 160, YDT 240 (the three active sets). */
 export const YKS12_BANK: QuizQuestion[] = [
   ...tytBank(),
-  ...convert(AYT_QUESTIONS),
+  ...aytBank(),
   ...convert(AYT_SOZEL_QUESTIONS),
   ...convert(YDT_QUESTIONS),
 ];
