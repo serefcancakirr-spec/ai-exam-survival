@@ -3,22 +3,14 @@
 // Saved in this browser only, under one key (teacher approved): the last 20 results and the exam in progress.
 
 import { SECTION_OF, TYT_LETTERS, type TytLetter, type TytQuestion, type TytSection, type TytSubject } from './tyt-bank';
-import { EXAM_BY_ID, EXAM_QUESTIONS } from './exam-bank';
+import { EXAM_BY_ID } from './exam-bank';
 import { ydtHalfIds, ydtSetIds } from './ydt-bank';
 import { LGS_SAYISAL, LGS_SOZEL, lgsIds } from './lgs-bank';
 import { TYT_SET_COUNT, tytQuarterIds, tytSetIds } from './tyt-sets';
+import { AYT_SET_COUNT, AYT_TESTS, aytHalfIds, aytSetIds } from './ayt-sets';
 import { EXAM_KINDS, MAX_SAVED_EXAMS, SECTION_ORDER, emptyExamData, type ExamData, type ExamKind, type ExamResult, type RunningExam, type SectionResult } from './exam-mode-data';
 
 export * from './exam-mode-data';
-
-const SUBJECT_ORDER: TytSubject[] = [
-  'turkce', 'tarih', 'cografya', 'felsefe', 'din', 'matematik', 'fizik', 'kimya', 'biyoloji',
-  'aytedebiyat', 'ayttarih1', 'aytcografya1',
-  'ayttarih2', 'aytcografya2', 'aytfelsefe', 'aytmantik', 'aytpsikoloji', 'aytsosyoloji', 'aytdin',
-  'aytmatematik', 'aytfizik', 'aytkimya', 'aytbiyoloji',
-  'ydt',
-  'lgsturkce', 'lgsinkilap', 'lgsdin', 'lgsingilizce', 'lgsmatematik', 'lgsfen',
-];
 
 /** Real TYT: 120 questions, 165 minutes. The mini exam keeps the proportions and the time per question. */
 /** Real AYT: 160 questions, 180 minutes (1,125 min per question); each 40-question test gets 45 minutes. */
@@ -86,13 +78,9 @@ export const wrongPerCorrect = (kind: ExamKind) => (isLgsKind(kind) ? 3 : 4);
 
 // ---------- building an exam ----------
 
-const POOL: Record<TytSubject, TytQuestion[]> = Object.fromEntries(
-  SUBJECT_ORDER.map((subject) => [subject, EXAM_QUESTIONS.filter((q) => q.subject === subject)]),
-) as Record<TytSubject, TytQuestion[]>;
-
 /**
  * The questions of a new exam, in the real TYT order (Türkçe, Sosyal, Temel Matematik, Fen).
- * `round` = how many exams of this kind were taken before: each mini exam starts where the last one stopped,
+ * `round` = how many exams of this kind were taken before: each new exam brings the next set or part of a set,
  * so a student sees every question before any repeats.
  */
 export function buildExam(kind: ExamKind, round: number): string[] {
@@ -110,33 +98,19 @@ export function buildExam(kind: ExamKind, round: number): string[] {
   // turn; minis take the quarters in turn (set 1 quarter 1 … 4, then set 2 …), so twelve minis or three full exams show all 360.
   if (kind === 'tyt-full') return tytSetIds(round % TYT_SET_COUNT);
   if (kind === 'tyt-mini') return tytQuarterIds(Math.floor(round / 4) % TYT_SET_COUNT, round % 4);
-  const counts = { ...EXAM_PLAN[kind].perSubject };
-  if (kind === 'ayt-soz-mini') {
-    // Tarih-2 and Coğrafya-2 take turns with 6; two of the four philosophy-group subjects get 2, in turns
-    Object.assign(counts, round % 2 === 0 ? { ayttarih2: 6, aytcografya2: 5 } : { ayttarih2: 5, aytcografya2: 6 });
-    const group = ['aytfelsefe', 'aytmantik', 'aytpsikoloji', 'aytsosyoloji'] as const;
-    group.forEach((subject, i) => { counts[subject] = (i - round + 8) % 4 < 2 ? 2 : 1; });
-  }
-  if (kind === 'ayt-say-mini') {
-    Object.assign(counts, [
-      { aytfizik: 7, aytkimya: 7, aytbiyoloji: 6 },
-      { aytfizik: 7, aytkimya: 6, aytbiyoloji: 7 },
-      { aytfizik: 6, aytkimya: 7, aytbiyoloji: 7 },
-    ][round % 3]);
-  }
-  const ids: string[] = [];
-  for (const subject of SUBJECT_ORDER) {
-    const pool = POOL[subject];
-    const need = counts[subject] ?? 0;
-    if (need === 0) continue;
-    if (need >= pool.length) {
-      ids.push(...pool.map((q) => q.id));
-      continue;
-    }
-    const start = (round * need) % pool.length;
-    for (let i = 0; i < need; i += 1) ids.push(pool[(start + i) % pool.length].id);
-  }
-  return ids;
+  // Stage 45: three full AYT sets (set 1 = Stages 22B-1 and 22B-2a, sets 2 and 3 = the Stage 44 topic questions). Full exams and
+  // single tests take the sets in turn; the 40-question minis take the halves in turn (set 1 first half, set 1 second half,
+  // set 2 first half …), so six minis or three full exams show every question of those tests.
+  const set = round % AYT_SET_COUNT;
+  const miniSet = Math.floor(round / 2) % AYT_SET_COUNT;
+  if (kind === 'ayt-full') return aytSetIds(set);
+  if (kind === 'ayt-mat') return aytSetIds(set, AYT_TESTS.mat);
+  if (kind === 'ayt-fen') return aytSetIds(set, AYT_TESTS.fen);
+  if (kind === 'ayt-tde') return aytSetIds(set, AYT_TESTS.tde);
+  if (kind === 'ayt-sos2') return aytSetIds(set, AYT_TESTS.sos2);
+  if (kind === 'ayt-say-mini') return aytHalfIds(miniSet, round % 2, [...AYT_TESTS.mat, ...AYT_TESTS.fen]);
+  if (kind === 'ayt-soz-mini') return aytHalfIds(miniSet, round % 2, [...AYT_TESTS.tde, ...AYT_TESTS.sos2]);
+  return aytHalfIds(miniSet, round % 2, [...AYT_TESTS.tde, ...AYT_TESTS.mat]); // ayt-ea-mini
 }
 
 export function startExam(kind: ExamKind, round: number, now = new Date()): RunningExam {

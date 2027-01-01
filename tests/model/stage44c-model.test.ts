@@ -1,6 +1,6 @@
 // Stage 44C: grade 12 AYT Felsefe grubu and Din Kültürü by topic in Quiz Center (teacher chose 1A = one stage, 2A = 24 topics; plan and 4 samples approved).
 // Felsefe 5, Mantık 4, Psikoloji 4, Sosyoloji 5 (one Quiz Center subject Philosophy, 18 topics) and Din 6 topics × 10 = the 12 + 6 practice-exam
-// questions + 222 new ones (five options, exam format). The new questions are NOT in a practice exam yet (that is its own stage).
+// questions + 222 new ones (five options, exam format). Since Stage 45 the new questions are also in AYT practice exams 2 and 3 (stage45-model).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QUIZ_QUESTION_BANK, getQuizTopics, getQuizQuestionPool } from '../../artifacts/ai-exam-survival/src/pages/quiz-question-bank';
@@ -50,14 +50,14 @@ test('24 topics, each with 10 questions: 3 easy, 4 medium, 3 hard; listed in ord
   }
 });
 
-test('the 18 practice-exam questions are all placed; the exams are unchanged and do not have the new questions yet', () => {
+test('the 18 practice-exam questions are all placed; set 1 of the exams is unchanged; the new questions are in the exam bank (Stage 45)', () => {
   for (const p of PARTS) {
     assert.equal(Object.keys(p.existing).length, p.exam, p.subject);
     assert.deepEqual(Object.keys(p.existing).sort(), AYT_SOZEL_QUESTIONS.filter((q) => p.keys.test(q.subject)).map((q) => q.id).sort(), p.subject);
     assert.equal(Object.keys(p.place).length, p.fresh, p.subject);
   }
   assert.equal(AYT_SOZEL_QUESTIONS.length, 80);
-  for (const q of ALL_EXTRA) assert.ok(!EXAM_BY_ID.has(q.id) && !EXAM_QUESTIONS.includes(q), q.id);
+  for (const q of ALL_EXTRA) assert.ok(EXAM_BY_ID.get(q.id) === q && EXAM_QUESTIONS.includes(q), q.id); // Stage 45: AYT practice exams 2 and 3
 });
 
 test('new questions: five different options, answers spread, explanations never name a letter, ids and source line', () => {

@@ -22,7 +22,7 @@ export type TytSetSubject = (typeof TYT_SUBJECTS)[number];
 export const TYT_SET_COUNTS: Record<TytSetSubject, number> = { turkce: 40, tarih: 5, cografya: 5, felsefe: 5, din: 5, matematik: 40, fizik: 7, kimya: 7, biyoloji: 6 };
 export const TYT_SET_COUNT = 3;
 
-type Place = Record<string, [number, QuizDifficulty]>;
+export type Place = Record<string, [number, QuizDifficulty]>;
 const EXTRA: Record<TytSetSubject, [TytQuestion[], Place]> = {
   turkce: [TYT_TURKCE_EXTRA, TYT_TURKCE_EXTRA_PLACE],
   tarih: [TYT_TARIH_EXTRA, TYT_TARIH_EXTRA_PLACE],
@@ -58,13 +58,12 @@ export function levelTargets(n: number, available: number[]): number[] {
 }
 
 /**
- * Sets 2 and 3 of one subject. Each set takes its share of every level; each question goes to the topic that has the fewest
- * questions in this set so far (then the fewest in both sets, then the topic order), so the topics take turns and set 3
- * starts with the topics set 2 left out. Inside a set: from easy to hard (same level: topic order).
+ * Two new sets of one subject from its topic questions (Stage 43; Stage 45 uses it for the AYT too). Each set takes its share
+ * of every level; each question goes to the topic that has the fewest questions in this set so far (then the fewest in both
+ * sets, then the topic order), so the topics take turns and the second set starts with the topics the first left out.
+ * Inside a set: from easy to hard (same level: topic order).
  */
-function newSetParts(subject: TytSetSubject): [TytQuestion[], TytQuestion[]] {
-  const n = TYT_SET_COUNTS[subject];
-  const [list, place] = EXTRA[subject];
+export function twoNewSets(list: TytQuestion[], place: Place, n: number): [TytQuestion[], TytQuestion[]] {
   const topicOf = (q: TytQuestion) => place[q.id][0];
   const topics = [...new Set(list.map(topicOf))].sort((a, b) => a - b);
   const left = LEVELS.map((level) => list.filter((q) => place[q.id][1] === level));
@@ -88,6 +87,11 @@ function newSetParts(subject: TytSetSubject): [TytQuestion[], TytQuestion[]] {
     return chosen.sort((a, b) => rank(a) - rank(b));
   });
   return [sets[0], sets[1]];
+}
+
+function newSetParts(subject: TytSetSubject): [TytQuestion[], TytQuestion[]] {
+  const [list, place] = EXTRA[subject];
+  return twoNewSets(list, place, TYT_SET_COUNTS[subject]);
 }
 
 const NEW_PARTS = Object.fromEntries(TYT_SUBJECTS.map((subject) => [subject, newSetParts(subject)])) as Record<TytSetSubject, [TytQuestion[], TytQuestion[]]>;
